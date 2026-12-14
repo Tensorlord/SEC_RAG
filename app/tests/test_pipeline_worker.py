@@ -1,13 +1,18 @@
 from __future__ import annotations
 
 import asyncio
+import os
 import sys
 import time
+import uuid
 from typing import Any
+
+import pytest
 
 from sec_rag.pipeline.chunk_index import InMemoryChunkIndex
 from sec_rag.pipeline.chunker import CharacterChunker
-from sec_rag.pipeline.embedder import FakeEmbedder
+from sec_rag.pipeline.deferred_chunk_index import DeferredChunkIndex
+from sec_rag.pipeline.embedder import EmbeddingError, FakeEmbedder
 from sec_rag.pipeline.job_store import FakeJobStore
 from sec_rag.pipeline.parser import FilingSection, ParsedFiling
 from sec_rag.pipeline.worker import MAX_LEASE_RECLAIMS, Pipeline, PipelineConfig
@@ -134,7 +139,7 @@ def test_worker_fails_malformed_job_and_continues_to_next_job() -> None:
 
 
 def _pipeline(store: FakeJobStore, *, parser: Any = None, fetcher: Any = None, lease_seconds: float = 2,
-              index: InMemoryChunkIndex | None = None) -> Pipeline:
+              index: Any = None) -> Pipeline:
     return Pipeline(
         store=store, fetcher=fetcher or Fetcher(), parser=parser or Parser(),
         chunker=fixed_chunker(20), embedder=FakeEmbedder(dimensions=2),
@@ -199,6 +204,123 @@ def test_job_that_keeps_losing_its_lease_fails_with_an_error_and_does_not_starve
         assert retried.id == poison.id and retried.status == "queued" and retried.reclaims == 0
         done = await pipeline.run_once("worker")
         assert done is not None and done.id == poison.id and done.status == "ready"
+
+    _run(run())
+
+
+# --- a retry after the vector store came back empty ---
+
+
+class ExternalStoreIndex(InMemoryChunkIndex):
+    """A store outside the worker process: it can be unreachable and can lose its collection.
+
+    As Qdrant does, it refuses to read, write or delete while the collection does not exist.
+    """
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.reachable = True
+        self.has_collection = False
+
+    def lose_data(self) -> None:
+        self._chunks = {}
+        self.has_collection = False
+
+    async def initialize(self, *, vector_size: int) -> None:
+        self._connect()
+        await super().initialize(vector_size=vector_size)
+        self.has_collection = True
+
+    async def write(self, chunks: Any) -> None:
+        self._require_collection()
+        await super().write(chunks)
+
+    async def delete_generation(self, generation: str) -> None:
+        self._require_collection()
+        await super().delete_generation(generation)
+
+    async def count(self, generation: str | None = None) -> int:
+        self._require_collection()
+        return await super().count(generation)
+
+    def _connect(self) -> None:
+        if not self.reachable:
+            raise ConnectionError("All connection attempts failed")
+
+    def _require_collection(self) -> None:
+        self._connect()
+        if not self.has_collection:
+            raise RuntimeError("404 Not Found: the collection does not exist")
+
+
+@pytest.mark.parametrize("worker_restarted", [True, False], ids=["restarted_worker", "running_worker"])
+def test_retry_of_a_job_that_failed_on_an_unreachable_store_is_ready_on_an_empty_store(
+    worker_restarted: bool,
+) -> None:
+    async def run() -> None:
+        store, external = FakeJobStore(), ExternalStoreIndex()
+
+        def worker() -> Pipeline:
+            return _pipeline(store, index=DeferredChunkIndex(lambda: external))
+
+        pipeline = worker()
+        await pipeline.submit("earlier", _request("earlier"))
+        assert (await pipeline.run_once("worker")).status == "ready"
+
+        external.reachable = False
+        job = await pipeline.submit("filing", _request("a"))
+        with pytest.raises(ConnectionError):
+            await pipeline.run_once("worker")
+        assert (await store.get(job.id)).status == "failed"
+
+        external.reachable = True
+        external.lose_data()
+        if worker_restarted:
+            pipeline = worker()
+        await pipeline.submit("filing", _request("a"))
+        finished = await pipeline.run_once("worker")
+
+        assert finished is not None and finished.id == job.id and finished.status == "ready"
+        assert await external.count(finished.generation) == finished.manifest["chunks"]
+        assert finished.abandoned_generations == ()
+
+    _run(run())
+
+
+@pytest.mark.skipif("QDRANT_URL" not in os.environ, reason="set QDRANT_URL to disposable Qdrant")
+def test_retry_of_a_failed_job_is_ready_on_a_qdrant_without_the_collection() -> None:
+    from sec_rag.pipeline.qdrant_chunk_index import QdrantChunkIndex
+
+    class UnavailableEmbedder(FakeEmbedder):
+        async def embed_documents(self, texts: Any) -> Any:
+            raise EmbeddingError("Embedding provider request failed")
+
+    async def run() -> None:
+        store, collection = FakeJobStore(), f"retry_{uuid.uuid4().hex}"
+        backend = QdrantChunkIndex(os.environ["QDRANT_URL"], collection)
+
+        def worker(embedder: FakeEmbedder) -> Pipeline:
+            return Pipeline(
+                store=store, fetcher=Fetcher(), parser=Parser(), chunker=fixed_chunker(20),
+                embedder=embedder, index=DeferredChunkIndex(lambda: backend), budget=object(),
+                config=PipelineConfig(vector_size=2, lease_seconds=30),
+            )
+
+        # The first attempt fails before it writes, so no collection exists for the retry.
+        failing = worker(UnavailableEmbedder(dimensions=2))
+        job = await failing.submit("filing", _request("a"))
+        with pytest.raises(EmbeddingError):
+            await failing.run_once("worker")
+
+        try:
+            pipeline = worker(FakeEmbedder(dimensions=2))
+            await pipeline.submit("filing", _request("a"))
+            finished = await pipeline.run_once("worker")
+            assert finished is not None and finished.id == job.id and finished.status == "ready"
+            assert await backend.count(finished.generation) == finished.manifest["chunks"]
+        finally:
+            await backend._client.delete_collection(collection)
+            await backend.close()
 
     _run(run())
 

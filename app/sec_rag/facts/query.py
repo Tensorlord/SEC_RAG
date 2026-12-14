@@ -26,6 +26,16 @@ _REVENUE_ELEMENTS = (
 )
 
 
+def company_cik(company: str) -> str | None:
+    """The ten-digit CIK whose facts answer for ``company``: a CIK, or a ticker or name known here."""
+    from sec_rag.facts.resolution import _resolve_cik, _resolve_ticker
+
+    if company.isascii() and company.isdigit() and len(company) <= 10:
+        return company.zfill(10)
+    ticker = _resolve_ticker(company)
+    return _resolve_cik(ticker, use_edgar_fallback=False) if ticker else None
+
+
 def concept_candidates(concept: str) -> list[str]:
     """The elements a request for ``concept`` looks up, in order: the requested one first."""
     if concept in _REVENUE_ELEMENTS:
@@ -132,6 +142,13 @@ class FactsConfig:
                              for period, allowed in _FORMS_BY_PERIOD.items()},
         )
 
+    def database_url(self) -> str:
+        """The URL of the facts database, from the environment variable this section names."""
+        url = os.environ.get(self.database_url_environment)
+        if not url:
+            raise ConfigurationError("XBRL database secret is missing")
+        return url
+
 
 class FactsService:
     def __init__(self, config: FactsConfig, *, lookup=None, clock=None):
@@ -143,13 +160,9 @@ class FactsService:
         self.lookup, self.clock = lookup, clock or time.monotonic
 
     def search(self, request, timeout_seconds):
-        from sec_rag.facts.resolution import _extract_period, _resolve_cik, _resolve_ticker
+        from sec_rag.facts.resolution import _extract_period
 
-        company = request["company"]
-        cik = company.zfill(10) if company.isdigit() and len(company) <= 10 else None
-        ticker = _resolve_ticker(company)
-        if cik is None and ticker:
-            cik = _resolve_cik(ticker, use_edgar_fallback=False)
+        cik = company_cik(request["company"])
         if cik is None:
             return {"status": "needs_user_choice", "reason": "company_not_resolved", "source": "xbrl"}
         selector = _period_selector(request["period"])
@@ -166,9 +179,7 @@ class FactsService:
             year = period = None
             forms = (*self.config.forms_by_period["annual"], *self.config.forms_by_period["quarterly"])
         concept = request["concept"]
-        database_url = os.environ.get(self.config.database_url_environment)
-        if not database_url:
-            raise ConfigurationError("XBRL database secret is missing")
+        database_url = self.config.database_url()
         if request.get("form"):
             base = request["form"].removesuffix("/A")
             forms = [form for form in forms if form.removesuffix("/A") == base]

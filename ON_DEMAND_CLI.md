@@ -169,6 +169,12 @@ element names and their meanings are those of the US GAAP Financial Reporting Ta
   holds `resolved_period` with the `fiscal_year`, `fiscal_period` and `end_date` of that report;
   the facts are those of the same request with that fiscal label. No fact of the element in any
   such report answers `no_match`.
+- When the facts database holds nothing of the company, `facts search` first loads all its XBRL
+  facts from SEC (at foreground priority, within the request's deadline) and answers from them;
+  later searches read the database only, and `sec-rag-facts-refresh` keeps the stored companies up
+  to date. A company SEC publishes no facts for answers `no_match`; a load that fails answers as
+  any other SEC failure, and the next search tries again. A search that answers `timeout` leaves
+  the load running in the HTTP service, so a repeated search can find the facts.
 - Facts are returned in every unit the element is stored in (`USD`, `shares`, `USD/shares` and
   any other unit of the company's report); each fact names its `unit`. No configuration restricts
   the units.

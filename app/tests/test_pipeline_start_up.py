@@ -65,6 +65,7 @@ class Facts:
 
 application = create_application(os.environ["SEC_RAG_CONFIG"])
 application.facts = Facts()
+application.facts_loader.holds_facts = lambda cik, **options: True  # no database here
 
 async def run():
     await application.index.initialize(vector_size=application.embedder.dimensions)

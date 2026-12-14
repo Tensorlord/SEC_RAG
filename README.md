@@ -64,8 +64,9 @@ and whether they are indexed yet.
   index can also fuse an IDF-weighted lexical channel into the candidates; production leaves it
   off. The candidate pool, passage limit, lexical channel and reranker are the `retrieval`
   section of the service configuration.
-- **Exact numbers.** XBRL company facts in Postgres, refreshed daily and only when a new 10-K or
-  10-Q appears; the 3-month and year-to-date rows of a 10-Q both persist.
+- **Exact numbers.** XBRL company facts in Postgres, loaded from SEC on the first search for a
+  company, then refreshed daily and only when a new 10-K or 10-Q appears; the 3-month and
+  year-to-date rows of a 10-Q both persist.
 - **Three ways in:** `sec-rag` CLI, authenticated HTTP service, and a
   [Claude Code plugin](plugins/sec-rag/README.md) with a skill; the standard-library-only
   [`sec-rag-client`](client/README.md) talks to a deployed service.

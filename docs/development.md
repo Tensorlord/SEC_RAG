@@ -150,7 +150,7 @@ codes are in [developer-secrets.md](developer-secrets.md).
 | Feature | OpenAI | Voyage | SEC EDGAR |
 | --- | --- | --- | --- |
 | `companies search`, `catalog refresh`, `filings search` | no | no | yes |
-| `facts search` | no | no | only to load facts (below) |
+| `facts search` | no | no | only on the first search for a company (below) |
 | `filings index` (the worker parses, embeds, writes to Qdrant) | yes | no | yes |
 | `evidence search` | yes (query embedding) | yes (rerank; the design falls back to unreranked order if it fails) | no |
 
@@ -273,29 +273,15 @@ Each call prints one JSON envelope `{"version": 1, "status": ..., "body": ..., "
 Business outcomes exit 0; `invalid_request` exits 2, `configuration_error` 3, `internal_error` 4.
 A cold index of one filing takes roughly 10 to 30 seconds.
 
-### Loading XBRL facts
+### XBRL facts
 
-`facts search` reads the Postgres `facts` table, and nothing fills it for a company the table has
-not seen: the daily refresh job only updates companies that are already stored, so on a fresh
-database `facts search` answers `no_match`. Load a company once from SEC's company-facts endpoint
-(from `app/`, with the environment above exported):
+`facts search` reads the Postgres `facts` table. The first search for a company the table holds
+nothing of loads its facts from SEC's company-facts endpoint and answers from them, so a fresh
+database needs no seeding step; later searches read the table only, and the daily refresh job keeps
+the stored companies up to date. The first search therefore takes longer and needs
+`SEC_USER_AGENT` and network access to SEC.
 
 ```bash
-python - <<'PY'
-import httpx
-from sec_rag.config import get_settings
-from sec_rag.index.facts_store import load_facts
-
-cfg = get_settings()
-cik = "0000320193"          # Apple
-reply = httpx.get(
-    f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
-    headers={"User-Agent": cfg.SEC_USER_AGENT}, timeout=60,
-)
-reply.raise_for_status()
-print(load_facts(cik, "AAPL", reply.json(), database_url=cfg.DATABASE_URL))
-PY
-
 echo '{"company": "AAPL", "period": "FY2024", "concept": "Revenues"}' \
   | sec-rag facts search --output json --request-json -
 ```

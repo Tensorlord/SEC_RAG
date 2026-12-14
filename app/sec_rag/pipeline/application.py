@@ -131,7 +131,7 @@ class Application:
     def __init__(self, *, catalog, catalog_search, catalog_refresher, pipeline, worker, jobs, retrieval,
                  embedder, index, reranker, facts, foreground_timeout_seconds,
                  poll_interval_seconds, response_reserve_seconds, operation_store=None, selection_store=None,
-                 company_directory=None, clock=time.time, sleep=asyncio.sleep,
+                 company_directory=None, facts_loader=None, clock=time.time, sleep=asyncio.sleep,
                  monotonic=time.monotonic):
         self.catalog = catalog
         self.catalog_search = catalog_search
@@ -142,6 +142,8 @@ class Application:
         self.retrieval = retrieval
         self.embedder, self.index, self.reranker = embedder, index, reranker
         self.facts = facts
+        # Loads the facts of a company the store holds none of; None answers from the store alone.
+        self.facts_loader = facts_loader
         self.company_directory = company_directory
         self.foreground_timeout_seconds = foreground_timeout_seconds
         self.poll_interval_seconds = poll_interval_seconds
@@ -394,6 +396,9 @@ class Application:
                 raise ConfigurationError("The company directory is not configured")
             return await self.company_directory.search(request["query"])
         if command == "facts search":
+            if self.facts_loader is not None:
+                await self.facts_loader.load_missing(
+                    request["company"], max(0.001, context.deadline - self.clock()))
             result = await asyncio.to_thread(
                 self.facts.search, request, max(0.001, context.deadline - self.clock())
             )

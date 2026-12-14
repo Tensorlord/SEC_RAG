@@ -619,7 +619,8 @@ class _Controller:
         return ciks.pop()
 
     def _load_facts(self, ciks: list[str]) -> None:
-        """Indexing loads no XBRL facts, so ``facts search`` would answer nothing without this."""
+        """Indexing loads no XBRL facts; loading them here keeps the first ``facts search`` of a
+        session from doing it within the session's time."""
         result = self._run(
             "loading the XBRL facts", "facts.log", [sys.executable, "-c", _FACTS_CODE, *ciks],
             env=self._service_environment(), timeout=_FACTS_TIMEOUT_SECONDS * len(ciks),

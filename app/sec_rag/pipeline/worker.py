@@ -171,6 +171,9 @@ class Pipeline:
         heartbeat_error: list[BaseException] = []
         heartbeat = asyncio.create_task(self._heartbeat(job.id, token, heartbeat_error))
         try:
+            # First, because the store may have lost its data since the earlier attempt and
+            # it refuses to delete from a collection that does not exist.
+            await self.index.initialize(vector_size=self.config.vector_size)
             for abandoned in job.abandoned_generations:
                 await self.index.delete_generation(abandoned)
             await self.store.take_abandoned_generations(job.id)
@@ -179,7 +182,6 @@ class Pipeline:
                              job.id, LEASE_RECLAIM_LIMIT, job.reclaims)
                 report.failed(LEASE_RECLAIM_LIMIT)
                 return await self.store.fail(job.id, token, failure_record(LEASE_RECLAIM_LIMIT))
-            await self.index.initialize(vector_size=self.config.vector_size)
             progress = job.progress or {}
             checkpoint = progress.get("embedded")
             if checkpoint is None:

@@ -19,6 +19,8 @@ from __future__ import annotations
 import logging
 import math
 from collections import Counter, defaultdict
+from collections.abc import Iterator
+from contextlib import contextmanager
 from typing import Any
 
 from sqlalchemy import (
@@ -261,7 +263,6 @@ def load_facts(
     Returns:
         Number of new or changed fact rows (0 on an unchanged payload).
     """
-    engine = _make_engine(database_url)
     rows = fact_rows(cik, ticker, facts_dict)
 
     if not rows:
@@ -283,40 +284,78 @@ def load_facts(
     # nullable fields correctly and suppresses writes for unchanged rows.
     changed = 0
     batch_size = 1000
-    with Session(engine) as session:
-        for i in range(0, len(rows), batch_size):
-            batch = rows[i : i + batch_size]
-            insert_stmt = pg_insert(Fact).values(batch)
-            updates = {
-                column.name: getattr(insert_stmt.excluded, column.name)
-                for column in Fact.__table__.columns
-                if column.name not in {"id", *conflict_cols}
-            }
-            stmt = (
-                insert_stmt.on_conflict_do_update(
-                    index_elements=conflict_cols,
-                    set_=updates,
-                    where=or_(
-                        *(
-                            getattr(Fact, column.name).is_distinct_from(
-                                getattr(insert_stmt.excluded, column.name)
+    engine = _make_engine(database_url)
+    try:
+        with Session(engine) as session:
+            for i in range(0, len(rows), batch_size):
+                batch = rows[i : i + batch_size]
+                insert_stmt = pg_insert(Fact).values(batch)
+                updates = {
+                    column.name: getattr(insert_stmt.excluded, column.name)
+                    for column in Fact.__table__.columns
+                    if column.name not in {"id", *conflict_cols}
+                }
+                stmt = (
+                    insert_stmt.on_conflict_do_update(
+                        index_elements=conflict_cols,
+                        set_=updates,
+                        where=or_(
+                            *(
+                                getattr(Fact, column.name).is_distinct_from(
+                                    getattr(insert_stmt.excluded, column.name)
+                                )
+                                for column in Fact.__table__.columns
+                                if column.name not in {"id", *conflict_cols}
                             )
-                            for column in Fact.__table__.columns
-                            if column.name not in {"id", *conflict_cols}
-                        )
-                    ),
+                        ),
+                    )
+                    .returning(Fact.id)
                 )
-                .returning(Fact.id)
-            )
-            result = session.execute(stmt)
-            changed += len(result.fetchall())
-        session.commit()
+                result = session.execute(stmt)
+                changed += len(result.fetchall())
+            session.commit()
+    finally:
+        engine.dispose()
 
     logger.info("Upserted %d changed fact rows for %s (CIK %s)", changed, ticker, cik)
     return changed
 
 
 # ── read helpers ──────────────────────────────────────────────────────────────
+
+
+@contextmanager
+def _bounded_engine(database_url: str | None, operation_timeout_seconds: float) -> Iterator[Any]:
+    """An engine for one read within ``operation_timeout_seconds``; disposed on exit."""
+    if (isinstance(operation_timeout_seconds, bool)
+            or not isinstance(operation_timeout_seconds, (int, float))
+            or not math.isfinite(operation_timeout_seconds) or operation_timeout_seconds <= 0):
+        raise ValueError("operation_timeout_seconds must be finite and positive")
+    url = database_url if database_url is not None else get_settings().DATABASE_URL
+    # PostgreSQL enforces statement timeouts; libpq bounds connection setup.
+    engine = create_engine(url, connect_args={
+        "connect_timeout": math.ceil(operation_timeout_seconds),
+        "options": f"-c statement_timeout={max(1, math.ceil(operation_timeout_seconds * 1000))}",
+    }, pool_timeout=operation_timeout_seconds)
+    try:
+        try:
+            yield engine
+        except OperationalError as exc:
+            original = exc.orig
+            diagnostic = getattr(getattr(original, "diag", None), "message_primary", "")
+            message = f"{diagnostic} {original}".lower()
+            sqlstate = getattr(original, "sqlstate", None) or getattr(original, "pgcode", None)
+            if sqlstate == "57014" and "statement timeout" in message:
+                raise TimeoutError("XBRL statement exceeded its configured timeout") from exc
+            raise
+    finally:
+        engine.dispose()
+
+
+def holds_facts(cik: str, *, database_url: str, operation_timeout_seconds: float) -> bool:
+    """Whether the table holds any fact of the company with this ten-digit CIK."""
+    with _bounded_engine(database_url, operation_timeout_seconds) as engine, Session(engine) as session:
+        return session.scalar(select(Fact.id).where(Fact.cik == cik).limit(1)) is not None
 
 
 def query_fact(
@@ -355,34 +394,11 @@ def query_fact(
         and the year-to-date fact of a 10-Q) come in no defined order and carry their
         ``start_date``.
     """
-    if operation_timeout_seconds is not None:
-        if (isinstance(operation_timeout_seconds, bool)
-                or not isinstance(operation_timeout_seconds, (int, float))
-                or not math.isfinite(operation_timeout_seconds) or operation_timeout_seconds <= 0):
-            raise ValueError("operation_timeout_seconds must be finite and positive")
-        url = database_url if database_url is not None else get_settings().DATABASE_URL
-        # PostgreSQL enforces statement timeouts; libpq bounds connection setup.
-        engine = create_engine(url, connect_args={
-            "connect_timeout": math.ceil(operation_timeout_seconds),
-            "options": f"-c statement_timeout={max(1, math.ceil(operation_timeout_seconds * 1000))}",
-        }, pool_timeout=operation_timeout_seconds)
-    else:
-        engine = _make_engine(database_url)
-    try:
-        try:
-            return _query_fact_rows(engine, cik, concept, taxonomy, unit, form, fiscal_year,
-                                    fiscal_period, exact_values)
-        except OperationalError as exc:
-            original = exc.orig
-            diagnostic = getattr(getattr(original, "diag", None), "message_primary", "")
-            message = f"{diagnostic} {original}".lower()
-            sqlstate = getattr(original, "sqlstate", None) or getattr(original, "pgcode", None)
-            if sqlstate == "57014" and "statement timeout" in message:
-                raise TimeoutError("XBRL statement exceeded its configured timeout") from exc
-            raise
-    finally:
-        if operation_timeout_seconds is not None:
-            engine.dispose()
+    query = (cik, concept, taxonomy, unit, form, fiscal_year, fiscal_period, exact_values)
+    if operation_timeout_seconds is None:
+        return _query_fact_rows(_make_engine(database_url), *query)
+    with _bounded_engine(database_url, operation_timeout_seconds) as engine:
+        return _query_fact_rows(engine, *query)
 
 
 def _query_fact_rows(engine, cik, concept, taxonomy, unit, form, fiscal_year, fiscal_period,

@@ -184,7 +184,9 @@ def create_application(config_path: str | None, *, secret_store=None):
             path, config, settings.DATABASE_URL, settings.SEC_USER_AGENT)
         stores = PostgresStateStores(engine)
         jobs = PostgresJobStore(engine)
+        from sec_rag.facts.loading import MissingFactsLoader
         from sec_rag.facts.query import FactsConfig, FactsService
+        from sec_rag.pipeline.facts_refresh import load_published_company_facts
 
         facts_settings = FactsConfig.from_mapping(config["facts"])
         company_settings = CompanyDirectoryConfig.from_mapping(config["company_directory"])
@@ -252,6 +254,9 @@ def create_application(config_path: str | None, *, secret_store=None):
                 search_evidence, candidate_pool=retrieval.candidate_pool,
                 passage_limit=retrieval.passage_limit, lexical=retrieval.lexical),
             reranker=reranker, facts=FactsService(facts_settings),
+            facts_loader=MissingFactsLoader(
+                database_url=facts_settings.database_url,
+                load=partial(load_published_company_facts, http)),
             foreground_timeout_seconds=foreground_timeout_seconds,
             poll_interval_seconds=operations_config["poll_interval_seconds"],
             response_reserve_seconds=response_reserve_seconds,

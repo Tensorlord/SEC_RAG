@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import asyncio
 import inspect
 from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any, Protocol
 
+import httpx
 from sqlalchemy import func, select
 
 from sec_rag.index.facts_store import Fact, _make_engine, load_facts
@@ -107,26 +109,29 @@ async def load_company_facts(
         submissions = await _await(client.get_submissions(cik))
         ticker = next(iter(submissions.get("tickers") or ()), "")
         companyfacts = await _await(client.get_companyfacts(cik))
-        loaded[cik] = fact_loader(cik, ticker, companyfacts, database_url=database_url)
+        # Parsing and writing a large company takes seconds; the event loop serves others.
+        loaded[cik] = await asyncio.to_thread(
+            fact_loader, cik, ticker, companyfacts, database_url=database_url)
     return loaded
 
 
 class _SecHttpFactsClient:
     """Adapt the shared SEC transport to the facts refresh protocol."""
 
-    def __init__(self, http) -> None:
+    def __init__(self, http, priority: RequestPriority = RequestPriority.BACKGROUND) -> None:
         self.http = http
+        self.priority = priority
 
     async def get_submissions(self, cik: str) -> dict[str, Any]:
         return await self.http.get_json(
             f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json",
-            priority=RequestPriority.BACKGROUND,
+            priority=self.priority,
         )
 
     async def get_companyfacts(self, cik: str) -> dict[str, Any]:
         return await self.http.get_json(
             f"https://data.sec.gov/api/xbrl/companyfacts/CIK{int(cik):010d}.json",
-            priority=RequestPriority.BACKGROUND,
+            priority=self.priority,
         )
 
 
@@ -138,3 +143,17 @@ async def refresh_facts_from_sec(http, **kwargs) -> dict[str, int]:
 async def load_company_facts_from_sec(http, ciks: Sequence[str], **kwargs) -> dict[str, int]:
     """``load_company_facts`` through SecHttpClient; its permits cover each SEC attempt."""
     return await load_company_facts(_SecHttpFactsClient(http), ciks, **kwargs)
+
+
+async def load_published_company_facts(http, cik: str, **kwargs) -> None:
+    """Load the facts of one company that a caller is waiting for, at foreground priority.
+
+    SEC answers 404 for a CIK it publishes no facts for; that loads nothing. Any other
+    failure is raised.
+    """
+    client = _SecHttpFactsClient(http, RequestPriority.FOREGROUND)
+    try:
+        await load_company_facts(client, [cik], **kwargs)
+    except httpx.HTTPStatusError as exc:
+        if exc.response.status_code != 404:
+            raise
