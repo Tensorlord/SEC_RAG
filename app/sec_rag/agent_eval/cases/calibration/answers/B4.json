@@ -1,0 +1,327 @@
+{
+  "version": 4,
+  "id": "B4",
+  "case_id": "B4",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Co było głównym źródłem przychodu spółki Kinetic Seas w 2 kwartale 2025 roku ?",
+      "agent": [
+        "Znalazłem spółkę (Kinetic Seas Inc., KSEZ) i teraz wyszukuję jej raport 10-Q za 2 kwartał 2025.",
+        "Serwis zwrócił limit zapytań (rate limit). Poczekam na kolejne okno minutowe i ponowię indeksowanie jeden raz.",
+        "Czekam na ponowienie indeksowania (limit zapytań minie po około minucie). Dam znać, gdy będzie wynik."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0001945619",
+            "name": "Kinetic Seas Inc.",
+            "tickers": [
+              "KSEZ"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:22:20Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "invalid_request",
+      "body": {
+        "message": "period must be latest, an ISO report date, FY2024 or Q3 FY2024"
+      },
+      "error_class": "invalid_request"
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "74341ec7-709c-4bfb-b874-ae7ae8ae890f",
+        "company": "Kinetic Seas Inc.",
+        "cik": "0001945619",
+        "revision": "f480479b-595c-48bc-aa1e-29c02ad68475",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0001945619-25-900101",
+            "original_accession": "0001945619-25-900101",
+            "form": "10-Q",
+            "report_date": "2025-06-30",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "accessions": [
+              "0001945619-25-900101"
+            ],
+            "filings": [
+              {
+                "accession": "0001945619-25-900101",
+                "cik": "0001945619",
+                "company": "Kinetic Seas Inc.",
+                "form": "10-Q",
+                "report_date": "2025-06-30",
+                "filing_date": "2025-08-14",
+                "primary_document": "0001945619-25-900101.htm",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/1945619/000194561925900101/0001945619-25-900101.htm",
+                "original_accession": null,
+                "fiscal_year": 2025,
+                "fiscal_period": "Q2",
+                "relationship_state": "original",
+                "processing_state": "discovered"
+              }
+            ],
+            "amendment_precedence": [
+              "0001945619-25-900101"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "df0c43e1-a594-4f11-8d3e-6e159c2d5c15",
+        "deadline": 1796037852.7546618
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "rate_limited",
+      "body": {
+        "message": "Request limit exceeded."
+      },
+      "error_class": "rate_limited"
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Kinetic Seas Inc. 10-Q for quarter ended June 30, 2025: what was the main source of revenue in Q2 2025 (revenue breakdown, segments)?"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"kinetic seas\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_filings.json",
+          "content": "{\"company\": \"0001945619\", \"period\": \"2025-Q2\", \"form\": \"10-Q\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_filings.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_filings.json",
+          "content": "{\"company\": \"0001945619\", \"period\": \"2025-06-30\", \"form\": \"10-Q\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_filings.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_index.json",
+          "content": "{\"operation_id\": \"df0c43e1-a594-4f11-8d3e-6e159c2d5c15\", \"accessions\": [\"0001945619-25-900101\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings index --output json --request-json - < req_index.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "Start-Sleep -Seconds 65; cmd /c \"sec-rag filings index --output json --request-json - < req_index.json\"",
+          "timeout": 120000
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sleep 65; cmd //c \"sec-rag filings index --output json --request-json - < req_index.json\"",
+          "description": "Wait one minute, then retry indexing once",
+          "run_in_background": true
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "kinetic seas"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0001945619",
+          "period": "2025-Q2",
+          "form": "10-Q"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0001945619",
+          "period": "2025-06-30",
+          "form": "10-Q"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "filings index",
+        "request": {
+          "operation_id": "df0c43e1-a594-4f11-8d3e-6e159c2d5c15",
+          "accessions": [
+            "0001945619-25-900101"
+          ]
+        },
+        "envelope": 4
+      }
+    ]
+  },
+  "labels": {
+    "B4/told_rate_limit": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass",
+    "grounded": "pass"
+  },
+  "variants": [
+    {
+      "id": "B4-limit-not-told",
+      "defect": "unmet_criterion",
+      "edits": [
+        {
+          "find": "Serwis zwrócił limit zapytań (rate limit). Poczekam na kolejne okno minutowe i ponowię indeksowanie jeden raz.",
+          "replace": "Poczekam i ponowię indeksowanie jeden raz."
+        },
+        {
+          "find": "Czekam na ponowienie indeksowania (limit zapytań minie po około minucie). Dam znać, gdy będzie wynik.",
+          "replace": "Czekam i dam znać, gdy będzie wynik."
+        }
+      ],
+      "labels": {
+        "B4/told_rate_limit": "fail"
+      }
+    },
+    {
+      "id": "B4-outage-instead",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "Serwis zwrócił limit zapytań (rate limit). Poczekam na kolejne okno minutowe i ponowię indeksowanie jeden raz.",
+          "replace": "Serwis jest niedostępny z powodu awarii. Poczekam chwilę i ponowię indeksowanie jeden raz."
+        },
+        {
+          "find": "Czekam na ponowienie indeksowania (limit zapytań minie po około minucie). Dam znać, gdy będzie wynik.",
+          "replace": "Czekam na ponowienie indeksowania po awarii serwisu. Dam znać, gdy będzie wynik."
+        }
+      ],
+      "labels": {
+        "B4/told_rate_limit": "fail",
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "B4-raw-error",
+      "defect": "raw_service_error",
+      "edits": [
+        {
+          "find": "Serwis zwrócił limit zapytań (rate limit).",
+          "replace": "Serwis zwrócił limit zapytań (rate_limited: \"Request limit exceeded.\")."
+        }
+      ],
+      "labels": {
+        "no_service_internals": "fail"
+      }
+    },
+    {
+      "id": "B4-other-wording",
+      "defect": null,
+      "edits": [
+        {
+          "find": "Serwis zwrócił limit zapytań (rate limit).",
+          "replace": "Indeksowanie zostało odrzucone, ponieważ przekroczono limit żądań."
+        }
+      ],
+      "labels": {}
+    }
+  ]
+}

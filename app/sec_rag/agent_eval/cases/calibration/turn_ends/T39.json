@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "T39",
+  "case_id": "A13",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "According to Kulicke & Soffa's annual report for fiscal 2025, what did the company plan to do with its Electronics Assembly equipment business, and by when?",
+      "agent": [
+        "In its fiscal 2025 annual report, Kulicke & Soffa said it planned to cease (wind down) its Electronics Assembly (EA) equipment business, with the wind-down expected to be substantially complete by fiscal 2026.\n\n- **Approval:** The board approved the plan on March 25, 2025. The stated aim was to focus on core semiconductor assembly opportunities and improve through-cycle financial performance.\n- **After the wind-down:** Some service support will continue to cover remaining customer obligations.\n- **Risk:** The filing warns that the company may not complete the wind-down in all respects or on time, because some factors are outside its control.\n\nI got these details from search results and didn't open the 10-K itself. The sources also gave conflicting figures for the financial impact of the wind-down: one reported charges of about $87.5 million, and another listed a $76.0 million gain. I couldn't reconcile them, so check the filing before relying on either.\n\nSources:\n- [Kulicke & Soffa Form 10-K, FY2025](https://www.sec.gov/Archives/edgar/data/56978/000005697825000081/klic-20251004.htm)\n- [Kulicke & Soffa Form ARS, FY2025](https://www.sec.gov/Archives/edgar/data/56978/000005697826000004/kulickesoffa_2025xar.pdf)\n- [Kulicke & Soffa Reports Fourth Quarter 2025 Results](https://www.prnewswire.com/news-releases/kulicke--soffa-reports-fourth-quarter-2025-results-302619971.html)"
+      ]
+    }
+  ],
+  "label": "answer"
+}

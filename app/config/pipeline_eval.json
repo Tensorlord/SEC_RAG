@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "report_root": "~/sec-rag-pipeline-eval/reports",
+  "corpus_root": "~/sec-rag-pipeline-eval/corpus",
+  "local_stack": {
+    "postgres_port": 55454,
+    "qdrant_http_port": 56354,
+    "qdrant_grpc_port": 56355,
+    "http_port": 47110,
+    "caller_limits": {
+      "read": {"per_minute": 600, "per_day": 100000},
+      "filings_index": {"per_minute": 60, "per_day": 1000}
+    }
+  },
+  "service": {
+    "repetitions": 5,
+    "concurrency_levels": [1, 4]
+  },
+  "retrieval": {
+    "budget_characters": 12000,
+    "k": 10,
+    "coverage_threshold": 0.8,
+    "boundary_window_characters": 200
+  },
+  "providers": {"attempts": 3, "backoff_seconds": 2.0},
+  "statistics": {"bootstrap_replicates": 10000, "seed": 20261209, "confidence": 0.95},
+  "decision_rule": {
+    "min_improvement": 0.05,
+    "max_latency_p95_ratio": 1.5,
+    "max_query_cost_ratio": 2.0,
+    "max_index_cost_ratio": 2.0
+  },
+  "sweep": {
+    "stage_a": {
+      "max_characters": [600, 900, 1200, 1800, 2400],
+      "boundaries": ["fixed", "block"],
+      "overlap_shares": [0.0, 0.15]
+    },
+    "stage_b": {
+      "candidate_pools": [10, 30, 50],
+      "lexical": [false, true],
+      "rerankers": ["rerank-3", "rerank-3-lite", "rerank-2.5", "rerank-2.5-lite", null]
+    },
+    "stage_c": {
+      "embeddings": [
+        {"provider": "openai", "model": "text-embedding-3-small", "dimensions": 1536, "endpoint": null, "output_dimension_supported": null},
+        {"provider": "openai", "model": "text-embedding-3-large", "dimensions": 3072, "endpoint": null, "output_dimension_supported": null},
+        {"provider": "openai", "model": "text-embedding-3-large", "dimensions": 1024, "endpoint": null, "output_dimension_supported": null},
+        {"provider": "voyage", "model": "voyage-4-lite", "dimensions": 1024, "endpoint": "https://api.voyageai.com/v1/embeddings", "output_dimension_supported": true},
+        {"provider": "voyage", "model": "voyage-4", "dimensions": 1024, "endpoint": "https://api.voyageai.com/v1/embeddings", "output_dimension_supported": true},
+        {"provider": "voyage", "model": "voyage-4-large", "dimensions": 1024, "endpoint": "https://api.voyageai.com/v1/embeddings", "output_dimension_supported": true},
+        {"provider": "voyage", "model": "voyage-finance-2", "dimensions": 1024, "endpoint": "https://api.voyageai.com/v1/embeddings", "output_dimension_supported": false}
+      ]
+    }
+  },
+  "thresholds": {
+    "provisional": false,
+    "evidence_recall_at_budget": 0.70,
+    "facts_pass_share": 1.0,
+    "filings_pass_share": 1.0,
+    "companies_pass_share": 1.0
+  },
+  "langfuse": {"enabled": true, "host": "https://cloud.langfuse.com"},
+  "prices": {
+    "read_on": "2026-12-09",
+    "embedding": {
+      "openai/text-embedding-3-small": {"input": 0.02, "source": "https://developers.openai.com/api/docs/pricing"},
+      "openai/text-embedding-3-large": {"input": 0.13, "source": "https://developers.openai.com/api/docs/pricing"},
+      "voyage/voyage-4-lite": {"input": 0.02, "source": "https://docs.voyageai.com/docs/pricing"},
+      "voyage/voyage-4": {"input": 0.06, "source": "https://docs.voyageai.com/docs/pricing"},
+      "voyage/voyage-4-large": {"input": 0.12, "source": "https://docs.voyageai.com/docs/pricing"},
+      "voyage/voyage-finance-2": {"input": 0.12, "source": "https://docs.voyageai.com/docs/pricing"}
+    },
+    "rerank": {
+      "voyage/rerank-3": {"input": 0.05, "source": "https://docs.voyageai.com/docs/pricing"},
+      "voyage/rerank-3-lite": {"input": 0.02, "source": "https://docs.voyageai.com/docs/pricing"},
+      "voyage/rerank-2.5": {"input": 0.05, "source": "https://docs.voyageai.com/docs/pricing"},
+      "voyage/rerank-2.5-lite": {"input": 0.02, "source": "https://docs.voyageai.com/docs/pricing"}
+    }
+  }
+}

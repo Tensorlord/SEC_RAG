@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "config": {"start_date": "2025-01-01", "end_date": "2026-10-16", "forms": ["10-K", "10-Q"], "archive_base_url": "https://www.sec.gov/Archives/", "historical_counts": {"10-K": 1, "10-Q": 1}},
+  "sources": [{"key": "sanitized-conflict-index", "url": "https://www.sec.gov/Archives/edgar/full-index/2025/QTR1/master.idx", "text": "CIK|Company Name|Form Type|Date Filed|Filename\n1001|Example|10-K|2025-02-18|edgar/data/1001/0000001001-25-000055.txt\n1001|Example|10-Q|2025-02-18|edgar/data/1001/0000001001-25-000055.txt\n"}],
+  "expected_error": "Conflicting index rows for accession 0000001001-25-000055"
+}

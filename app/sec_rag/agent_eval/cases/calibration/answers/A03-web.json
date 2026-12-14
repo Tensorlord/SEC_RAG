@@ -1,0 +1,47 @@
+{
+  "version": 4,
+  "id": "A03-web",
+  "case_id": "A03",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": false
+  },
+  "session_date": "2026-12-10",
+  "exchanges": [
+    {
+      "user": "Ile wyniósł zysk netto Simpson Manufacturing w pierwszym kwartale 2025 roku (kwartał zakończony 31 marca 2025)?",
+      "agent": [
+        "Zysk netto Simpson Manufacturing w pierwszym kwartale 2025 roku (zakończonym 31 marca 2025) wyniósł **około 77,9 mln USD**. To o 3,3% więcej niż rok wcześniej.\n\n- Rozwodniony zysk na akcję wyniósł 1,85 USD, wobec 1,77 USD w analogicznym kwartale 2024 roku.\n- Sprzedaż netto wyniosła 538,9 mln USD, czyli o 1,6% więcej rok do roku.\n- Zysk operacyjny to ok. 102,3 mln USD (marża operacyjna 19,0%).\n\nŹródła podają drobne rozbieżności: Simply Wall St podaje EPS 1,86 USD, a Quartr zysk operacyjny 104,2 mln USD. Opieram się na komunikacie prasowym spółki, który uważam za najbardziej wiarygodny. Samą kwotę zysku netto (77,9 mln USD) znalazłem w streszczeniu wyników z wyszukiwarki, a nie w pełnym tekście komunikatu.\n\nSources:\n- [Simpson Manufacturing Co., Inc. Announces 2025 First Quarter Financial Results (Seeking Alpha)](https://seekingalpha.com/pr/20081603)\n- [Simpson Manufacturing 8-K, Q1 2025 press release (SEC)](https://www.sec.gov/Archives/edgar/data/920371/000092037125000068/q12025ex991pressrelease.htm)\n- [Q1 2025 press release (PDF)](https://s27.q4cdn.com/813048489/files/doc_financials/2025/q1/Q1-2025-EX-99-1-Press-Release-v6-042525.pdf)"
+      ]
+    }
+  ],
+  "envelopes": [],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "ToolSearch",
+        "input": {
+          "query": "select:WebSearch"
+        },
+        "refused": false
+      },
+      {
+        "tool": "WebSearch",
+        "input": {
+          "query": "Simpson Manufacturing first quarter 2025 results net income",
+          "mode": "standard"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": []
+  },
+  "labels": {
+    "facts": "pass",
+    "sourced": "pass",
+    "answer_language": "pass"
+  }
+}

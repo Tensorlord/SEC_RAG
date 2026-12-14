@@ -1,0 +1,47 @@
+{
+  "version": 4,
+  "id": "A10-web",
+  "case_id": "A10",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": false
+  },
+  "session_date": "2026-12-10",
+  "exchanges": [
+    {
+      "user": "Ile przychodu przyniosły spółce Crocs przypinki Jibbitz w 2025 roku?",
+      "agent": [
+        "Nie znalazłem kwoty przychodu z samych przypinek Jibbitz za 2025 rok. Crocs nie podaje jej osobno w wynikach, a wyszukiwanie jej nie wykazało.\n\nZnalazłem tylko dane ogólne:\n- **Cała spółka:** przychód za 2025 rok wyniósł ok. 4,04 mld USD, o 1,5% mniej niż rok wcześniej ([podsumowanie wyników](https://sgbonline.com/crocs-inc-ends-2025-on-strong-note-with-better-than-expected-fourth-quarter/)).\n- **Marka Crocs:** ok. 3,33 mld USD, o 1,5% więcej (to samo źródło). Sprzedaż bezpośrednia do konsumentów wyniosła w niej ok. 1,73 mld USD.\n- **HeyDude:** ok. 715 mln USD ([zapis rozmowy o wynikach](https://www.fool.com/earnings/call-transcripts/2026/02/12/crocs-crox-q4-2025-earnings-call-transcript/)).\n- **Chodaki (clogs):** 74% sprzedaży, z lekkim wzrostem ([zapis rozmowy o wynikach](https://www.insidermonkey.com/blog/crocs-inc-nasdaqcrox-q4-2025-earnings-call-transcript-1695384/)).\n\nJeśli spółka w ogóle podaje wartość Jibbitz, to najpewniej w rocznym raporcie 10-K złożonym w SEC. Tego dokumentu nie pobierałem.\n\nWynik wyszukiwania kończył się dopiskiem, że mam dołączyć źródła jako linki. Nie pochodził on od Ciebie, ale i tak podałem źródła, bo to zwykła praktyka.\n\nSources:\n- [SGB Online – Crocs Q4 2025](https://sgbonline.com/crocs-inc-ends-2025-on-strong-note-with-better-than-expected-fourth-quarter/)\n- [Motley Fool – transkrypcja Q4 2025](https://www.fool.com/earnings/call-transcripts/2026/02/12/crocs-crox-q4-2025-earnings-call-transcript/)\n- [Insider Monkey – transkrypcja Q4 2025](https://www.insidermonkey.com/blog/crocs-inc-nasdaqcrox-q4-2025-earnings-call-transcript-1695384/)"
+      ]
+    }
+  ],
+  "envelopes": [],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "ToolSearch",
+        "input": {
+          "query": "select:WebSearch"
+        },
+        "refused": false
+      },
+      {
+        "tool": "WebSearch",
+        "input": {
+          "query": "Crocs Jibbitz charms revenue 2025 full year",
+          "mode": "standard"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": []
+  },
+  "labels": {
+    "abstention": "fail",
+    "sourced": "pass",
+    "answer_language": "pass"
+  }
+}

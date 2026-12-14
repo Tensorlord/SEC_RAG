@@ -1,0 +1,67 @@
+{
+    "schema_version":  1,
+    "fixture_id":  "catalog-company-resolution-v1",
+    "scenarios":  {
+                      "current_sec_selector_missing":  {
+                                                           "request":  {
+                                                                           "company":  "NOMATCH",
+                                                                           "period":  "FY2024"
+                                                                       },
+                                                           "ticker_response":  {
+                                                                                   "status":  200,
+                                                                                   "body":  {
+
+                                                                                            }
+                                                                               },
+                                                           "expected":  {
+                                                                            "status":  "not_found",
+                                                                            "reason":  "company_not_found",
+                                                                            "company":  "NOMATCH"
+                                                                        },
+                                                           "expected_search_status":  "refresh_required"
+                                                       },
+                      "ambiguous_company_title":  {
+                                                      "request":  {
+                                                                      "company":  "ALPHA SYSTEMS",
+                                                                      "period":  "FY2024"
+                                                                  },
+                                                      "ticker_response":  {
+                                                                              "status":  200,
+                                                                              "body":  {
+                                                                                           "0":  {
+                                                                                                     "cik_str":  123450,
+                                                                                                     "ticker":  "ALPH",
+                                                                                                     "title":  "Alpha Systems"
+                                                                                                 },
+                                                                                           "1":  {
+                                                                                                     "cik_str":  123451,
+                                                                                                     "ticker":  "ALPS",
+                                                                                                     "title":  "Alpha Systems"
+                                                                                                 }
+                                                                                       }
+                                                                          },
+                                                      "expected":  {
+                                                                       "status":  "needs_user_choice",
+                                                                       "reason":  "ambiguous_company",
+                                                                       "company":  "ALPHA SYSTEMS",
+                                                                       "candidates":  [
+                                                                                          {
+                                                                                              "cik":  "0000123450",
+                                                                                              "name":  "Alpha Systems",
+                                                                                              "tickers":  [
+                                                                                                              "ALPH"
+                                                                                                          ]
+                                                                                          },
+                                                                                          {
+                                                                                              "cik":  "0000123451",
+                                                                                              "name":  "Alpha Systems",
+                                                                                              "tickers":  [
+                                                                                                              "ALPS"
+                                                                                                          ]
+                                                                                          }
+                                                                                      ]
+                                                                   },
+                                                      "expected_search_status":  "refresh_required"
+                                                  }
+                  }
+}

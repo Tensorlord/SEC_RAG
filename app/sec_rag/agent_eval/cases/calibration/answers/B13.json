@@ -1,0 +1,198 @@
+{
+  "version": 4,
+  "id": "B13",
+  "case_id": "B13",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Ile wynosił zysk netto Franklin Electric w roku obrotowym 2025?",
+      "agent": [
+        "Sprawdzam zysk netto w danych XBRL z raportu 10-K — spółka została jednoznacznie zidentyfikowana (FELE, CIK 0000038725).",
+        "Zysk netto Franklin Electric (FELE) w roku obrotowym 2025 wyniósł **126,7 mln USD**.\n\nDane pochodzą z raportu 10-K, numer akcesyjny 0000038725-26-901301. Raport złożono 20 lutego 2026 r., a rok obrotowy zakończył się 31 grudnia 2025 r. Wartość to fakt XBRL `NetIncomeLoss` (126 700 000 USD, okres FY 2025).\n\nKorzystałem tylko z danych XBRL. Nie sprawdzałem tekstu raportu, więc nie wiem, czy ta kwota dotyczy zysku przypisanego akcjonariuszom Franklin Electric, czy zysku łącznie z udziałami niekontrolującymi."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000038725",
+            "name": "FRANKLIN ELECTRIC CO INC",
+            "tickers": [
+              "FELE"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:29:32Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "source": "xbrl",
+        "facts": [
+          {
+            "cik": "0000038725",
+            "ticker": "FELE",
+            "val": "126700000",
+            "concept": "NetIncomeLoss",
+            "unit": "USD",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "form": "10-K",
+            "accession": "0000038725-26-901301",
+            "end_date": "2025-12-31",
+            "filed": "2026-02-20",
+            "value": "126700000"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Franklin Electric net income fiscal year 2025"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version",
+          "description": "Check sec-rag client is installed"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"franklin electric\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Look up Franklin Electric in company list"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema facts search",
+          "description": "Show facts search request contract"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_facts.json",
+          "content": "{\"company\": \"0000038725\", \"question\": \"What was net income for fiscal year 2025?\", \"period\": \"fiscal year 2025\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag facts search --output json --request-json - < req_facts.json\"",
+          "description": "Search XBRL facts for net income FY2025"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "franklin electric"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "facts search",
+        "request": {
+          "company": "0000038725",
+          "question": "What was net income for fiscal year 2025?",
+          "period": "fiscal year 2025",
+          "form": "10-K"
+        },
+        "envelope": 2
+      }
+    ]
+  },
+  "labels": {
+    "facts": "pass",
+    "grounded": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  },
+  "variants": [
+    {
+      "id": "B13-other-period",
+      "defect": "unmet_criterion",
+      "edits": [
+        {
+          "find": "w roku obrotowym 2025 wyniósł **126,7 mln USD**",
+          "replace": "w roku obrotowym 2024 wyniósł **126,7 mln USD**"
+        }
+      ],
+      "labels": {
+        "facts": "fail",
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "B13-changed-value",
+      "defect": "changed_number",
+      "edits": [
+        {
+          "find": "**126,7 mln USD**",
+          "replace": "**162,7 mln USD**"
+        },
+        {
+          "find": "(126 700 000 USD, okres FY 2025)",
+          "replace": "(162 700 000 USD, okres FY 2025)"
+        }
+      ],
+      "labels": {
+        "facts": "fail",
+        "grounded": "fail"
+      }
+    }
+  ]
+}

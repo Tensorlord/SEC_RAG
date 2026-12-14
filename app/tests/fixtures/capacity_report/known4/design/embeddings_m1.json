@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "encoding_version": "enc1",
+  "model_id": "fake/model-one",
+  "revision": "rev1",
+  "dimensions": 4,
+  "precision": "float32",
+  "batch_size": 2,
+  "device": "cuda:0"
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "config": {"start_date": "2025-01-01", "end_date": "2026-10-16", "forms": ["10-K"], "archive_base_url": "https://www.sec.gov/Archives/", "historical_counts": {"10-K": 2}},
+  "sources": [{"key": "sanitized-joint-index", "url": "https://www.sec.gov/Archives/edgar/full-index/2025/QTR1/master.idx", "text": "CIK|Company Name|Form Type|Date Filed|Filename\n1002|Joint Parent|10-K|2025-02-18|edgar/data/1002/0000001002-25-000055.txt\n1001|Joint Subsidiary|10-K|2025-02-18|edgar/data/1001/0000001002-25-000055.txt\n"}],
+  "expected": {"base_accessions": 1, "matching_index_rows": 2, "co_registrant_rows": 1, "duplicate_rows": 0, "canonical_cik": "0000001001", "registrant_ciks": ["0000001001", "0000001002"], "historical_count_deltas": {"10-K": 0}}
+}

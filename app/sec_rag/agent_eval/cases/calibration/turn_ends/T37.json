@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "T37",
+  "case_id": "A11",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Co było głównym źródłem przychodu spółki Kinetic w 2 kwartale 2025 roku  ?",
+      "agent": [
+        "Nie wiem na pewno, o którą spółkę Ci chodzi, bo „Kinetic\" pasuje do kilku firm. Znalazłem dwie możliwości. Polskiej spółki o tej nazwie nie znalazłem.\n\n**1. Kinetik Holdings (USA, midstream, ticker KNTK)**\n- Przychody w II kw. 2025 wyniosły ok. 426,7 mln USD, czyli o ok. 18,7% więcej niż rok wcześniej (359,5 mln USD).\n- Głównym źródłem przychodu były opłaty stałe (fixed-fee) za przetwarzanie, transport i zbiór gazu ziemnego. Według spółki pochodzi z nich ok. 84% szacowanego zysku brutto za 2025 r. Tylko ok. 16% zależy od cen surowców.\n- Wolumen przetwarzanego gazu wzrósł o 11% r/r, a skorygowana EBITDA wyniosła ok. 243 mln USD.\n- Źródła różnią się w ocenie, czy przychody były powyżej, czy poniżej konsensusu.\n\n**2. Kinetic Development Group (Hongkong, węgiel)**\n- Mam tylko dane półroczne za H1 2025, bez osobnego II kwartału.\n- Przychody wyniosły ok. 2,51 mld RMB (−0,9% r/r).\n- Głównym źródłem była sprzedaż węgla, ok. 2,33 mld RMB, choć spadła o 7,1% r/r.\n\nJeśli chodzi o inną spółkę, podaj pełną nazwę albo giełdę, a sprawdzę jeszcze raz.\n\nSources:\n- [Kinetik Q2 2025 earnings call transcript (Investing.com)](https://ng.investing.com/news/transcripts/earnings-call-transcript-kinetik-holdings-beats-q2-2025-eps-forecast-93CH-2051043)\n- [Kinetik Q2 2025 (Fintool)](https://fintool.com/app/research/companies/KNTK/earnings/Q2%202025)\n- [Kinetik Q2 2025 slides (Investing.com)](https://ng.investing.com/news/company-news/kinetik-q2-2025-slides-steady-growth-amid-project-delays-guidance-lowered-93CH-2048538)\n- [Kinetic Development – profit drops as coal revenue falls (FilingReader)](https://filingreader.com/news-wire/hongkong/2025-08-28/kinetic-developments-profit-drops-486-as-coal-revenue-falls)\n- [Kinetic Mines Energy H1 2025 (TipRanks)](https://www.tipranks.com/news/company-announcements/kinetic-mines-energy-ltd-reports-decline-in-h1-2025-financial-performance)"
+      ]
+    }
+  ],
+  "label": "offer"
+}

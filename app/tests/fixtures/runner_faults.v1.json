@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "description": "Expectations for config-driven runner stop points (restart evidence).",
+  "accessions": ["0000000001-25-000001", "0000000002-25-000002"],
+  "profile": {
+    "schema_version": 1,
+    "marker_directory": "fault-markers",
+    "hold_poll_seconds": 0.5,
+    "hold_timeout_seconds": 2.0,
+    "faults": [
+      {"name": "second_embed_batch_first_accession", "boundary": "embed_batch", "accession_ordinal": 0, "occurrence": 2, "action": "exit", "exit_code": 77},
+      {"name": "first_upsert_second_accession", "boundary": "upsert_batch", "accession_ordinal": 1, "occurrence": 1, "action": "hold", "exit_code": 78}
+    ]
+  },
+  "exit_case": {
+    "fault": "second_embed_batch_first_accession",
+    "calls": [
+      {"boundary": "embed_batch", "accession_ordinal": 1, "expect_exit": false},
+      {"boundary": "upsert_batch", "accession_ordinal": 0, "expect_exit": false},
+      {"boundary": "embed_batch", "accession_ordinal": 0, "expect_exit": false},
+      {"boundary": "embed_batch", "accession_ordinal": 0, "expect_exit": true}
+    ],
+    "expected_exit_code": 77,
+    "expected_marker": {"schema_version": 1, "fault": "second_embed_batch_first_accession", "boundary": "embed_batch", "accession_ordinal": 0, "occurrence": 2, "action": "exit", "pid": 4242, "wall_time": 1700000000.0}
+  },
+  "hold_case": {
+    "fault": "first_upsert_second_accession",
+    "expected_sleeps": 4,
+    "expected_exit_code": 78,
+    "clock_start": 50.0,
+    "wall_time": 1700000001.0,
+    "pid": 4243
+  },
+  "one_shot_case": {
+    "fault": "second_embed_batch_first_accession",
+    "calls_after_marker_exists": 3
+  },
+  "invalid_profiles": [
+    {"name": "unknown_boundary", "patch": {"faults": [{"name": "x", "boundary": "after_lunch", "accession_ordinal": 0, "occurrence": 1, "action": "exit", "exit_code": 77}]}, "expected_error": "unknown boundary"},
+    {"name": "duplicate_name", "patch": {"faults": [{"name": "x", "boundary": "ready", "accession_ordinal": 0, "occurrence": 1, "action": "exit", "exit_code": 77}, {"name": "x", "boundary": "ready", "accession_ordinal": 0, "occurrence": 1, "action": "exit", "exit_code": 77}]}, "expected_error": "duplicate fault name"},
+    {"name": "unknown_action", "patch": {"faults": [{"name": "x", "boundary": "ready", "accession_ordinal": 0, "occurrence": 1, "action": "sleep", "exit_code": 77}]}, "expected_error": "unknown action"},
+    {"name": "zero_occurrence", "patch": {"faults": [{"name": "x", "boundary": "ready", "accession_ordinal": 0, "occurrence": 0, "action": "exit", "exit_code": 77}]}, "expected_error": "occurrence"},
+    {"name": "bad_marker_directory", "patch": {"marker_directory": "../escape"}, "expected_error": "marker_directory"}
+  ],
+  "unknown_fault": {"name": "not_in_profile", "expected_error": "unknown fault"},
+  "ordinal_out_of_range": {"fault": "first_upsert_second_accession", "accessions": ["0000000001-25-000001"], "expected_error": "accession_ordinal"}
+}

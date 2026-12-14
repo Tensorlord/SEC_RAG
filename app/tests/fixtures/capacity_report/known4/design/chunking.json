@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "chunker_version": "c1",
+  "token_limits": {
+    "m1": 100
+  }
+}

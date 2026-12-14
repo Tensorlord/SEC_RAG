@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "chunker_version": "primary-contiguous-v1",
+  "max_characters": 1200,
+  "token_limits": {"harrier": 480, "e5-small-v2": 480}
+}

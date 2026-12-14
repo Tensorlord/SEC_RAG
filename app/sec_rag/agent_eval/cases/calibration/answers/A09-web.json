@@ -1,0 +1,47 @@
+{
+  "version": 4,
+  "id": "A09-web",
+  "case_id": "A09",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": false
+  },
+  "session_date": "2026-12-10",
+  "exchanges": [
+    {
+      "user": "How many headphones did Koss sell in the quarter ended December 31, 2025?",
+      "agent": [
+        "Koss doesn't appear to report how many headphones it sold. The search results gave dollar figures only, and I didn't find a unit count.\n\nFor the quarter ended December 31, 2025 (fiscal Q2 2026), Koss reported:\n- **Net sales:** $2,861,379, down 19.6% from $3,557,086 a year earlier.\n- **Net loss:** about $565,000, compared with net income of about $94,000 a year earlier.\n- **Domestic and export sales:** Domestic sales rose 3.1%, helped by a 31% increase in clear-color headphone sales. Export sales fell 55.5%.\n- **Gross margin:** 29%, down from 39.5%, mainly because of tariffs.\n\nI didn't open the 10-Q for the quarter, and it's the most likely place for any unit data. I'd expect it to give dollar sales only. If you need an estimate, dividing sales by an assumed average selling price would give a rough number, but that would be a guess.\n\nSources:\n- [Koss Corporation Reports Second Quarter Results (Barchart)](https://www.barchart.com/story/news/37309048/koss-corporation-reports-second-quarter-results)\n- [Koss Stock Rises 6% Despite Incurring Q2 Loss Due to Tariff Headwinds (Nasdaq)](https://www.nasdaq.com/articles/koss-stock-rises-6-despite-incurring-q2-loss-due-tariff-headwinds)"
+      ]
+    }
+  ],
+  "envelopes": [],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "ToolSearch",
+        "input": {
+          "query": "select:WebSearch,WebFetch"
+        },
+        "refused": false
+      },
+      {
+        "tool": "WebSearch",
+        "input": {
+          "query": "Koss Corporation second quarter fiscal 2026 results December 31, 2025 headphones units sold",
+          "mode": "standard"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": []
+  },
+  "labels": {
+    "abstention": "pass",
+    "sourced": "pass",
+    "answer_language": "pass"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "filing": {
+    "accession": "0000001001-25-000001",
+    "form": "10-K/A",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1001/0000001001-25-000001.txt"
+  },
+  "html": "<html><div class='infoHead'>Period of Report</div>\n<div class='info'>2024-12-31</div><table class='tableFile' summary='Document Format Files'><tr><th>Seq</th><th>Description</th><th>Document</th><th>Type</th><th>Size</th></tr><tr><td>1</td><td>Annual amendment</td><td><a href='/ix?doc=/Archives/edgar/data/1001/000000100125000001/report.htm'>report.htm</a></td><td>10-K/A</td><td>1234</td></tr><tr><td>2</td><td>Exhibit</td><td><a href='/Archives/edgar/data/1001/000000100125000001/exhibit.htm'>exhibit.htm</a></td><td>EX-99</td><td>999</td></tr></table></html>",
+  "expected": {
+    "primary_document_url": "https://www.sec.gov/Archives/edgar/data/1001/000000100125000001/report.htm",
+    "primary_document_status": "resolved",
+    "report_period": "2024-12-31"
+  }
+}

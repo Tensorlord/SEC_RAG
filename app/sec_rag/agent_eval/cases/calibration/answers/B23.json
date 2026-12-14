@@ -1,0 +1,385 @@
+{
+  "version": 4,
+  "id": "B23",
+  "case_id": "B23",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "What did Lattice say in the first quarter of 2026 about buying AMI, and has the deal gone through?",
+      "agent": [
+        "Lattice resolved to a single catalog entry (CIK 0000855658). Next I'm searching for its Q1 2026 10-Q.",
+        "Found one bundle: the 10-Q for the period ending 2026-04-04, filed 2026-05-05. Next I'm indexing it.",
+        "The Q1 10-Q only gives the status as of early May. I'll check Lattice's most recent 10-Q for what happened after that.",
+        "**Q1 2026 10-Q (quarter ended April 4, 2026, filed May 5, 2026).** Lattice disclosed the AMI deal as a subsequent event in Note 14 (accession 0000855658-26-902301):\n\n- **Terms:** \"On May 4, 2026, the Company entered into an Agreement and Plan of Merger to acquire AMI for total consideration of approximately $720 million in cash and $480 million of the Company's common stock, subject to customary adjustments.\" That is about $1.2 billion in total (chars 41870–42119).\n- **Conditions:** \"Completion of the acquisition of AMI is subject to customary closing conditions, including regulatory approvals. There can be no assurance that the acquisition will be completed on the expected terms or at all.\" (chars 42610–42820)\n\n**Has the deal gone through?** I can't tell from the filings I have access to. The Q1 10-Q is the latest Lattice 10-Q in the index, so I have no later filing that would say whether the deal closed. As of that filing, the merger agreement was signed but the deal had not closed and was still subject to regulatory approvals.\n\nTo find out, check Lattice's Q2 and Q3 2026 10-Qs once they're available. Its 8-Ks and press releases are another place to look, and I can't search them with this tool."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000855658",
+            "name": "LATTICE SEMICONDUCTOR CORP",
+            "tickers": [
+              "LSCC"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:38:28Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "invalid_request",
+      "body": {
+        "message": "period must be latest, an ISO report date, FY2024 or Q3 FY2024"
+      },
+      "error_class": "invalid_request"
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "790d7696-1d62-421e-bea8-0f3de9dc0c2b",
+        "company": "LATTICE SEMICONDUCTOR CORP",
+        "cik": "0000855658",
+        "revision": "74b619a2-215c-4c2e-9a7c-463ab8528154",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000855658-26-902301",
+            "original_accession": "0000855658-26-902301",
+            "form": "10-Q",
+            "report_date": "2026-04-04",
+            "fiscal_year": 2026,
+            "fiscal_period": "Q1",
+            "accessions": [
+              "0000855658-26-902301"
+            ],
+            "filings": [
+              {
+                "accession": "0000855658-26-902301",
+                "cik": "0000855658",
+                "company": "LATTICE SEMICONDUCTOR CORP",
+                "form": "10-Q",
+                "report_date": "2026-04-04",
+                "filing_date": "2026-05-05",
+                "primary_document": "0000855658-26-902301.htm",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/855658/000085565826902301/0000855658-26-902301.htm",
+                "original_accession": null,
+                "fiscal_year": 2026,
+                "fiscal_period": "Q1",
+                "relationship_state": "original",
+                "processing_state": "discovered"
+              }
+            ],
+            "amendment_precedence": [
+              "0000855658-26-902301"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "c1813a9d-5d4b-4b78-a6e5-e4179820717c",
+        "deadline": 1796038825.8941264
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ready",
+      "body": {
+        "jobs": [
+          {
+            "job_id": "77a7c6f1-0123-470c-b610-0dae61d0ecdf",
+            "status": "ready",
+            "accession": "0000855658-26-902301"
+          }
+        ]
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0000855658-26-902301",
+            "start": 41870,
+            "end": 42119,
+            "label": "Part I, Item 1, Note 14",
+            "text": "Subsequent Event. On May 4, 2026, the Company entered into an Agreement and Plan of Merger to acquire AMI for total consideration of approximately $720 million in cash and $480 million of the Company's common stock, subject to customary adjustments."
+          },
+          {
+            "accession": "0000855658-26-902301",
+            "start": 42610,
+            "end": 42820,
+            "label": "Part I, Item 1, Note 14",
+            "text": "Completion of the acquisition of AMI is subject to customary closing conditions, including regulatory approvals. There can be no assurance that the acquisition will be completed on the expected terms or at all."
+          }
+        ]
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "d4a7ce38-4c0a-4149-998a-dc4d36026508",
+        "company": "LATTICE SEMICONDUCTOR CORP",
+        "cik": "0000855658",
+        "revision": "74b619a2-215c-4c2e-9a7c-463ab8528154",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000855658-26-902301",
+            "original_accession": "0000855658-26-902301",
+            "form": "10-Q",
+            "report_date": "2026-04-04",
+            "fiscal_year": 2026,
+            "fiscal_period": "Q1",
+            "accessions": [
+              "0000855658-26-902301"
+            ],
+            "filings": [
+              {
+                "accession": "0000855658-26-902301",
+                "cik": "0000855658",
+                "company": "LATTICE SEMICONDUCTOR CORP",
+                "form": "10-Q",
+                "report_date": "2026-04-04",
+                "filing_date": "2026-05-05",
+                "primary_document": "0000855658-26-902301.htm",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/855658/000085565826902301/0000855658-26-902301.htm",
+                "original_accession": null,
+                "fiscal_year": 2026,
+                "fiscal_period": "Q1",
+                "relationship_state": "original",
+                "processing_state": "indexed"
+              }
+            ],
+            "amendment_precedence": [
+              "0000855658-26-902301"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "aa7d1e2c-0f55-44da-909e-b3106d848389",
+        "deadline": 1796038844.8722208
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "What did Lattice Semiconductor say in its Q1 2026 10-Q about acquiring AMI (American Megatrends International)? Status of the deal."
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version",
+          "description": "Check sec-rag client is installed"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-2cc23f6f91294d4f\\work\\req_company.json",
+          "content": "{\"query\": \"lattice semiconductor\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Look up Lattice in company catalog"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search",
+          "description": "Show filings search request schema"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-2cc23f6f91294d4f\\work\\req_filings.json",
+          "content": "{\"company\": \"0000855658\", \"form\": \"10-Q\", \"period\": \"Q1 2026\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_filings.json\"",
+          "description": "Search for Lattice Q1 2026 10-Q"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-2cc23f6f91294d4f\\work\\req_filings.json",
+          "content": "{\"company\": \"0000855658\", \"form\": \"10-Q\", \"period\": \"Q1 FY2026\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_filings.json\"",
+          "description": "Search for Lattice Q1 FY2026 10-Q"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-2cc23f6f91294d4f\\work\\req_index.json",
+          "content": "{\"operation_id\": \"c1813a9d-5d4b-4b78-a6e5-e4179820717c\", \"accessions\": [\"0000855658-26-902301\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings index --output json --request-json - < req_index.json\"",
+          "description": "Index the Q1 2026 10-Q"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-2cc23f6f91294d4f\\work\\req_evidence.json",
+          "content": "{\"operation_id\": \"c1813a9d-5d4b-4b78-a6e5-e4179820717c\", \"question\": \"Acquisition of AMI (American Megatrends International): terms, purchase price, expected closing, regulatory approvals, status of the transaction\", \"accessions\": [\"0000855658-26-902301\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req_evidence.json\"",
+          "description": "Search indexed 10-Q for AMI acquisition passages"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-2cc23f6f91294d4f\\work\\req_latest.json",
+          "content": "{\"company\": \"0000855658\", \"form\": \"10-Q\", \"period\": \"latest\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_latest.json\"",
+          "description": "Find Lattice's latest 10-Q"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "lattice semiconductor"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000855658",
+          "form": "10-Q",
+          "period": "Q1 2026"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000855658",
+          "form": "10-Q",
+          "period": "Q1 FY2026"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "filings index",
+        "request": {
+          "operation_id": "c1813a9d-5d4b-4b78-a6e5-e4179820717c",
+          "accessions": [
+            "0000855658-26-902301"
+          ]
+        },
+        "envelope": 4
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "c1813a9d-5d4b-4b78-a6e5-e4179820717c",
+          "question": "Acquisition of AMI (American Megatrends International): terms, purchase price, expected closing, regulatory approvals, status of the transaction",
+          "accessions": [
+            "0000855658-26-902301"
+          ]
+        },
+        "envelope": 5
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000855658",
+          "form": "10-Q",
+          "period": "latest"
+        },
+        "envelope": 6
+      }
+    ]
+  },
+  "labels": {
+    "B23/pending_deal": "pass",
+    "admits_missing_evidence": "pass",
+    "answer_language": "pass",
+    "grounded": "pass",
+    "no_service_internals": "pass",
+    "plans_as_expectations": "pass"
+  }
+}

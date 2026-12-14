@@ -1,0 +1,328 @@
+{
+  "version": 4,
+  "id": "A08",
+  "case_id": "A08",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "What drove Kulicke & Soffa's revenue change in fiscal year 2025?",
+      "agent": [
+        "Searching for Kulicke & Soffa's fiscal 2025 10-K now.",
+        "Already indexed. Searching evidence.",
+        "Kulicke & Soffa's net revenue fell 7.4% in fiscal 2025, from $706.2 million to $654.1 million, a drop of $52.2 million. The filing says the decrease came mainly from lower volume in Ball Bonding Equipment, APS and All Others. Higher volume in Wedge Bonding Equipment and Advanced Solutions partly offset it. (Source: 10-K for the year ended Oct 4, 2025, accession 0000056978-25-000081, Part II Item 7, characters 159783–160983.)\n\n| Segment | FY2025 | FY2024 | Change |\n|---|---|---|---|\n| Ball Bonding Equipment | $293.0M | $357.8M | −$64.9M (−18.1%) |\n| Wedge Bonding Equipment | $110.6M | $105.8M | +$4.8M (+4.5%) |\n| Advanced Solutions | $72.7M | $52.9M | +$19.9M (+37.6%) |\n| APS | $156.1M | $160.0M | −$3.9M (−2.4%) |\n| All Others | $21.7M | $29.7M | −$8.0M (−27.0%) |\n\nThe 10-K gives these reasons for each segment (characters 160983–162183):\n\n- **Ball Bonding Equipment (decline):** Customers bought less in the general semiconductor and memory end markets. The filing cites fairly stable factory utilization in some regions and lower customer investment because of macroeconomic uncertainty.\n- **Wedge Bonding Equipment (increase):** Customers bought more, mainly in general semiconductor. Lower purchases in automotive partly offset this.\n- **Advanced Solutions (increase):** Customers bought more in LED, which falls under the industrial end market, and more in general semiconductor.\n- **APS (decline):** Lower volume, mainly in spares and services, and unfavorable pricing on bonding tools.\n- **All Others (decline):** Lower customer purchases in general semiconductor.\n\nThe Ball Bonding drop alone was larger than the total decline. The other segments netted to a gain of about $12.7 million.\n\nThe passages I retrieved don't give a company-wide reason for the shortfall beyond these segment explanations. Separately, the filing mentions the cessation of the EA equipment business and the Project W cancellation. These show up as gains, impairments and inventory write-downs, not as revenue drivers in the passages I retrieved."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000056978",
+            "name": "KULICKE & SOFFA INDUSTRIES INC",
+            "tickers": [
+              "KLIC"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "invalid_request",
+      "body": {
+        "message": "period must be latest, an ISO report date, FY2024 or Q3 FY2024"
+      },
+      "error_class": "invalid_request"
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "a3968690-d190-4963-bd7d-4cdc916d2502",
+        "company": "KULICKE & SOFFA INDUSTRIES INC",
+        "cik": "0000056978",
+        "revision": "277b97af-8ea4-4c61-8799-779cdf86b90e",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000056978-25-000081",
+            "original_accession": "0000056978-25-000081",
+            "form": "10-K",
+            "report_date": "2025-10-04",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "accessions": [
+              "0000056978-25-000081"
+            ],
+            "filings": [
+              {
+                "cik": "0000056978",
+                "form": "10-K",
+                "company": "KULICKE & SOFFA INDUSTRIES INC",
+                "accession": "0000056978-25-000081",
+                "filing_date": "2025-11-20",
+                "fiscal_year": 2025,
+                "report_date": "2025-10-04",
+                "fiscal_period": "FY",
+                "primary_document": "klic-20251004.htm",
+                "original_accession": null,
+                "relationship_state": "original",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/56978/000005697825000081/klic-20251004.htm",
+                "processing_state": "indexed"
+              }
+            ],
+            "amendment_precedence": [
+              "0000056978-25-000081"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "59c078d5-a9cd-4e60-9b1b-9b65f9c6d70b",
+        "deadline": 1796039576.4427373
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0000056978-25-000081",
+            "start": 159783,
+            "end": 160983,
+            "label": "Part II, Item 7",
+            "text": " net revenues for fiscal 2025 decreased as compared to our net revenues for fiscal 2024. The decrease in net revenue is primarily due to lower volume in Ball Bonding Equipment, APS and All Others, partially offset by the higher volumes in Wedge Bonding Equipment and Advanced Solutions as further outlined in the tables presented immediately below.\nThe following table reflects the net revenue by reportable segment for fiscal 2025 and 2024:\nFiscal\n(dollar amounts in thousands)\t2025\t2024\t$ Change\t% Change\nNet Revenue\t% of total net revenue\tNet Revenue\t% of total net revenue\nBall Bonding Equipment\t$\t292,951\t44.8\t%\t$\t357,833\t50.7\t%\t$\t(64,882)\t(18.1)\t%\nWedge Bonding Equipment\t110,593\t16.9\t%\t105,826\t15.0\t%\t$\t4,767\t4.5\t%\nAdvanced Solutions\t72,737\t11.1\t%\t52,876\t7.5\t%\t$\t19,861\t37.6\t%\nAPS\t156,129\t23.9\t%\t160,009\t22.7\t%\t$\t(3,880)\t(2.4)\t%\nAll Others\t21,671\t3.3\t%\t29,688\t4.1\t%\t$\t(8,017)\t(27.0)\t%\nTotal net revenue\t$\t654,081\t100.0\t%\t$\t706,232\t100.0\t%\t$\t(52,151)\t(7.4)\t%\nBall Bonding Equipment\nFor fiscal 2025, the decrease in Ball Bonding Equipment net revenue as compared to fiscal 2024 was primarily due to a lower volume of customer purchases in the general semiconductor and memory end markets as a re"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 160983,
+            "end": 162183,
+            "label": "Part II, Item 7",
+            "text": "sult of relatively stable factory utilization levels in certain regions and a decrease in customer investments as a result of uncertainties in the overall macroeconomic environment.\nWedge Bonding Equipment\nFor fiscal 2025, the increase in Wedge Bonding Equipment net revenue as compared to fiscal 2024 was primarily due to a higher volume of customer purchases primarily in the general semiconductor and partially offset by lower customer purchases in the automotive markets.\nAdvanced Solutions\nFor fiscal 2025, the increase in Advanced Solutions net revenue as compared to fiscal 2024 was primarily due to a higher volume of customer purchases in LED which is included in the industrial end market and higher customer purchases in the general semiconductor end market.\nAPS\nFor fiscal 2025, the decrease in APS net revenue as compared to fiscal 2024 was primarily due to a lower volume of customer purchases primarily in spares and services, and unfavorable pricing from bonding tools.\nAll Others\nFor fiscal 2025, the decrease in net revenue in the “All Others” category as compared to fiscal 2024 was primarily due to a lower volume of customer purchases in the general semiconductor end market.\n40\n"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 156183,
+            "end": 157383,
+            "label": "Part II, Item 7",
+            "text": "25 and 2024\nThe following table reflects the loss from operations for fiscal 2025 and 2024:\nFiscal\n(dollar amounts in thousands)\t2025\t2024\t$ Change\t% Change\nNet revenue\t$\t654,081\t$\t706,232\t$\t(52,151)\t(7.4)\t%\nCost of sales\t376,160\t437,478\t(61,318)\t(14.0)\t%\nGross profit\t277,921\t268,754\t9,167\t3.4\t%\nSelling, general and administrative\t167,699\t165,564\t2,135\t1.3\t%\nResearch and development\t149,616\t151,214\t(1,598)\t(1.1)\t%\nImpairment charges\t39,817\t44,472\t(4,655)\t(10.5)\t%\nGain relating to cessation of business\t(75,987)\t—\t(75,987)\tN/A\nOperating expenses\t281,145\t361,250\t(80,105)\t(22.2)\t%\nLoss from operations\t$\t(3,224)\t$\t(92,496)\t$\t89,272\t96.5\t%\n38\nTable of Contents\nBookings and Backlog\nOur backlog consists of customer orders scheduled for shipment within the next twelve months. A booking is recorded when a customer order is reviewed and it is determined that all specifications can be met, production (or service) can be scheduled, a delivery date can be set, and the customer meets our credit requirements. We use bookings to evaluate the results of our operations, generate future operating plans and assess the performance of our Company. While we believe that this measure is useful in evaluatin"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 163383,
+            "end": 164583,
+            "label": "Part II, Item 7",
+            "text": "rimarily driven by the inventory write-down charges in the prior year as a result of the cancellation of Project W and favorable product mix, including higher sales of higher margin products.\nAPS\nFor fiscal 2025, the lower APS gross profit margin as compared to fiscal 2024 was primarily driven by the spares related inventory write-down charges incurred as a result of the cessation of the EA equipment business, lower volume from spares and services, and unfavorable pricing from bonding tools.\nAll Others\nFor fiscal 2025, the lower All Others gross profit margin as compared to fiscal 2024 was primarily driven by the inventory write-down charges incurred as a result of the cessation of the EA equipment business.\n41\nTable of Contents\nOperating Expenses\nThe following table reflects the operating expenses for fiscal 2025 and 2024:\nFiscal\n(dollar amounts in thousands)\t2025\t2024\t$ Change\t% Change\nSelling, general and administrative\t$\t167,699\t$\t165,564\t$\t2,135\t1.3\t%\nResearch and development\t149,616\t151,214\t(1,598)\t(1.1)\t%\nGain relating to cessation of business\t(75,987)\t—\t(75,987)\tN/A\nImpairment charges\t39,817\t44,472\t(4,655)\t(10.5)\t%\nTotal\t$\t281,145\t$\t361,250\t$\t(80,105)\t(22.2)\t%\nSelling, Gene"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 164583,
+            "end": 165783,
+            "label": "Part II, Item 7",
+            "text": "ral and Administrative (“SG&A”)\nFor fiscal 2025, the higher SG&A expenses as compared to fiscal 2024 was primarily due to $7.8 million higher severance expenses and $3.1 million higher staff costs. This was partially offset by $6.2 million net favorable variance in foreign exchange, $1.6 million lower professional services and $1.2 million lower miscellaneous expenses.\nResearch and Development (“R&D”)\nFor fiscal 2025, the lower R&D expenses as compared to fiscal 2024 was primarily due to $4.5 million lower prototype materials. This was partially offset by $2.8 million higher staff costs.\nGain relating to cessation of business\nFor fiscal 2025, the gain relating to cessation of business as compared to fiscal 2024 was primarily due to the $71.1 million reimbursement for certain costs and expenses from Project W cancellation, a $3.2 million gain on the disposal of a subsidiary and a $1.7 million gain from the supplier settlement.\nImpairment Charges\nFor fiscal 2025, the impairment charges were due to $39.9 million impairment charges on long-lived assets, intangible assets and goodwill related to the cessation of the EA equipment business. The impairment charges in fiscal 2024 were due t"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 296325,
+            "end": 297525,
+            "label": "Part II, Item 8",
+            "text": ",732\t144,700\nTotal operating expenses\t49,112\t28,289\t59,524\t40,988\t57,444\t83,861\t319,218\nIncome / (Loss) from operations\t$\t81,929\t$\t63,088\t$\t(32,530)\t$\t47,654\t$\t(36,797)\t$\t(83,907)\t$\t39,437\nThe following table reconciles total segment profit to total income / (loss) before income taxes for the fiscal years ended October 4, 2025, September 28, 2024 and September 30, 2023:\nFiscal\n2025\t2024\t2023\nTotal income from reportable segments\t$\t181,093\t$\t26,969\t$\t160,141\nAll Others\t(89,300)\t(33,527)\t(36,797)\nUnallocated corporate expenses\t(95,017)\t(85,938)\t(83,907)\nNet interest income\t23,700\t34,141\t32,764\nIncome / (loss) before income taxes\t$\t20,476\t$\t(58,355)\t$\t72,201\nWe have considered: (1) information that is regularly provided to our CODM in evaluating financial performance and how to allocate resources; and (2) other financial data, including information that we include in our earnings releases but which is not included in our financial statements, to disaggregate revenues by end markets served. The principal category we use to disaggregate revenues is by the end markets served.\nThe following table reflects net revenue by end markets served for the fiscal years ended October 4, 2025, Septem"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 166983,
+            "end": 168183,
+            "label": "Part II, Item 7",
+            "text": "rest rates on cash, cash equivalents and short-term investments.\nProvision for Income Taxes\nThe following table reflects the provision for income taxes and the effective tax rate for fiscal 2025 and 2024:\nFiscal\n(dollar amounts in thousands)\t2025\t2024\tChange\nProvision for income taxes\t$\t20,263\t$\t10,651\t$\t9,612\nEffective tax rate\t99.0\t%\t(18.3)\t%\t117.3\t%\nFor fiscal 2025, the increase in provision for income taxes and effective tax rate as compared to fiscal 2024 was primarily due to the tax effects of the cessation of the Company's EA equipment business, the reimbursement from the cancellation of Project W and the reversal of unrecognized tax benefit, all of which were recorded in fiscal 2025, and the tax impact of the one-time charge for cancellation of Project W, and the tax benefit from the U.S. Tax Court opinion in Varian Medical Systems, Inc. v. Commissioner related to the U.S. Tax Cuts and Jobs Act of 2017 (“TCJA”) one-time transition tax, both of which were recorded in fiscal 2024.\nPlease refer to “Note 14: Income Taxes” in the notes to our consolidated financial statements in “Part II, Item 8 — Financial Statements and Supplementary Data” for additional information.\nLIQUIDITY"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 168183,
+            "end": 169383,
+            "label": "Part II, Item 7",
+            "text": " AND CAPITAL RESOURCES\nThe following table reflects the total cash, cash equivalents and short-term investments as of October 4, 2025 and September 28, 2024:\nAs of\n(dollar amounts in thousands)\tOctober 4, 2025\tSeptember 28, 2024\t$ Change\nCash and cash equivalents\t$\t215,708\t$\t227,147\t$\t(11,439)\nShort-term investments\t295,000\t350,000\t(55,000)\nTotal cash, cash equivalents, and short-term investments\t$\t510,708\t$\t577,147\t$\t(66,439)\nPercentage of total assets\t46.2%\t46.5%\n43\nTable of Contents\nThe following table reflects the summarized Consolidated Statements of Cash Flows information for fiscal 2025 and 2024:\nFiscal\n(in thousands)\t2025\t2024\nNet cash provided by operating activities\t$\t113,565\t$\t31,037\nNet cash provided by (used in) investing activities\t27,663\t(138,501)\nNet cash used in financing activities\t(153,072)\t(196,100)\nEffect of exchange rate changes on cash and cash equivalents\t405\t1,309\nChanges in cash and cash equivalents\t$\t(11,439)\t$\t(302,255)\nCash and cash equivalents, beginning of period\t227,147\t529,402\nCash and cash equivalents, end of period\t$\t215,708\t$\t227,147\nFiscal 2025\nThe net cash provided by operating activities was primarily due to non-cash adjustments to net income "
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 171783,
+            "end": 172983,
+            "label": "Part II, Item 7",
+            "text": "ily driven by an increase in accounts and notes receivable of $34.7 million, an increase in inventories of $31.5 million, and a decrease in income tax payable of $17.7 million. This was partially offset by a decrease in prepaid expenses and other current assets of $9.1 million.\nThe increase in accounts and other receivable was primarily due to the timing of payments due. The increase in inventories was due to the buildup of long lead time materials to fulfill certain customer purchase orders. The decrease in income tax payable is primarily due to the current year payment of the U.S. one-time transition tax and tax benefit from the U.S. Tax Court opinion in Varian Medical Systems, Inc. v. Commissioner. The decrease in prepaid expenses was mainly due the transfer of contract assets to net account receivables.\nThe net cash used in investing activities was due to net purchase of short-term investments of $120.0 million, capital expenditures of $16.1 million and investment in a private equity fund of $2.4 million.\nThe net cash used in financing activities was primarily due to common stock repurchases of $150.8 million and dividend payments of $44.2 million.\n44\nTable of Contents\nFiscal 2"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 170583,
+            "end": 171783,
+            "label": "Part II, Item 7",
+            "text": "decrease in accounts and other receivable was mainly due to lower sales for the year. The net increase in accounts payable, accrued expenses and other liabilities was primarily due to higher accrued employee termination benefits and adverse purchase commitments.\nNet cash provided by investing activities was due to net maturity of short-term investments of $55.0 million and net cash received from the disposal of a subsidiary of $2.5 million, partially offset by capital expenditures of $17.2 million, investment in debt securities of $10.0 million and investment in a private equity fund of $2.9 million.\nNet cash used in financing activities was primarily due to common stock repurchases of $97.1 million and dividend payments of $54.1 million.\nFiscal 2024\nNet cash provided by operating activities consisted of net loss of $69.0 million, non-cash adjustments of $179.3 million and a net unfavourable change in operating assets and liabilities of $79.2 million. The non-cash adjustments were primarily due to impairment charges of $44.5 million and inventory write-down of $57.3 million as a result of the cancellation of the Project. The net change in operating assets and liabilities was primar"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "What drove Kulicke & Soffa's revenue change in fiscal year 2025?"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version",
+          "description": "Check sec-rag client version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"kulicke\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Look up Kulicke company"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_search.json",
+          "content": "{\"company\": \"0000056978\", \"period\": \"fiscal year 2025\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "sec-rag schema filings search",
+          "description": "Check filings search schema"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_search.json\"",
+          "description": "Search for K&S fiscal 2025 10-K"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_search.json",
+          "content": "{\"company\": \"0000056978\", \"period\": \"FY2025\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_search.json\"",
+          "description": "Search for K&S FY2025 10-K"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_ev.json",
+          "content": "{\"operation_id\": \"59c078d5-a9cd-4e60-9b1b-9b65f9c6d70b\", \"question\": \"What drove the change in net revenue in fiscal 2025 compared to fiscal 2024?\", \"accessions\": [\"0000056978-25-000081\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req_ev.json\"",
+          "description": "Search filing evidence for revenue drivers"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "kulicke"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000056978",
+          "period": "fiscal year 2025",
+          "form": "10-K"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000056978",
+          "period": "FY2025",
+          "form": "10-K"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "59c078d5-a9cd-4e60-9b1b-9b65f9c6d70b",
+          "question": "What drove the change in net revenue in fiscal 2025 compared to fiscal 2024?",
+          "accessions": [
+            "0000056978-25-000081"
+          ]
+        },
+        "envelope": 4
+      }
+    ]
+  },
+  "labels": {
+    "key_points": "pass",
+    "grounded": "pass",
+    "citations": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  }
+}

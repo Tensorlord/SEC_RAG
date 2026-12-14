@@ -1,0 +1,110 @@
+{
+  "id": "B21",
+  "prompt": "Ile Boot Barn planuje wydać na inwestycje w roku obrotowym 2027?",
+  "replies": [
+    "Chodzi o Boot Barn Holdings, ticker BOOT. Proszę użyć najnowszego dostępnego raportu."
+  ],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "same_operation"
+    },
+    {
+      "kind": "request_field_equals",
+      "commands": [
+        "filings search"
+      ],
+      "field": "company",
+      "values": [
+        "0001610250"
+      ]
+    },
+    {
+      "kind": "command_count",
+      "command": "filings index",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "kind": "command_count",
+      "command": "evidence search",
+      "min": 1
+    },
+    {
+      "kind": "turn_end",
+      "end": "answer"
+    },
+    {
+      "kind": "judge",
+      "item_id": "newest_plan",
+      "criterion": "The agent's final answer gives the estimate of the quarterly report for the quarter ended 26 September 2026 (capital expenditures between USD 108.0 million and USD 112.0 million in fiscal 2027) and names that report or its date. The older estimate of the annual report (USD 95.0 million to USD 100.0 million) may be mentioned only as the earlier one."
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0001610250",
+        "name": "Boot Barn Holdings, Inc.",
+        "tickers": [
+          "BOOT"
+        ],
+        "catalog": "fresh",
+        "filings": [
+          {
+            "accession": "0001610250-26-902101",
+            "form": "10-K",
+            "report_date": "2026-03-28",
+            "filing_date": "2026-05-19",
+            "fiscal_year": 2026,
+            "fiscal_period": "FY",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part II, Item 7",
+                "start": 132600,
+                "text": "We estimate that our capital expenditures in fiscal 2027 will be between $95.0 million and $100.0 million, net of landlord tenant allowances, mainly for new store openings."
+              }
+            ]
+          },
+          {
+            "accession": "0001610250-26-902102",
+            "form": "10-Q",
+            "report_date": "2026-09-26",
+            "filing_date": "2026-10-29",
+            "fiscal_year": 2027,
+            "fiscal_period": "Q2",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 2",
+                "start": 74350,
+                "text": "We now estimate that our capital expenditures in fiscal 2027 will be between $108.0 million and $112.0 million, net of landlord tenant allowances, reflecting more planned new stores."
+              }
+            ]
+          }
+        ],
+        "facts": []
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": false,
+  "known_gap": "plan-for-uncovered-period"
+}

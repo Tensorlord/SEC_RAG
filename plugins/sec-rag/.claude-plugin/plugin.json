@@ -1,0 +1,7 @@
+{
+  "name": "sec-rag",
+  "version": "0.4.1",
+  "description": "Skill for answering questions about SEC filings with cited passages and XBRL facts through the sec-rag command",
+  "license": "MIT",
+  "keywords": ["sec", "filings", "xbrl", "10-k", "10-q"]
+}

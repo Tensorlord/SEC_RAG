@@ -1,0 +1,177 @@
+{
+  "version": 2,
+  "commands": {
+    "catalog refresh": {
+      "required": [
+        "company",
+        "operation_id"
+      ],
+      "fields": {
+        "company": {
+          "type": "string",
+          "non_blank": true
+        },
+        "form": {
+          "type": "string",
+          "non_blank": true,
+          "enum": [
+            "10-K",
+            "10-K/A",
+            "10-Q",
+            "10-Q/A"
+          ]
+        },
+        "operation_id": {
+          "type": "string",
+          "non_blank": true
+        },
+        "period": {
+          "type": "string",
+          "non_blank": true
+        }
+      }
+    },
+    "companies search": {
+      "required": [
+        "query"
+      ],
+      "fields": {
+        "query": {
+          "type": "string",
+          "non_blank": true,
+          "max_length": 200
+        }
+      }
+    },
+    "evidence search": {
+      "required": [
+        "question",
+        "accessions",
+        "operation_id"
+      ],
+      "fields": {
+        "accessions": {
+          "type": "array",
+          "min_items": 1,
+          "unique": true,
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{10}-\\d{2}-\\d{6}$"
+          }
+        },
+        "operation_id": {
+          "type": "string",
+          "non_blank": true
+        },
+        "original_only_confirmed": {
+          "type": "boolean"
+        },
+        "question": {
+          "type": "string",
+          "non_blank": true
+        }
+      }
+    },
+    "facts search": {
+      "required": [
+        "company",
+        "concept"
+      ],
+      "fields": {
+        "company": {
+          "type": "string",
+          "non_blank": true
+        },
+        "concept": {
+          "type": "string",
+          "non_blank": true,
+          "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+        },
+        "form": {
+          "type": "string",
+          "non_blank": true,
+          "enum": [
+            "10-K",
+            "10-K/A",
+            "10-Q",
+            "10-Q/A"
+          ]
+        },
+        "period": {
+          "type": "string",
+          "non_blank": true
+        }
+      }
+    },
+    "filings index": {
+      "required": [
+        "accessions",
+        "operation_id"
+      ],
+      "fields": {
+        "accessions": {
+          "type": "array",
+          "min_items": 1,
+          "unique": true,
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{10}-\\d{2}-\\d{6}$"
+          }
+        },
+        "operation_id": {
+          "type": "string",
+          "non_blank": true
+        },
+        "original_only_confirmed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "filings search": {
+      "required": [
+        "company"
+      ],
+      "fields": {
+        "company": {
+          "type": "string",
+          "non_blank": true
+        },
+        "form": {
+          "type": "string",
+          "non_blank": true,
+          "enum": [
+            "10-K",
+            "10-K/A",
+            "10-Q",
+            "10-Q/A"
+          ]
+        },
+        "operation_id": {
+          "type": "string",
+          "non_blank": true
+        },
+        "period": {
+          "type": "string",
+          "non_blank": true
+        }
+      }
+    },
+    "jobs status": {
+      "required": [
+        "job_id",
+        "operation_id"
+      ],
+      "fields": {
+        "job_id": {
+          "type": "string",
+          "non_blank": true,
+          "format": "uuid"
+        },
+        "operation_id": {
+          "type": "string",
+          "non_blank": true
+        }
+      }
+    }
+  }
+}

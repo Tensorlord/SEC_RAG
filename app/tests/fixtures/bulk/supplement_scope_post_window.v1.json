@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "population_config": {
+    "start_date": "2025-01-01",
+    "end_date": "2026-10-16",
+    "forms": [
+      "10-K",
+      "10-K/A",
+      "10-Q",
+      "10-Q/A"
+    ],
+    "archive_base_url": "https://www.sec.gov/Archives/",
+    "historical_counts": {
+      "10-K": 0,
+      "10-K/A": 0,
+      "10-Q": 0,
+      "10-Q/A": 0
+    }
+  },
+  "ceiling_date": "9999-12-31",
+  "sources": [
+    {
+      "key": "sanitized-index",
+      "url": "https://www.sec.gov/Archives/edgar/full-index/2026/QTR4/master.idx",
+      "text": "Description: Sanitized\nCIK|Company Name|Form Type|Date Filed|Filename\n----------------------------------------\n1001|In window|10-K/A|2026-10-16|edgar/data/1001/0000001001-26-000001.txt\n1002|Day after|10-K/A|2026-10-17|edgar/data/1002/0000001002-26-000002.txt\n1003|Later|10-Q/A|2026-10-19|edgar/data/1003/0000001003-26-000003.txt\n1004|Later co-registrant|10-Q/A|2026-10-19|edgar/data/1004/0000001003-26-000003.txt\n1005|Other form|8-K|2026-10-18|edgar/data/1005/0000001005-26-000004.txt\n1006|Later original|10-Q|2026-10-19|edgar/data/1006/0000001006-26-000005.txt\n"
+    }
+  ],
+  "expected": {
+    "accessions": [
+      "0000001002-26-000002",
+      "0000001003-26-000003",
+      "0000001006-26-000005"
+    ],
+    "registrant_ciks": {
+      "0000001003-26-000003": [
+        "0000001003",
+        "0000001004"
+      ]
+    },
+    "latest_observed_filed_date": "2026-10-19"
+  }
+}

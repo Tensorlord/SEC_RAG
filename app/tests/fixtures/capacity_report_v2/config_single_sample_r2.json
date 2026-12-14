@@ -1,0 +1,396 @@
+{
+  "schema_version": 2,
+  "report_name": "capacity-report-v2-fixture",
+  "contract": {
+    "name": "fixture-contract",
+    "path": "../capacity_report/contract.json"
+  },
+  "design": {
+    "sample": "../capacity_report/known4/design/sample.json",
+    "selection": "../capacity_report/known4/design/selection.json",
+    "runner_manifest": "../capacity_report/known4/design/runner_manifest.jsonl",
+    "sec_access": "../capacity_report/known4/design/sec_access.json",
+    "parsing_config": "../capacity_report/known4/design/parsing.json",
+    "chunking_config": "../capacity_report/known4/design/chunking.json"
+  },
+  "population": {
+    "historical_index_rows": 410,
+    "unique_accessions": 404,
+    "registrant_alias_rows": 6,
+    "supplemental_documents": {
+      "count": null,
+      "status": "unknown",
+      "reason": "fixture: supplements outside the window are not enumerated"
+    }
+  },
+  "models": [
+    {
+      "name": "m1",
+      "embedding_config": "../capacity_report/known4/design/embeddings_m1.json",
+      "token_counter": "m1",
+      "replicates": [
+        {
+          "role": "replicate_1_confounded",
+          "label": "kept attempt (confounded)",
+          "run_root": "worlds/r1",
+          "inputs": {
+            "stage_table": "worlds/r1/stage_table.json",
+            "launch_record": "worlds/r1/launcher/run-attempt-001/launch_record.json",
+            "host_samples": "worlds/r1/host_samples.jsonl"
+          },
+          "confounder_notes": {
+            "path": "notes/ATTEMPT_NOTES.md",
+            "confounders": [
+              {
+                "id": "C1",
+                "text": "another workload overlapped the replicate"
+              },
+              {
+                "id": "C2",
+                "text": "the Qdrant process was shared between models"
+              }
+            ]
+          }
+        },
+        {
+          "role": "replicate_2",
+          "label": "clean replicate",
+          "run_root": "worlds/r2_single",
+          "inputs": {
+            "stage_table": "worlds/r2_single/stage_table.json",
+            "launch_record": "worlds/r2_single/launcher/run-attempt-001/launch_record.json",
+            "host_samples": "worlds/r2_single/host_samples.jsonl"
+          }
+        }
+      ]
+    }
+  ],
+  "excluded_attempts": [
+    {
+      "path": "worlds/r2_failed_attempt_001",
+      "reason": "fixture: earlier replicate attempt that failed before completion"
+    }
+  ],
+  "measured_run": {
+    "accession_concurrency": 1,
+    "stage_overlap": false,
+    "description": "fixture: the runner processes one accession stage at a time"
+  },
+  "phases": [
+    {
+      "name": "fetch",
+      "stage": "pending",
+      "resource": "sec_network"
+    },
+    {
+      "name": "parse_chunk",
+      "stage": "downloaded",
+      "resource": "cpu"
+    },
+    {
+      "name": "embed",
+      "stage": "parsed",
+      "resource": "gpu"
+    },
+    {
+      "name": "qdrant_upsert",
+      "stage": "embedded",
+      "resource": "qdrant"
+    },
+    {
+      "name": "qdrant_verify",
+      "stage": "upserted",
+      "resource": "qdrant"
+    }
+  ],
+  "fetch_phase": "fetch",
+  "sec_request_metric": "sec_requests",
+  "metrics": [
+    {
+      "name": "bytes_fetched",
+      "stage": "pending",
+      "path": "bytes_fetched",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "fetch_seconds",
+      "stage": "pending",
+      "path": "fetch_seconds",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "resolve_seconds",
+      "stage": "pending",
+      "path": "resolve_seconds",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "sec_requests",
+      "stage": "pending",
+      "path": "sec.requests",
+      "reduce": "sum_all"
+    },
+    {
+      "name": "sec_retries",
+      "stage": "pending",
+      "path": "sec.retries",
+      "reduce": "sum_all"
+    },
+    {
+      "name": "sec_status_429",
+      "stage": "pending",
+      "path": "sec.status_counts.429",
+      "reduce": "sum_all",
+      "missing_as_zero": true
+    },
+    {
+      "name": "sec_transport_errors",
+      "stage": "pending",
+      "path": "sec.transport_errors",
+      "reduce": "sum_all"
+    },
+    {
+      "name": "input_bytes",
+      "stage": "downloaded",
+      "path": "input_bytes",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "parse_primary_seconds",
+      "stage": "downloaded",
+      "path": "parser.parse_primary_seconds",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "chunk_seconds",
+      "stage": "downloaded",
+      "path": "parser.chunk_seconds",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "parse_seconds",
+      "stage": "downloaded",
+      "path": "parse_seconds",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "chunk_chars",
+      "stage": "downloaded",
+      "path": "chunk_chars",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "tokens_sum",
+      "stage": "downloaded",
+      "path": "tokens.{counter}.sum",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "embed_seconds",
+      "stage": "parsed",
+      "path": "embed_seconds",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "embed_points",
+      "stage": "parsed",
+      "path": "points",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "embed_tokens",
+      "stage": "parsed",
+      "path": "embed_batches[*].tokens",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "upsert_seconds",
+      "stage": "embedded",
+      "path": "upsert_seconds",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "upsert_points",
+      "stage": "embedded",
+      "path": "points",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "verify_seconds",
+      "stage": "upserted",
+      "path": "verify_seconds",
+      "reduce": "sum_ok"
+    },
+    {
+      "name": "process_peak_rss_bytes",
+      "stage": "*",
+      "path": "memory.end.peak_rss_bytes",
+      "reduce": "max_all"
+    }
+  ],
+  "throughputs": [
+    {
+      "name": "fetch_mb_per_s",
+      "numerator": "bytes_fetched",
+      "denominator": "fetch_seconds",
+      "scale": 1e-06,
+      "unit": "MB/s"
+    },
+    {
+      "name": "parse_mb_per_s",
+      "numerator": "input_bytes",
+      "denominator": "parse_primary_seconds",
+      "scale": 1e-06,
+      "unit": "MB/s"
+    },
+    {
+      "name": "chunk_kchars_per_s",
+      "numerator": "chunk_chars",
+      "denominator": "chunk_seconds",
+      "scale": 0.001,
+      "unit": "kchars/s"
+    },
+    {
+      "name": "embed_tokens_per_s",
+      "numerator": "embed_tokens",
+      "denominator": "embed_seconds",
+      "scale": 1.0,
+      "unit": "tokens/s"
+    },
+    {
+      "name": "embed_chunks_per_s",
+      "numerator": "embed_points",
+      "denominator": "embed_seconds",
+      "scale": 1.0,
+      "unit": "chunks/s"
+    },
+    {
+      "name": "upsert_points_per_s",
+      "numerator": "upsert_points",
+      "denominator": "upsert_seconds",
+      "scale": 1.0,
+      "unit": "points/s"
+    }
+  ],
+  "storage": {
+    "artifact_groups": {
+      "raw_archive": [
+        "primary.raw",
+        "source.json"
+      ],
+      "parsed": [
+        "document.json",
+        "chunks.json"
+      ],
+      "vectors_checkpoint": [
+        "vectors.json"
+      ]
+    },
+    "vector_element_bytes": 4,
+    "points_variable": "chunk_count",
+    "qdrant": {
+      "du_command": "qdrant_du",
+      "vhdx_file": "qdrant_vhdx",
+      "tmp_tree": "scratch_tmp",
+      "run_tree": "run_root",
+      "collection_http": "qdrant_collection",
+      "points_value": "result.points_count",
+      "volume": "X:/",
+      "rss_command": "qdrant_rss",
+      "allocated_command": "qdrant_du_allocated",
+      "projection_basis": "allocated",
+      "validity": {
+        "min_ok_samples": 2,
+        "constant_while_points_changed": true,
+        "require_positive_growth": true
+      }
+    }
+  },
+  "estimation": {
+    "outcomes": [
+      "ready"
+    ]
+  },
+  "reliability": {
+    "http_stage": "pending",
+    "http_path": "sec"
+  },
+  "limitations": [
+    "fixture limitation"
+  ],
+  "output": {
+    "markdown_template": "template_v2.json"
+  },
+  "resources": {
+    "gpu_device_index": 0
+  },
+  "resource_groups": {
+    "sec_network": "SEC network (rate-limited)",
+    "cpu": "CPU parse/chunk",
+    "gpu": "GPU embedding",
+    "qdrant": "Qdrant upsert/verify"
+  },
+  "statistics": {
+    "percentile_method": "linear",
+    "percentiles": [
+      90
+    ],
+    "tail_count": 2,
+    "min_documents_for_interval": 3,
+    "bootstrap": {
+      "replicates": 500,
+      "confidence_level": 0.95,
+      "seed": 20261022
+    }
+  },
+  "interval_statements": {
+    "covers": "fixture: resampling variation of the sampled documents within a form",
+    "does_not_cover": "fixture: host load, cache state, unobserved tail documents, supplements"
+  },
+  "assumptions": [
+    {
+      "id": "A1",
+      "text": "fixture: excluded quality-sample accessions cost the form mean"
+    }
+  ],
+  "replicates": {
+    "reference_role": "replicate_1_confounded",
+    "headline_order": [
+      "replicate_2",
+      "replicate_1_confounded"
+    ],
+    "invalidating_flags": [
+      "not_all_accessions_ready"
+    ],
+    "spread": {
+      "variables": [
+        "seconds_total",
+        "seconds_fetch",
+        "seconds_parse_chunk",
+        "seconds_embed",
+        "seconds_qdrant_upsert",
+        "seconds_qdrant_verify"
+      ],
+      "statement": "fixture: two replicates show a spread only; they give no variance estimate"
+    }
+  },
+  "foreign_load": {
+    "flag_process_working_set_bytes": 1000000000,
+    "flag_process_cpu_seconds_growth": 50.0,
+    "infrastructure_process_names": [],
+    "top_contributors": 2,
+    "gpu_apps_command": "gpu_compute_apps",
+    "vram_observable_statement": "fixture: per-process VRAM was reported by the driver",
+    "vram_unobservable_statement": "fixture: per-process VRAM is not observable; none is claimed",
+    "contributor_scope_note": "fixture: contributors come from the per-sample top rows only"
+  },
+  "flags": {
+    "missing_input": "fixture: configured replicate input is missing",
+    "qdrant_storage_invalid": "fixture: Qdrant storage reading is invalid and excluded from totals",
+    "foreign_load_present": "fixture: foreign processes exceeded a configured per-process working set or CPU growth threshold",
+    "foreign_load_not_observed": "fixture: no foreign-load snapshots were recorded",
+    "known_confounders": "fixture: the replicate has documented confounders",
+    "confounder_notes_missing": "fixture: the referenced confounder notes file is missing",
+    "not_all_accessions_ready": "fixture: not every sampled accession reached ready"
+  }
+}

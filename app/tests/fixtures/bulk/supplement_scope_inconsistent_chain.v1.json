@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "config": {
+    "amendment_base_forms": {
+      "10-K/A": "10-K",
+      "10-Q/A": "10-Q"
+    },
+    "requests_per_submissions_metadata": 1,
+    "requests_per_text_verification": 2,
+    "requests_per_original_acquisition": 2,
+    "planning_shard_requests_per_cik": 2,
+    "requests_per_second": 2.0
+  },
+  "manifest_rows": [
+    {
+      "accession": "0000000100-25-000001",
+      "cik": "0000000100",
+      "form": "10-K",
+      "filed_date": "2025-02-01",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    },
+    {
+      "accession": "0000000100-25-000002",
+      "cik": "0000000100",
+      "form": "10-Q",
+      "filed_date": "2025-05-01",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    },
+    {
+      "accession": "0000000600-25-000001",
+      "cik": "0000000600",
+      "form": "10-K",
+      "filed_date": "2025-02-01",
+      "registrants": [
+        {
+          "cik": "0000000600"
+        }
+      ]
+    },
+    {
+      "accession": "0000000600-25-000002",
+      "cik": "0000000600",
+      "form": "10-K",
+      "filed_date": "2025-02-10",
+      "registrants": [
+        {
+          "cik": "0000000600"
+        }
+      ]
+    },
+    {
+      "accession": "0000000400-25-000002",
+      "cik": "0000000400",
+      "form": "10-K",
+      "filed_date": "2025-06-01",
+      "registrants": [
+        {
+          "cik": "0000000400"
+        }
+      ]
+    },
+    {
+      "accession": "0000000100-25-000003",
+      "cik": "0000000100",
+      "form": "10-K/A",
+      "filed_date": "2025-03-01",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    },
+    {
+      "accession": "0000000200-25-000001",
+      "cik": "0000000200",
+      "form": "10-K/A",
+      "filed_date": "2025-03-02",
+      "registrants": [
+        {
+          "cik": "0000000200"
+        }
+      ]
+    },
+    {
+      "accession": "0000000300-25-000001",
+      "cik": "0000000300",
+      "form": "10-Q/A",
+      "filed_date": "2025-06-01",
+      "registrants": [
+        {
+          "cik": "0000000300"
+        }
+      ]
+    },
+    {
+      "accession": "0000000400-25-000001",
+      "cik": "0000000400",
+      "form": "10-K/A",
+      "filed_date": "2025-01-15",
+      "registrants": [
+        {
+          "cik": "0000000400"
+        }
+      ]
+    },
+    {
+      "accession": "0000000100-25-000004",
+      "cik": "0000000100",
+      "form": "10-Q/A",
+      "filed_date": "2025-07-01",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    },
+    {
+      "accession": "0000000500-25-000001",
+      "cik": "0000000500",
+      "form": "10-K/A",
+      "filed_date": "2025-03-10",
+      "registrants": [
+        {
+          "cik": "0000000500"
+        },
+        {
+          "cik": "0000000600"
+        }
+      ]
+    }
+  ],
+  "post_window_rows": [
+    {
+      "accession": "0000000100-26-000001",
+      "cik": "0000000100",
+      "form": "10-K/A",
+      "filed_date": "2026-01-05",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    },
+    {
+      "accession": "0000000700-26-000001",
+      "cik": "0000000700",
+      "form": "10-Q/A",
+      "filed_date": "2026-01-06",
+      "registrants": [
+        {
+          "cik": "0000000700"
+        }
+      ]
+    },
+    {
+      "accession": "0000000100-26-000002",
+      "cik": "0000000100",
+      "form": "10-K",
+      "filed_date": "2026-01-07",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    }
+  ],
+  "verified_chains": [
+    {
+      "amendment_accession": "0000000200-25-000001",
+      "original_accession": "0000000100-25-000001",
+      "population": "supplemental"
+    }
+  ],
+  "expected_error": "Supplemental original .* is inside the frozen population"
+}

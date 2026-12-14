@@ -1,0 +1,215 @@
+{
+  "version": 1,
+  "filings": [
+    {
+      "accession": "0000320193-23-000106",
+      "cik": "0000320193",
+      "form": "10-K",
+      "year": 2023,
+      "primary_document": "aapl-20230930.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/320193/000032019323000106/aapl-20230930.htm",
+      "period": "2023-09-30",
+      "pin": {
+        "raw_sha256": "a4bedaa1f428d1823c84b5ef1341f56c42e56fada82259c3c81615eff84e361b",
+        "parsed_sha256": "0002f31298c261d6f13c2feaaa845295a735383c650eb9dc15b8bb97724e9960",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0001558370-19-000470",
+      "cik": "0000066740",
+      "form": "10-K",
+      "year": 2019,
+      "primary_document": "mmm-20181231x10k.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/66740/000155837019000470/mmm-20181231x10k.htm",
+      "period": "2018-12-31",
+      "pin": {
+        "raw_sha256": "bbb1b1737f503342adb0e671135d7913d4efe851617f9c09c264031794524258",
+        "parsed_sha256": "8db73bd68bf48a19d49bef002361bb2be55704211a10572deb532ae10cc1ecd1",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0000920371-25-000091",
+      "cik": "0000920371",
+      "form": "10-Q",
+      "year": 2025,
+      "primary_document": "ssd-20250331.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/920371/000092037125000091/ssd-20250331.htm",
+      "period": "2025-03-31",
+      "pin": {
+        "raw_sha256": "ee7d01d6b24732076b2141d11debb4801ce6fea2eff60f9144ac6b9b1195f051",
+        "parsed_sha256": "f7284dda99a9d88d6daab152c2848d41614f99101fd0d182c504ccc43ad88f0d",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0000056701-26-000008",
+      "cik": "0000056701",
+      "form": "10-Q",
+      "year": 2026,
+      "primary_document": "koss-20251231x10q.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/56701/000005670126000008/koss-20251231x10q.htm",
+      "period": "2025-12-31",
+      "pin": {
+        "raw_sha256": "cb6c6702aea5cbf6ee63b4ed1a8a36dcdc90dc607462324eb5fdfd489034afb4",
+        "parsed_sha256": "121aff51680f20a331a56c43aa9d27ea8df8d2df2e933ee418aa5610de9fa576",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0001683168-25-006167",
+      "cik": "0001945619",
+      "form": "10-Q",
+      "year": 2025,
+      "primary_document": "kinetic_i10q-063025.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1945619/000168316825006167/kinetic_i10q-063025.htm",
+      "period": "2025-06-30",
+      "pin": {
+        "raw_sha256": "d8a6b07bc0d4ae44bbc1d6b486e7c472a7891d2b6541e198524f1b3e742f2703",
+        "parsed_sha256": "9b143d5b25d11fca2e8cba877e80f2b34006b1bd8fe13703b90fe9c0e04d0de5",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0000056978-25-000081",
+      "cik": "0000056978",
+      "form": "10-K",
+      "year": 2025,
+      "primary_document": "klic-20251004.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/56978/000005697825000081/klic-20251004.htm",
+      "period": "2025-10-04",
+      "pin": {
+        "raw_sha256": "cd409a8b1637dc525154f196bb7eb5ee8179b6d554cd46eba20eafe9b59723c5",
+        "parsed_sha256": "0707bb54f7886849d8c7379ec9c82720dee6e13005cc280f6f7ce09b42e769a6",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0001334036-26-000006",
+      "cik": "0001334036",
+      "form": "10-K",
+      "year": 2026,
+      "primary_document": "crox-20251231.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1334036/000133403626000006/crox-20251231.htm",
+      "period": "2025-12-31",
+      "pin": {
+        "raw_sha256": "50bdd244b544803b2ee8d4fa0822ffd4fb30980ee2d186f66f1c09d202f40945",
+        "parsed_sha256": "5465ac87bf3b28ccc9a5e6116c8a80e71c0baa0e87b83ceeebd214c368351d3f",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0001437749-24-015978",
+      "cik": "0001337298",
+      "form": "10-Q/A",
+      "year": 2024,
+      "primary_document": "ff20230930c_10qa.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774924015978/ff20230930c_10qa.htm",
+      "period": "2023-09-30",
+      "pin": {
+        "raw_sha256": "93a054cdf637b63ca20f24fdce5f4d346b5ae01299642039db987dd9930b6f6c",
+        "parsed_sha256": "c3b4b02fd638c139dfc39312b63e27c8c0e1ffaba90954f560bdb82f423a67b5",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0001437749-23-031245",
+      "cik": "0001337298",
+      "form": "10-Q",
+      "year": 2023,
+      "primary_document": "ff20230930_10q.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1337298/000143774923031245/ff20230930_10q.htm",
+      "period": "2023-09-30",
+      "pin": {
+        "raw_sha256": "8fe052b7f03dd7567264ecf1a3e85beba5ad89fb7842270c0bb9ff6563659c87",
+        "parsed_sha256": "9753988ce65db8f57904848390d94629986f857609658a6425c7defbe4068ae1",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0001747068-25-000007",
+      "cik": "0001747068",
+      "form": "10-K",
+      "year": 2025,
+      "primary_document": "mcbs-20241231x10k.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1747068/000174706825000007/mcbs-20241231x10k.htm",
+      "period": "2024-12-31",
+      "pin": {
+        "raw_sha256": "0a8df81f302e40cac14b912566b6e257f4f00c242cbd9e8ee78b38674d090567",
+        "parsed_sha256": "b5a3ac3e6c65dfc71e8c0734322df41b69dd91d522fdb5fd27acb078e455d2e9",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0001747068-25-000013",
+      "cik": "0001747068",
+      "form": "10-K/A",
+      "year": 2025,
+      "primary_document": "mcbs-20241231x10ka.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1747068/000174706825000013/mcbs-20241231x10ka.htm",
+      "period": "2024-12-31",
+      "pin": {
+        "raw_sha256": "1efba15ef9996fc43b9325f2d5eef86ff3a4f7f7c9ea85f1211eef781c49eb88",
+        "parsed_sha256": "8f9e3267c0d5de40fcc96b66e518f5979eb2ffbbbb6adc7490768529e932c1de",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0001174947-25-001113",
+      "cik": "0000095029",
+      "form": "10-Q",
+      "year": 2025,
+      "primary_document": "rgr-20250628.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/95029/000117494725001113/rgr-20250628.htm",
+      "period": "2025-06-28",
+      "pin": {
+        "raw_sha256": "2a115810a0c6f2b14a5d31a6ad78159e69b720b788c2a494218e8a21582634e1",
+        "parsed_sha256": "890d528c76d0ea4d943a897948a79208e83de2c149ba44406f37c8b3bff27c26",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0000915779-25-000061",
+      "cik": "0000915779",
+      "form": "10-Q",
+      "year": 2025,
+      "primary_document": "dakt-20250125.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/915779/000091577925000061/dakt-20250125.htm",
+      "period": "2025-01-25",
+      "pin": {
+        "raw_sha256": "b4292d2b60dd786f405cc9c8c47a843e5d3d9d79c8bf72e3107c064f7a655228",
+        "parsed_sha256": "5e51f3b5d99778c29875a898c0fa96045470b85aef3a5775f763fb5c2f3c23d9",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0001628280-25-044686",
+      "cik": "0000074046",
+      "form": "10-K",
+      "year": 2025,
+      "primary_document": "odc-20250731.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/74046/000162828025044686/odc-20250731.htm",
+      "period": "2025-07-31",
+      "pin": {
+        "raw_sha256": "832dde2f60a4fbd585756930919dac5eb84c65c0961d6fe7e4c87d95e0181ff4",
+        "parsed_sha256": "e81139a0132fda46cddeecb39fb1c70cf06035aff2a36233ad1d71d7c6e0c411",
+        "parser_version": "primary-body-v1"
+      }
+    },
+    {
+      "accession": "0000950170-25-098370",
+      "cik": "0001052752",
+      "form": "10-Q",
+      "year": 2025,
+      "primary_document": "gty-20250630.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1052752/000095017025098370/gty-20250630.htm",
+      "period": "2025-06-30",
+      "pin": {
+        "raw_sha256": "ccdca634ff26c38147f42d903dabe64b32eaceff0f482e6c04df2370e4821703",
+        "parsed_sha256": "98aa6bb335fd43e661f7742b55a57cdaafb05604fa5b612e54c69f6057ce2eca",
+        "parser_version": "primary-body-v1"
+      }
+    }
+  ]
+}

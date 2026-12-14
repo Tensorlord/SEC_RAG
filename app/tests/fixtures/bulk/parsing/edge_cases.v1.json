@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "metadata": {"accession": "0000000003-26-000001", "form": "10-Q", "source_url": "https://example.invalid/edge.htm"},
+  "source_checks": [
+    {"case": "annual_long_all_items_and_difficult_table", "text": "&", "source": "&amp;"},
+    {"case": "annual_amendment_short_overlap", "text": "14", "source": "14"},
+    {"case": "quarterly_amendment_short_inline_headings", "text": "1", "source": "&#49;"}
+  ],
+  "encoding_cases": [
+    {"name": "declared_windows_1252", "source": "<html><head><meta charset='windows-1252'></head><body><p>Cost €10 — retained.</p></body></html>", "input_encoding": "windows-1252", "expected_text": "Cost €10 — retained."},
+    {"name": "undeclared_windows_1252", "source": "Cost €10 — retained.", "input_encoding": "windows-1252", "expected_text": "Cost €10 — retained."},
+    {"name": "utf8_bom", "source": "A résumé and €10.", "input_encoding": "utf-8-sig", "expected_text": "A résumé and €10."},
+    {"name": "utf16_bom", "source": "A résumé and €10.", "input_encoding": "utf-16", "expected_text": "A résumé and €10."},
+    {"name": "inline_only_html", "source": "<b>Full <i>inline</i> body.</b>", "input_encoding": "utf-8", "expected_text": "Full inline body."},
+    {"name": "semicolon_optional_entity", "source": "<p>Payment &amp.next survives.</p>", "input_encoding": "utf-8", "expected_text": "Payment &.next survives."},
+    {"name": "omitted_head_close", "source": "<html><head><title>Metadata</title><body><p>Entire body survives.</p></body></html>", "input_encoding": "utf-8", "expected_text": "Entire body survives."},
+    {"name": "preformatted_html", "source": "<pre>PART I\nITEM 1. Financial Statements\nAll text survives.</pre>", "input_encoding": "utf-8", "expected_text": "PART I\nITEM 1. Financial Statements\nAll text survives."},
+    {"name": "malformed_unclosed_table", "source": "<p>Opening</p><table><tr><td>Cell one<td>Cell two</table><p>Closing</p>", "input_encoding": "utf-8", "expected_text": "Opening\nCell one\tCell two\nClosing"},
+    {"name": "hidden_nodes_and_visible_tail", "source": "<div hidden>Hidden <b>duplicate</b></div><div style='display: none'>Hidden again</div><div>Visible<br>tail</div>", "input_encoding": "utf-8", "expected_text": "Visible\ntail"}
+  ],
+  "invalid_documents": [
+    {"name": "empty", "source": "   ", "expected_error": "no rendered text"},
+    {"name": "sgml_submission", "source": "<SEC-DOCUMENT><DOCUMENT><TYPE>10-Q<TEXT>Primary</TEXT></DOCUMENT><DOCUMENT><TYPE>EX-99<TEXT>Attachment</TEXT></DOCUMENT></SEC-DOCUMENT>", "expected_error": "not an SGML submission"},
+    {"name": "pdf_primary", "source": "%PDF-1.4 primary", "expected_error": "Unsupported binary"},
+    {"name": "null_binary", "source": "primary\u0000binary", "expected_error": "Unsupported binary"}
+  ],
+  "invalid_metadata": [
+    {"name": "missing_accession", "metadata": {"form": "10-Q", "source_url": "https://example.invalid/a"}, "expected_error": "accession"},
+    {"name": "unsupported_form", "metadata": {"accession": "other", "form": "EX-99", "source_url": "https://example.invalid/a"}, "expected_error": "Unsupported primary-document form"},
+    {"name": "conflicting_forms", "metadata": {"accession": "other", "form": "10-Q", "form_type": "10-K", "source_url": "https://example.invalid/a"}, "expected_error": "Conflicting form"}
+  ],
+  "simple_source": "One report.",
+  "counter_failures": [
+    {"name": "missing_counter", "counter_mode": "missing", "expected_error": "match every"},
+    {"name": "oversized_single_character", "counter_mode": "overhead", "overhead": 100, "expected_error": "Single character cannot fit"},
+    {"name": "negative_counter", "counter_mode": "invalid", "count": -1, "expected_error": "invalid token count"},
+    {"name": "boolean_counter", "counter_mode": "invalid", "count": true, "expected_error": "invalid token count"}
+  ],
+  "changed_source": "Two reports.",
+  "alternate_chunking": {"schema_version": 1, "chunker_version": "fixture-contiguous-v2", "max_characters": 180, "token_limits": {"fixture_words": 12, "fixture_characters": 80}},
+  "expected_id": "30ab4e0d01254183c253074ba79ef4e825ac61684c3ac8cc71d0713a6c797f89"
+}

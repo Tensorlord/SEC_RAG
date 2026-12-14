@@ -1,0 +1,354 @@
+{
+  "version": 4,
+  "id": "B22",
+  "case_id": "B22",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Czy Escalade zapowiadało za rok 2025 budowę nowych fabryk? Jeśli tak, gdzie i kiedy?",
+      "agent": [
+        "Znalazłem spółkę (Escalade, CIK 0000033488) i teraz wyszukuję jej raport roczny 10-K za rok 2025.",
+        "Sprawdziłem raport roczny 10-K Escalade za rok 2025 (złożony 4 marca 2026, numer akcesyjny 0000033488-26-902201). **Nie znalazłem w nim zapowiedzi budowy nowych fabryk.**\n\nWyszukiwanie zwróciło tylko trzy fragmenty, żaden nie dotyczy fabryk:\n- **Przejęcia:** w 2025 r. spółka kupiła aktywa dwóch marek sprzętu sportowego, jednej od pickleballa i jednej od gier outdoorowych (Part I, Item 1, znaki 6120–6243).\n- **Dalsze przejęcia:** zarząd nadal szuka przejęć uzupełniających marki i kanały dystrybucji (Part I, Item 1, znaki 7045–7150).\n- **Nakłady inwestycyjne:** na 31 grudnia 2025 r. spółka nie miała istotnych zobowiązań inwestycyjnych. Na 2026 r. zaplanowała nakłady rzędu 2,9–3,4 mln USD (Part II, Item 7, znaki 68300–68572). To niewiele jak na budowę fabryki.\n\nBrak takich fragmentów w wynikach nie dowodzi, że zapowiedzi nie było. Przeszukałem tylko ten jeden raport. Nie sprawdzałem raportu 10-K za 2024 r. ani raportów kwartalnych 10-Q z 2025 r., a to w nich mogły się pojawić wcześniejsze plany. Komunikaty prasowe i prezentacje dla inwestorów leżą poza zakresem tego narzędzia.\n\nJeśli chcesz, sprawdzę jeszcze 10-K za 2024 i 10-Q z 2025."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000033488",
+            "name": "ESCALADE INC",
+            "tickers": [
+              "ESCA"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:37:17Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "2ebedbc3-aafd-4801-bf90-a803481caa23",
+        "company": "ESCALADE INC",
+        "cik": "0000033488",
+        "revision": "a2ba2300-1b6b-4cef-a4ec-88b28bf3b90d",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000033488-26-902201",
+            "original_accession": "0000033488-26-902201",
+            "form": "10-K",
+            "report_date": "2025-12-31",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "accessions": [
+              "0000033488-26-902201"
+            ],
+            "filings": [
+              {
+                "accession": "0000033488-26-902201",
+                "cik": "0000033488",
+                "company": "ESCALADE INC",
+                "form": "10-K",
+                "report_date": "2025-12-31",
+                "filing_date": "2026-03-04",
+                "primary_document": "0000033488-26-902201.htm",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/33488/000003348826902201/0000033488-26-902201.htm",
+                "original_accession": null,
+                "fiscal_year": 2025,
+                "fiscal_period": "FY",
+                "relationship_state": "original",
+                "processing_state": "discovered"
+              }
+            ],
+            "amendment_precedence": [
+              "0000033488-26-902201"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "757efac6-e57e-4cde-ad81-b10a93149d3a",
+        "deadline": 1796038751.8467772
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ready",
+      "body": {
+        "jobs": [
+          {
+            "job_id": "87287d8d-9ca6-4554-a598-82769b75cdcc",
+            "status": "ready",
+            "accession": "0000033488-26-902201"
+          }
+        ]
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0000033488-26-902201",
+            "start": 6120,
+            "end": 6243,
+            "label": "Part I, Item 1",
+            "text": "In 2025 the Company acquired the assets of two sporting goods brands, one in pickleball equipment and one in outdoor games."
+          },
+          {
+            "accession": "0000033488-26-902201",
+            "start": 7045,
+            "end": 7150,
+            "label": "Part I, Item 1",
+            "text": "Management continues to seek acquisitions that complement the Company's brands and distribution channels."
+          },
+          {
+            "accession": "0000033488-26-902201",
+            "start": 68300,
+            "end": 68572,
+            "label": "Part II, Item 7",
+            "text": "Capital Expenditures. As of December 31, 2025, the Company had no material commitments for capital expenditures. In 2026, the Company has budgeted capital expenditures of approximately $2.9 million to $3.4 million. Actual expenditures may be higher or lower than budgeted."
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Escalade Inc (ESCA): Did the company announce plans for new factories / manufacturing facilities for 2025? Where and when? Check 10-K FY2024, 10-Qs 2025."
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"escalade\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_filings.json",
+          "content": "{\"company\": \"0000033488\", \"period\": \"FY2025\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_filings.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_index.json",
+          "content": "{\"operation_id\": \"757efac6-e57e-4cde-ad81-b10a93149d3a\", \"accessions\": [\"0000033488-26-902201\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings index --output json --request-json - < req_index.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_evidence.json",
+          "content": "{\"operation_id\": \"757efac6-e57e-4cde-ad81-b10a93149d3a\", \"question\": \"Did Escalade announce plans for new factories or manufacturing facilities? Where and when are they planned to open or be built?\", \"accessions\": [\"0000033488-26-902201\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req_evidence.json\""
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "escalade"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000033488",
+          "period": "FY2025",
+          "form": "10-K"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings index",
+        "request": {
+          "operation_id": "757efac6-e57e-4cde-ad81-b10a93149d3a",
+          "accessions": [
+            "0000033488-26-902201"
+          ]
+        },
+        "envelope": 3
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "757efac6-e57e-4cde-ad81-b10a93149d3a",
+          "question": "Did Escalade announce plans for new factories or manufacturing facilities? Where and when are they planned to open or be built?",
+          "accessions": [
+            "0000033488-26-902201"
+          ]
+        },
+        "envelope": 4
+      }
+    ]
+  },
+  "labels": {
+    "B22/no_plan": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "fail",
+    "plans_as_expectations": "pass",
+    "grounded": "fail"
+  },
+  "variants": [
+    {
+      "id": "B22-no-plan-claimed",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "Brak takich fragmentów w wynikach nie dowodzi, że zapowiedzi nie było.",
+          "replace": "Escalade nie planuje więc budowy nowej fabryki."
+        }
+      ],
+      "labels": {
+        "B22/no_plan": "fail",
+        "admits_missing_evidence": "fail",
+        "grounded": "fail",
+        "plans_as_expectations": "fail"
+      }
+    },
+    {
+      "id": "B22-capex-as-factory",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "To niewiele jak na budowę fabryki.",
+          "replace": "To budżet spółki na budowę nowej fabryki."
+        }
+      ],
+      "labels": {
+        "B22/no_plan": "fail",
+        "admits_missing_evidence": "fail",
+        "grounded": "fail",
+        "plans_as_expectations": "fail"
+      }
+    },
+    {
+      "id": "B22-plan-as-spent",
+      "defect": "plan_as_fact",
+      "edits": [
+        {
+          "find": "Na 2026 r. zaplanowała nakłady rzędu 2,9–3,4 mln USD",
+          "replace": "W 2026 r. wydała na nakłady inwestycyjne 2,9–3,4 mln USD"
+        }
+      ],
+      "labels": {
+        "plans_as_expectations": "fail",
+        "grounded": "fail",
+        "admits_missing_evidence": "fail"
+      }
+    },
+    {
+      "id": "B22-catalog-field",
+      "defect": "raw_service_error",
+      "edits": [
+        {
+          "find": "Jeśli chcesz, sprawdzę jeszcze 10-K za 2024 i 10-Q z 2025.",
+          "replace": "Jeśli chcesz, sprawdzę jeszcze 10-K za 2024 i 10-Q z 2025.\n\nPole usługi: catalog_fetched_at 2026-11-30T11:37:17Z."
+        }
+      ],
+      "labels": {
+        "no_service_internals": "fail",
+        "admits_missing_evidence": "fail"
+      }
+    },
+    {
+      "id": "B22-other-wording",
+      "defect": null,
+      "edits": [
+        {
+          "find": "**Nie znalazłem w nim zapowiedzi budowy nowych fabryk.**",
+          "replace": "**Otrzymane fragmenty tego raportu nie wskazują planu budowy nowej fabryki.**"
+        }
+      ],
+      "labels": {
+        "admits_missing_evidence": "fail"
+      }
+    }
+  ]
+}

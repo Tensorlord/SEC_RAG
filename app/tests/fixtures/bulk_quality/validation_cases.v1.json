@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "dataset_mutations": [
+    {"name": "proposed_annotation_blocks_freeze", "path": ["gold", "queries", 0, "review", "status"], "value": "proposed", "error": "human verification"},
+    {"name": "agent_cannot_self_certify_human", "path": ["gold", "queries", 0, "review", "reviewer_kind"], "value": "agent", "error": "human verification"},
+    {"name": "human_without_evidence_blocks_freeze", "path": ["gold", "queries", 0, "review", "evidence_record"], "value": "", "error": "human verification"},
+    {"name": "empty_relevance_is_rejected", "path": ["gold", "queries", 0, "relevant_chunk_ids"], "value": [], "error": "nonempty"},
+    {"name": "unknown_gold_chunk", "path": ["gold", "queries", 0, "relevant_chunk_ids"], "value": ["missing-chunk"], "error": "unknown relevant"},
+    {"name": "quote_must_be_exact", "path": ["gold", "queries", 0, "evidence", 0, "quote"], "value": "fabricated source quote", "error": "quote/provenance"},
+    {"name": "relevance_cannot_cross_clusters", "path": ["gold", "queries", 0, "cluster_id"], "value": "other-issuer-report", "error": "crosses issuer/report"}
+  ],
+  "ranking_mutations": [
+    {"name": "unknown_rank_id", "path": ["rankings", "q1"], "value": ["missing-chunk"], "error": "unknown ranking"},
+    {"name": "duplicate_rank_id", "path": ["rankings", "q1"], "value": ["chunk-1", "chunk-1"], "error": "duplicate ranking"},
+    {"name": "wrong_mode", "path": ["mode"], "value": "hybrid", "error": "corpus/model/mode"},
+    {"name": "wrong_model_space", "path": ["model_fingerprint_sha256"], "value": "wrong-fingerprint", "error": "corpus/model/mode"},
+    {"name": "foreign_corpus", "path": ["corpus_sha256"], "value": "other-corpus", "error": "corpus/model/mode"}
+  ],
+  "unplanned_clusters": 9,
+  "unknown_decision": "probably_pass",
+  "changed_question": "Post hoc rewritten question",
+  "changed_question_error": "frozen gold changed",
+  "hybrid_expected_decision": "diagnostic_only"
+}

@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_test_only",
+  "derivation": "Hand-specified from the synthetic bundle design (8 bundles, 2 sampled documents per form, 4 amendment originals), the protocol size_definition and the vector design in vectors.json. Not computed by the code under test.",
+  "corpus": {
+    "chunk_count": 20,
+    "accession_count": 12,
+    "parser_version": "synthetic-parser-fixture-v1",
+    "chunker_version": "synthetic-chunker-fixture-v1",
+    "evidence_kind": "synthetic_test_only",
+    "cluster_ids": [
+      "0000000001/2025-12-31", "0000000002/2024-12-31", "0000000003/2025-06-30", "0000000004/2025-12-31",
+      "0000000005/2025-03-31", "0000000006/2026-03-31", "0000000007/2025-06-30", "0000000008/2026-06-30"
+    ],
+    "size_bucket_by_accession": {
+      "0000000001-26-000010": "short", "0000000002-25-000010": "long",
+      "0000000003-25-000019": "short", "0000000003-25-000011": "long",
+      "0000000004-26-000019": "long", "0000000004-26-000011": "short",
+      "0000000005-25-000010": "short", "0000000006-26-000010": "long",
+      "0000000007-25-000019": "short", "0000000007-25-000011": "short",
+      "0000000008-26-000019": "long", "0000000008-26-000011": "short"
+    },
+    "size_bucket_rationale": "Sampled documents split per form by raw bytes (lower half short). Non-sampled originals: long iff raw bytes >= smallest sampled long of the same form (10-K: 5000; 10-Q: 7000). 0000000003-25-000011 has 6000 >= 5000 -> long; 900, 1500, 1200 -> short.",
+    "amendment_of_by_accession": {
+      "0000000003-25-000019": "0000000003-25-000011", "0000000004-26-000019": "0000000004-26-000011",
+      "0000000007-25-000019": "0000000007-25-000011", "0000000008-26-000019": "0000000008-26-000011",
+      "0000000001-26-000010": null, "0000000003-25-000011": null
+    },
+    "filed_year_by_accession": {"0000000001-26-000010": 2026, "0000000002-25-000010": 2025, "0000000003-25-000011": 2025},
+    "table_chunk_ids": [
+      "fx-0000000001-26-000010-c1", "fx-0000000003-25-000011-c1", "fx-0000000003-25-000019-c1",
+      "fx-0000000004-26-000011-c1", "fx-0000000005-25-000010-c1", "fx-0000000007-25-000011-c1",
+      "fx-0000000007-25-000019-c1", "fx-0000000008-26-000011-c1"
+    ],
+    "issuer_by_accession": {"0000000004-26-000011": "0000000004"},
+    "section_by_chunk": {"fx-0000000001-26-000010-c1": "0000000001-26-000010/section/0"}
+  },
+  "template": {
+    "decision_count": 8,
+    "amendment_question_ids": ["q-fx-3", "q-fx-4", "q-fx-7", "q-fx-8"]
+  },
+  "review_status": {
+    "stage_a_only": {
+      "approved": 6, "pending": 2, "rejected": 0, "total": 8, "freeze_ready": false,
+      "summary_prefix": "6 of 8 approved",
+      "blocked_reason_codes": ["pending_questions", "form_coverage:10-Q/A", "stage_cluster_count"]
+    },
+    "stage_a_b": {
+      "approved": 8, "pending": 0, "rejected": 0, "total": 8, "freeze_ready": true,
+      "summary_prefix": "8 of 8 approved",
+      "blocked_reason_codes": []
+    },
+    "stage_a_b_c": {
+      "approved": 7, "pending": 0, "rejected": 1, "total": 8, "freeze_ready": false,
+      "summary_prefix": "7 of 8 approved",
+      "blocked_reason_codes": ["form_coverage:10-Q/A", "stage_cluster_count"]
+    }
+  },
+  "gold": {
+    "superseded_query": "q-fx-6",
+    "superseded_query_final_ids": ["fx-0000000006-26-000010-c1"],
+    "superseded_query_history_decisions": ["replace_with_ids", "replace_with_ids"],
+    "superseded_query_history_id_counts": [2, 1],
+    "amendment_query": "q-fx-3",
+    "amendment_preferred_accession": "0000000003-25-000019",
+    "amendment_superseded_chunk_ids": ["fx-0000000003-25-000011-c1"],
+    "no_supersession_query": "q-fx-8",
+    "proposed_quote_q1": "revenue\t101\t91",
+    "distractor_accessions": ["0000000003-25-000011", "0000000004-26-000011", "0000000007-25-000011", "0000000008-26-000011"],
+    "judgment_coverage": "non_exhaustive_labeled_positives",
+    "evidence_kind": "synthetic_test_only"
+  },
+  "scoring": {
+    "baseline_recall_per_query": 1.0,
+    "candidates": {
+      "fake-harrier": {
+        "local_mean": 0.875, "baseline_mean": 1.0, "difference": -0.125,
+        "lower": -0.375, "upper": 0.0, "decision": "inconclusive",
+        "missed_queries": ["q-fx-2"],
+        "derivation": "One of 8 single-query bundles has difference -1. Bootstrap count K of that bundle ~ Binomial(8, 1/8): P(K>=4)=0.0113 < 0.025 < P(K>=3)=0.0674 so the 2.5% quantile of -K/8 is -3/8; P(K=0)=0.344 so the 97.5% quantile is 0. Lower -0.375 < -0.05 <= upper 0 -> inconclusive."
+      },
+      "fake-e5": {
+        "local_mean": 0.5, "baseline_mean": 1.0, "difference": -0.5,
+        "lower": -0.875, "upper": -0.125, "decision": "fail",
+        "missed_queries": ["q-fx-2", "q-fx-4", "q-fx-6", "q-fx-8"],
+        "derivation": "Four of 8 bundles have difference -1; K ~ Binomial(8, 1/2): P(K=8)=0.0039 < 0.025 < P(K>=7)=0.0352 gives lower -7/8; symmetric upper -1/8 < -0.05 -> fail."
+      }
+    },
+    "gate_summary": {"pass": [], "fail": ["fake-e5"], "inconclusive": ["fake-harrier"]},
+    "gate_passed_candidates": [],
+    "stage_action": "expand",
+    "continuing_candidates": ["fake-harrier"],
+    "next_clusters": 16,
+    "additional_bundles_required": 8,
+    "forbidden_report_keys": ["winner", "selected_model", "best_model", "decision"]
+  },
+  "gate_cases": [
+    {"name": "synthetic_evidence_never_lists_gate_passes", "gate_eligible": false,
+     "decisions": {"a": "pass", "b": "fail"}, "expected_passed": [],
+     "expected_summary": {"pass": ["a"], "fail": ["b"], "inconclusive": []}},
+    {"name": "eligible_pass_listed_only_as_gate_result", "gate_eligible": true,
+     "decisions": {"a": "pass", "b": "inconclusive"}, "expected_passed": ["a"],
+     "expected_summary": {"pass": ["a"], "fail": [], "inconclusive": ["b"]}},
+    {"name": "eligible_without_pass_has_no_selection", "gate_eligible": true,
+     "decisions": {"a": "inconclusive", "b": "fail"}, "expected_passed": [],
+     "expected_summary": {"pass": [], "fail": ["b"], "inconclusive": ["a"]}}
+  ],
+  "stage_cases": [
+    {"name": "inconclusive_candidate_expands", "clusters": 8,
+     "decisions": {"a": "inconclusive", "b": "fail"}, "previously_stopped": {},
+     "expected": {"stage_action": "expand", "continuing_candidates": ["a"], "next_clusters": 16, "additional_bundles_required": 8}},
+    {"name": "all_stopped_stops", "clusters": 16,
+     "decisions": {"a": "pass", "b": "fail"}, "previously_stopped": {},
+     "expected": {"stage_action": "stop", "continuing_candidates": [], "next_clusters": null, "additional_bundles_required": 0}},
+    {"name": "cap_inconclusive_stops", "clusters": 64,
+     "decisions": {"a": "inconclusive"}, "previously_stopped": {},
+     "expected": {"stage_action": "stop", "continuing_candidates": [], "next_clusters": null, "additional_bundles_required": 0}},
+    {"name": "earlier_stop_is_not_relooked", "clusters": 16,
+     "decisions": {"a": "inconclusive", "b": "pass"}, "previously_stopped": {"b": "fail"},
+     "expected": {"stage_action": "expand", "continuing_candidates": ["a"], "next_clusters": 32, "additional_bundles_required": 16,
+                  "gate_decisions": {"a": "inconclusive", "b": "fail"}}}
+  ],
+  "fingerprints": {
+    "actual_corpus_versions": {"parser_version": "primary-body-v1", "chunker_version": "primary-contiguous-v1"},
+    "harrier": "60c434f440f0303932153c06b181c2b214e92ebfbd125822359a1413ecbfce62",
+    "e5_small": "29f41cab975729bba924e752443ac327f991fab3469caf38ef94af75f95ce724",
+    "stale_synthetic_version_values": {
+      "harrier": "1a5bf37b943159fc4724de10b45d6aece569a0ee8d1802c2c2524447a6686560",
+      "e5_small": "bb646a600bd02a42e4ce33b4b64f3792b3d2d472f335ec9a0dda65d239e1117b"
+    }
+  },
+  "protocol_v2_allowed_differences": ["protocol_id", "declared_before_scoring", "supersedes_protocol", "label_policy", "judgment_coverage", "judgment_disclosure"]
+}

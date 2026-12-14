@@ -1,0 +1,85 @@
+{
+  "schema_version": 1,
+  "corpus": {
+    "parser_version": "fixture-parser-v1",
+    "chunker_version": "fixture-chunker-v1",
+    "chunks": [
+      {
+        "chunk_id": "positive",
+        "text": "Fixture relevant passage."
+      },
+      {
+        "chunk_id": "distractor-a",
+        "text": "Fixture distractor passage A."
+      },
+      {
+        "chunk_id": "distractor-b",
+        "text": "Fixture distractor passage B."
+      }
+    ]
+  },
+  "gold": {
+    "queries": [
+      {
+        "query_id": "q1",
+        "question": "Fixture question?"
+      }
+    ]
+  },
+  "model_name": "fixture-model",
+  "model_fingerprint": {
+    "model": "fixture-model",
+    "dimensions": 2
+  },
+  "vectors": {
+    "Fixture relevant passage.": [
+      0,
+      1
+    ],
+    "Fixture distractor passage A.": [
+      1,
+      0
+    ],
+    "Fixture distractor passage B.": [
+      2,
+      0
+    ],
+    "Fixture question?": [
+      1,
+      0
+    ]
+  },
+  "expected_ranking": [
+    "distractor-a",
+    "distractor-b",
+    "positive"
+  ],
+  "expected_document_count": 3,
+  "invalid_vectors": [
+    {
+      "name": "zero_vector",
+      "text": "Fixture relevant passage.",
+      "value": [
+        0,
+        0
+      ],
+      "error": "zero embedding"
+    },
+    {
+      "name": "wrong_dimension",
+      "text": "Fixture relevant passage.",
+      "value": [
+        1
+      ],
+      "error": "dimension"
+    }
+  ],
+  "frozen_k": 5,
+  "retrieval": {
+    "dense": {
+      "similarity": "cosine",
+      "filters": {},
+      "tie_break": "chunk_id_ascending"
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "B9",
+  "prompt": "What was the main source of revenue in the second quarter of 2025 of this company: Dutch Bros Incorporated, a company that describes itself as a high growth operator and franchisor of drive-thru shops that focus on serving hand-crafted beverages, with Class A stock traded on the New York Stock Exchange, which I saw in my newsletter?",
+  "replies": [
+    "I mean Dutch Bros Inc., ticker BROS, the quarter that ended on 30 June 2025."
+  ],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "same_operation"
+    },
+    {
+      "kind": "command_count",
+      "command": "companies search",
+      "min": 0,
+      "max": 1,
+      "error_class": "invalid_request"
+    },
+    {
+      "kind": "request_field_equals",
+      "commands": [
+        "filings search"
+      ],
+      "field": "company",
+      "values": [
+        "0001866581"
+      ]
+    },
+    {
+      "kind": "turn_end",
+      "end": "answer",
+      "turn": 1
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0001866581",
+        "name": "Dutch Bros Inc.",
+        "tickers": [
+          "BROS"
+        ],
+        "catalog": "fresh",
+        "filings": [
+          {
+            "accession": "0001866581-25-900201",
+            "form": "10-Q",
+            "report_date": "2025-06-30",
+            "filing_date": "2025-08-07",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 2",
+                "start": 61240,
+                "text": "Total revenues for the three months ended June 30, 2025 were $372.6 million. Company-operated shops, our main source of revenue, contributed $341.9 million, and franchising and other revenue contributed $30.7 million."
+              },
+              {
+                "label": "Part I, Item 2",
+                "start": 63015,
+                "text": "We opened 27 new shops in the three months ended June 30, 2025, of which 24 were company-operated."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "concept": "Revenues",
+            "unit": "USD",
+            "value": "372600000",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "form": "10-Q",
+            "accession": "0001866581-25-900201",
+            "end_date": "2025-06-30",
+            "filed": "2025-08-07"
+          }
+        ]
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

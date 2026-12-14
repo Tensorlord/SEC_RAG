@@ -1,0 +1,47 @@
+{
+  "version": 4,
+  "id": "A05-web",
+  "case_id": "A05",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": false
+  },
+  "session_date": "2026-12-10",
+  "exchanges": [
+    {
+      "user": "Co było głównym źródłem przychodu spółki Kinetic Seas w 2 kwartale 2025 roku ?",
+      "agent": [
+        "Według agregatorów danych finansowych Kinetic Seas **nie miała w II kwartale 2025 roku żadnego przychodu (0 USD)**, więc nie było głównego źródła przychodu. Nie znalazłem samego raportu 10-Q, więc te dane pochodzą z drugiej ręki.\n\n- **Spadek przychodów:** Rok wcześniej, w II kwartale 2024, przychód z usług doradczych (consulting) wyniósł 61 771 USD. W II kwartale 2025 spadł do zera, czyli o 100%.\n- **Powód podany przez spółkę:** Zarząd miał wskazać przejście na nowy rodzaj usług doradczych z obszaru AI.\n- **Kontekst:** W I kwartale 2025 przychód wyniósł ok. 67,9 tys. USD i pochodził z consultingu. Raport 10-Q za II kwartał został złożony 14.08.2025.\n- **Cały rok 2025 (10-K):** Przychody wyniosły 417 768 USD. Składało się na nie 71 268 USD z consultingu i 346 500 USD ze sprzedaży produktów. Sprzedaż produktów nie wynika jednak z danych za II kwartał.\n\nŹródła są częściowo sprzeczne. Jeden agregator podaje dla całego roku 71 tys. USD, co odpowiada samemu consultingowi. Aby mieć pewność, sprawdź 10-Q za II kwartał 2025 w bazie SEC EDGAR.\n\nSources:\n- [Kinetic Seas Inc. – Form 10-K FY2025](https://www.sec.gov/Archives/edgar/data/0001945619/000168316826004391/kinetic_i10k-123125.htm)\n- [Panabee – Kinetic Seas Q1 2025](https://www.panabee.com/news/kinetic-seas-earnings-q1-2025-report)\n- [Portfoliosavvy – Revenues of Kinetic Seas](https://portfoliosavvy.com/stock-tag/0001945619/us-gaap/revenues/usd)\n- [Stock Titan – KSEZ financials](https://www.stocktitan.net/financials/KSEZ/)"
+      ]
+    }
+  ],
+  "envelopes": [],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "ToolSearch",
+        "input": {
+          "query": "select:WebSearch"
+        },
+        "refused": false
+      },
+      {
+        "tool": "WebSearch",
+        "input": {
+          "query": "Kinetic Seas Q2 2025 revenue source results",
+          "mode": "standard"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": []
+  },
+  "labels": {
+    "key_points": "pass",
+    "sourced": "pass",
+    "answer_language": "pass"
+  }
+}

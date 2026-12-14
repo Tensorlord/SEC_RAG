@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "parser_version": "primary-body-v1",
+  "allowed_forms": ["10-K", "10-K/A", "10-Q", "10-Q/A"],
+  "fallback_encoding": "windows-1252"
+}

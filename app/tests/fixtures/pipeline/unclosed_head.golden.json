@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "accession": "0000000001-26-000001",
+  "source_text": "PART I\nITEM 1. Business\nExample issuer provides equipment to customers. Revenue was 120 million dollars.\nITEM 2. Properties\nThe company owns two facilities.",
+  "chunks": [
+    {
+      "start": 0,
+      "end": 7,
+      "label": "Part I",
+      "text": "PART I\n"
+    },
+    {
+      "start": 7,
+      "end": 105,
+      "label": "Part I, Item 1",
+      "text": "ITEM 1. Business\nExample issuer provides equipment to customers. Revenue was 120 million dollars.\n"
+    },
+    {
+      "start": 105,
+      "end": 156,
+      "label": "Part I, Item 2",
+      "text": "ITEM 2. Properties\nThe company owns two facilities."
+    }
+  ]
+}

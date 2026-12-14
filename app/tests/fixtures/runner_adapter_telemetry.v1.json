@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "description": "Independent expectations for adapter-side telemetry (SEC HTTP and parse/chunk stages).",
+  "sec_source": {
+    "http_fixture": "bulk/sec_http_retry_redirect.v1.json",
+    "expected": {
+      "calls": 1, "requests": 4, "retries": 1, "redirects": 2, "transport_errors": 0,
+      "status_counts": {"200": 1, "302": 2, "429": 1},
+      "retry_after_headers": ["0"]
+    },
+    "timing_keys": ["first_request_wait_seconds", "inter_request_gap_seconds"],
+    "denied": {
+      "status": 403,
+      "expected": {"calls": 1, "requests": 1, "retries": 0, "redirects": 0, "transport_errors": 0,
+                   "status_counts": {"403": 1}, "retry_after_headers": []}
+    },
+    "second_drain_expected": {
+      "calls": 0, "requests": 0, "retries": 0, "redirects": 0, "transport_errors": 0,
+      "status_counts": {}, "retry_after_headers": []
+    }
+  },
+  "parse_stage": {
+    "clock_start": 10.0,
+    "costs": {"parse": 0.5, "chunk_overhead": 0.25, "token_counter_call": 0.125},
+    "counters": ["alpha", "beta"],
+    "chunks": 3,
+    "expected_telemetry": {
+      "parse_primary_seconds": 0.5, "chunk_seconds": 1.0,
+      "token_counter_calls": 6, "token_counter_seconds": 0.75
+    },
+    "expected_after_drain": {
+      "parse_primary_seconds": 0.0, "chunk_seconds": 0.0,
+      "token_counter_calls": 0, "token_counter_seconds": 0.0
+    },
+    "manifest": {"accession": "0000000001-25-000001", "form": "10-K"},
+    "expected_metadata_form_type": "10-K"
+  },
+  "process_memory": {"minimum_bytes": 1}
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "task": "fixture-capacity-run",
+  "stage": "run-m1",
+  "stage_kind": "process",
+  "start_utc": "2026-10-14T17:44:50+00:00",
+  "end_utc": "2026-10-14T17:52:20+00:00",
+  "wall_seconds": 450.0,
+  "exit_code": 0,
+  "timed_out": false,
+  "classification": "exit_ok",
+  "budget_expired": {
+    "observed": false,
+    "event": null,
+    "observed_after_start_seconds": null,
+    "grace_seconds": 120.0,
+    "lingered_past_grace": false,
+    "exit_lag_seconds": null
+  },
+  "stdout": {
+    "path": "X:/fixture/attempt/stdout.log",
+    "bytes": 1,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "samples": {
+    "path": "X:/fixture/attempt/resource_samples.jsonl",
+    "count": 4,
+    "peak_total_rss_bytes": 3000000000,
+    "last_total_cpu_seconds": 600.0
+  },
+  "argv": [
+    "python",
+    "bootstrap.py"
+  ],
+  "cwd": "fixture",
+  "environment": {}
+}

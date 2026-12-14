@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "requests_per_second": 0.5,
+  "policy_max_requests_per_second": 10.0
+}

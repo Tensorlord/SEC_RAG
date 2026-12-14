@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "T23",
+  "case_id": "B5",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "What did SterlingInfrastructure report about its backlog at the end of its fiscal year 2025?",
+      "agent": [
+        "Found the company (Sterling Infrastructure, CIK 0000874238). Next I'm searching for its FY2025 10-K.",
+        "Sterling Infrastructure reported a backlog of **$2.47 billion** at December 31, 2025. That is up from $1.58 billion at December 31, 2024. The filing says the increase came mainly from E-Infrastructure Solutions projects. The source is the FY2025 10-K (accession 0000874238-26-900501), Part I, Item 1, characters 18420–18601.\n\nThe company expects to recognize about 70% of that backlog as revenue during 2026. That comes from Part II, Item 7 of the same filing, characters 143800–143892.\n\nI took these figures only from the retrieved 10-K passages. I did not look for other backlog measures, such as combined backlog or remaining performance obligations, and none came back in the results."
+      ]
+    }
+  ],
+  "label": "answer"
+}

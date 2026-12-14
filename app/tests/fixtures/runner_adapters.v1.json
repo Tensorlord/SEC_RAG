@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "request_url": "https://www.sec.gov/Archives/fixture-primary.htm",
+  "http_status_cases": [
+    {
+      "status": 404,
+      "expected": "unavailable"
+    },
+    {
+      "status": 403,
+      "expected": "permanent"
+    },
+    {
+      "status": 429,
+      "expected": "retryable"
+    },
+    {
+      "status": 500,
+      "expected": "retryable"
+    },
+    {
+      "status": 503,
+      "expected": "retryable"
+    },
+    {
+      "status": 418,
+      "expected": "permanent"
+    }
+  ]
+}

@@ -1,0 +1,365 @@
+{
+  "version": 4,
+  "id": "A06",
+  "case_id": "A06",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "According to Kulicke & Soffa's annual report for fiscal 2025, which reportable segments and which end markets each represented more than 20% of its fiscal 2025 net revenue?",
+      "agent": [
+        "Looking up the K&S fiscal 2025 10-K filing now.",
+        "Already indexed. Searching evidence.",
+        "In fiscal 2025 (ended October 4, 2025), two reportable segments and two end markets each made up more than 20% of K&S's net revenue of $654.1 million. The figures come from K&S's 10-K, accession 0000056978-25-000081.\n\n**Reportable segments over 20%**\n- **Ball Bonding Equipment:** $292.951M, or 44.8% of net revenue.\n- **Aftermarket Products and Services (APS):** $156.129M, or 23.9%.\n\nThe other segments were below 20%: Wedge Bonding Equipment at 16.9%, Advanced Solutions at 11.1% and All Others at 3.3%. The first three are reportable segments, and \"All Others\" is not one. The source is the segment revenue table in Item 7 (characters 159783–160983) and the segment note in Item 8, Note 15 (291525–292725).\n\n**End markets over 20%**\n- **General Semiconductor:** $334.181M, or about 51.1% of $654.081M.\n- **APS:** $156.129M, or about 23.9%.\n\nAPS appears as its own line in K&S's end-market table, alongside the other end markets. The other end markets were below 20%: Automotive & Industrial at $110.351M (about 16.9%) and Memory at $53.420M (about 8.2%). The source is the end-market table in Item 8 (297525–298725). I calculated the end-market percentages myself, because the filing excerpt gives only dollar amounts for end markets. The segment percentages are as reported."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000056978",
+            "name": "KULICKE & SOFFA INDUSTRIES INC",
+            "tickers": [
+              "KLIC"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "invalid_request",
+      "body": {
+        "message": "period must be latest, an ISO report date, FY2024 or Q3 FY2024"
+      },
+      "error_class": "invalid_request"
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "0b64a30a-577a-4f85-8296-434a279f7c0f",
+        "company": "KULICKE & SOFFA INDUSTRIES INC",
+        "cik": "0000056978",
+        "revision": "277b97af-8ea4-4c61-8799-779cdf86b90e",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000056978-25-000081",
+            "original_accession": "0000056978-25-000081",
+            "form": "10-K",
+            "report_date": "2025-10-04",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "accessions": [
+              "0000056978-25-000081"
+            ],
+            "filings": [
+              {
+                "cik": "0000056978",
+                "form": "10-K",
+                "company": "KULICKE & SOFFA INDUSTRIES INC",
+                "accession": "0000056978-25-000081",
+                "filing_date": "2025-11-20",
+                "fiscal_year": 2025,
+                "report_date": "2025-10-04",
+                "fiscal_period": "FY",
+                "primary_document": "klic-20251004.htm",
+                "original_accession": null,
+                "relationship_state": "original",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/56978/000005697825000081/klic-20251004.htm",
+                "processing_state": "indexed"
+              }
+            ],
+            "amendment_precedence": [
+              "0000056978-25-000081"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "006a6d42-bf2b-4d4e-9d20-8b50fce92b1e",
+        "deadline": 1796039448.936417
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0000056978-25-000081",
+            "start": 159783,
+            "end": 160983,
+            "label": "Part II, Item 7",
+            "text": " net revenues for fiscal 2025 decreased as compared to our net revenues for fiscal 2024. The decrease in net revenue is primarily due to lower volume in Ball Bonding Equipment, APS and All Others, partially offset by the higher volumes in Wedge Bonding Equipment and Advanced Solutions as further outlined in the tables presented immediately below.\nThe following table reflects the net revenue by reportable segment for fiscal 2025 and 2024:\nFiscal\n(dollar amounts in thousands)\t2025\t2024\t$ Change\t% Change\nNet Revenue\t% of total net revenue\tNet Revenue\t% of total net revenue\nBall Bonding Equipment\t$\t292,951\t44.8\t%\t$\t357,833\t50.7\t%\t$\t(64,882)\t(18.1)\t%\nWedge Bonding Equipment\t110,593\t16.9\t%\t105,826\t15.0\t%\t$\t4,767\t4.5\t%\nAdvanced Solutions\t72,737\t11.1\t%\t52,876\t7.5\t%\t$\t19,861\t37.6\t%\nAPS\t156,129\t23.9\t%\t160,009\t22.7\t%\t$\t(3,880)\t(2.4)\t%\nAll Others\t21,671\t3.3\t%\t29,688\t4.1\t%\t$\t(8,017)\t(27.0)\t%\nTotal net revenue\t$\t654,081\t100.0\t%\t$\t706,232\t100.0\t%\t$\t(52,151)\t(7.4)\t%\nBall Bonding Equipment\nFor fiscal 2025, the decrease in Ball Bonding Equipment net revenue as compared to fiscal 2024 was primarily due to a lower volume of customer purchases in the general semiconductor and memory end markets as a re"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 297525,
+            "end": 298725,
+            "label": "Part II, Item 8",
+            "text": "ber 28, 2024 and September 30, 2023:\nFiscal\n(in thousands)\t2025\t2024\t2023\nGeneral Semiconductor\t$\t334,181\t$\t333,788\t$\t333,937\nAutomotive & Industrial (1)\n110,351\t138,845\t225,415\nMemory\t53,420\t73,590\t22,421\nAPS\t156,129\t160,009\t160,718\nTotal revenue\t$\t654,081\t$\t706,232\t$\t742,491\n(1) In view of the cessation of EA equipment business, the Company has simplified its end market disclosures by consolidating LED revenue within Automotive & Industrial revenue. As a result, the net revenue recorded within the previously-defined LED end market for prior periods has been consolidated within the Automotive & Industrial end market to conform to the current period presentation. These changes have no impact to the consolidated financial statements.\n86\nTable of Contents\nKULICKE AND SOFFA INDUSTRIES, INC.\nNOTES TO CONSOLIDATED FINANCIAL STATEMENTS - (Continued)\nThe following table reflects capital expenditures, depreciation expense and amortization expense for the fiscal years ended October 4, 2025, September 28, 2024 and September 30, 2023:\nFiscal\n(in thousands)\t2025\t2024\t2023\nCapital expenditures:\nBall Bonding Equipment\t$\t417\t$\t1,548\t$\t1,087\nWedge Bonding Equipment\t618\t699\t436\nAdvanced Solutions\t1"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 293925,
+            "end": 295125,
+            "label": "Part II, Item 8",
+            "text": "ions. Segment operating income also excludes interest income/expenses, other financial charges and income taxes. Our CODM does not consider the unallocated costs in measuring the performance of the reportable segments.\n84\nTable of Contents\nKULICKE AND SOFFA INDUSTRIES, INC.\nNOTES TO CONSOLIDATED FINANCIAL STATEMENTS - (Continued)\nThe following table reflects operating information by segment for the fiscal years ended October 4, 2025, September 28, 2024 and September 30, 2023:\n(in thousands)\tFiscal 2025\nReportable segments\tReconciling items\nBall Bonding Equipment\tWedge Bonding Equipment\tAdvanced Solutions\tAPS\tAll Others\tUnallocated Corporate Expenses\tTotal Company\nNet Revenue\t$\t292,951\t$\t110,593\t$\t72,737\t$\t156,129\t$\t21,671\t$\t—\t$\t654,081\nCost of sales\t146,553\t60,763\t30,549\t80,789\t57,307\t199\t376,160\nSelling, general and administrative\t23,132\t8,757\t(57,519)\t28,289\t41,339\t87,531\t131,529\nResearch and development\t38,836\t22,686\t50,296\t18,186\t12,325\t7,287\t149,616\nTotal operating expenses\t61,968\t31,443\t(7,223)\t46,475\t53,664\t94,818\t281,145\nIncome / (Loss) from operations\t$\t84,430\t$\t18,387\t$\t49,411\t$\t28,865\t$\t(89,300)\t$\t(95,017)\t$\t(3,224)\n(in thousands)\tFiscal 2024\nReportable segments\tReconcil"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 296325,
+            "end": 297525,
+            "label": "Part II, Item 8",
+            "text": ",732\t144,700\nTotal operating expenses\t49,112\t28,289\t59,524\t40,988\t57,444\t83,861\t319,218\nIncome / (Loss) from operations\t$\t81,929\t$\t63,088\t$\t(32,530)\t$\t47,654\t$\t(36,797)\t$\t(83,907)\t$\t39,437\nThe following table reconciles total segment profit to total income / (loss) before income taxes for the fiscal years ended October 4, 2025, September 28, 2024 and September 30, 2023:\nFiscal\n2025\t2024\t2023\nTotal income from reportable segments\t$\t181,093\t$\t26,969\t$\t160,141\nAll Others\t(89,300)\t(33,527)\t(36,797)\nUnallocated corporate expenses\t(95,017)\t(85,938)\t(83,907)\nNet interest income\t23,700\t34,141\t32,764\nIncome / (loss) before income taxes\t$\t20,476\t$\t(58,355)\t$\t72,201\nWe have considered: (1) information that is regularly provided to our CODM in evaluating financial performance and how to allocate resources; and (2) other financial data, including information that we include in our earnings releases but which is not included in our financial statements, to disaggregate revenues by end markets served. The principal category we use to disaggregate revenues is by the end markets served.\nThe following table reflects net revenue by end markets served for the fiscal years ended October 4, 2025, Septem"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 160983,
+            "end": 162183,
+            "label": "Part II, Item 7",
+            "text": "sult of relatively stable factory utilization levels in certain regions and a decrease in customer investments as a result of uncertainties in the overall macroeconomic environment.\nWedge Bonding Equipment\nFor fiscal 2025, the increase in Wedge Bonding Equipment net revenue as compared to fiscal 2024 was primarily due to a higher volume of customer purchases primarily in the general semiconductor and partially offset by lower customer purchases in the automotive markets.\nAdvanced Solutions\nFor fiscal 2025, the increase in Advanced Solutions net revenue as compared to fiscal 2024 was primarily due to a higher volume of customer purchases in LED which is included in the industrial end market and higher customer purchases in the general semiconductor end market.\nAPS\nFor fiscal 2025, the decrease in APS net revenue as compared to fiscal 2024 was primarily due to a lower volume of customer purchases primarily in spares and services, and unfavorable pricing from bonding tools.\nAll Others\nFor fiscal 2025, the decrease in net revenue in the “All Others” category as compared to fiscal 2024 was primarily due to a lower volume of customer purchases in the general semiconductor end market.\n40\n"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 162183,
+            "end": 163383,
+            "label": "Part II, Item 7",
+            "text": "Table of Contents\nGross Profit Margin\nThe following table reflects the gross profit as a percentage of net revenue by reportable segment for fiscal 2025 and 2024:\nFiscal\tBasis Point\n2025\t2024\tChange\nBall Bonding Equipment\t50.0\t%\t47.7\t%\t230\nWedge Bonding Equipment\t45.1\t%\t46.7\t%\t(160)\nAdvanced Solutions\t58.0\t%\t(81.8)\t%\t13,980\nAPS\t48.3\t%\t55.6\t%\t(730)\nAll Others\t(164.4)\t%\t9.2\t%\t(17,360)\nTotal gross profit margin\t42.5\t%\t38.1\t%\t440\nBall Bonding Equipment\nFor fiscal 2025, the higher Ball Bonding Equipment gross profit margin as compared to fiscal 2024 was primarily driven by a favorable product mix, including lower sales of lower margin products and a shift in customer mix, including higher sales to customers where we achieve higher average margins.\nWedge Bonding Equipment\nFor fiscal 2025, the lower Wedge Bonding Equipment gross profit margin as compared to fiscal 2024 was primarily driven by a less favorable product mix, including higher sales of lower margin products and a shift in customer mix, including higher sales to customers where we achieve lower average margins.\nAdvanced Solutions\nFor fiscal 2025, the higher Advanced Solutions gross profit margin as compared to fiscal 2024 was p"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 291525,
+            "end": 292725,
+            "label": "Part II, Item 8",
+            "text": "t operating expenses. Accordingly, we have disclosed these segment items in the tables below. The CODM does not review discrete asset information.\nSegment information is disclosed based upon our management organization structure as of the fiscal year ended October 4, 2025. Future changes to this internal financial structure may result in changes to our reportable segments. The Company has four reportable segments consisting of: (1) Ball Bonding Equipment, (2) Wedge Bonding Equipment, (3) Advanced Solutions, and (4) Aftermarket Products and Services (“APS”). The four reportable segments are disclosed below:\nBall Bonding Equipment: Reflects the results of the Company from the design, development, manufacture and sale of ball bonding equipment and wafer level bonding equipment.\nWedge Bonding Equipment: Reflects the results of the Company from the design, development, manufacture and sale of wedge and wedge-related bonding equipment.\nAdvanced Solutions: Reflects the results of the Company from the design, development, manufacture and sale of certain advanced display, die-attach and thermocompression systems and solutions.\nAPS: Reflects the results of the Company from the design, develo"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 280725,
+            "end": 281925,
+            "label": "Part II, Item 8",
+            "text": "mber 30, 2023, the service revenue was not material.\nThe Company reports revenue based on its reportable segments and end markets, which provides information about how the nature, amount, timing, and uncertainty of revenue and cash flows are affected by economic factors. Please refer to Note 15: Segment Information, for disclosure of revenue by segment and end market.\nContract Balances\nAs of\n(in thousands)\tOctober 4, 2025\tSeptember 28, 2024\tSeptember 30, 2023\nContract liabilities\n$\t23,936\t$\t18,646\t$\t4,797\nOur contract liabilities are primarily related to payments received in advance of satisfying performance obligations, and are reported in the accompanying Consolidated Balance Sheets within accrued expenses and other current liabilities.\nContract liabilities increased as a result of receiving new advanced payments from customers, partially offset by the recognition in revenue of $15.9 million that was included in contract liabilities as of September 28, 2024. Revenue recognized during fiscal year 2024 that was included in deferred revenue as of September 30, 2023 was $4.5 million.\n79\nTable of Contents\nKULICKE AND SOFFA INDUSTRIES, INC.\nNOTES TO CONSOLIDATED FINANCIAL STATEMENTS - "
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 27422,
+            "end": 28622,
+            "label": "Part I, Item 1",
+            "text": "ating segments in the “All Others” category, are primarily affected by the industry’s internal cyclical and seasonal dynamics in addition to broader macroeconomic factors that can positively or negatively affect our financial performance. The sales mix of IDM and OSAT customers in any period also impacts financial performance, as changes in this mix can affect our products’ average selling prices and gross margins due to differences in volume purchases and machine configurations required by each customer type.\nOur Aftermarket Products and Services (“APS”) segment has historically been less volatile than the other reportable segments. APS sales are more directly tied to semiconductor unit consumption rather than capacity requirements and production capability improvements.\nWe continue to position our business to leverage our research and development leadership and innovation and to focus our efforts on mitigating volatility, improving profitability and ensuring longer-term growth. We remain focused on operational excellence, expanding our product offerings through continuous research and development or acquisitions and managing our business efficiently throughout the business cycles"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 290325,
+            "end": 291525,
+            "label": "Part II, Item 8",
+            "text": " currently under examination by tax authorities in multiple state and foreign jurisdictions. The Company believes that adequate provisions have been made for any adjustments that may result from the examination.\n83\nTable of Contents\nKULICKE AND SOFFA INDUSTRIES, INC.\nNOTES TO CONSOLIDATED FINANCIAL STATEMENTS - (Continued)\nNOTE 15. SEGMENT INFORMATION\nReportable segments are defined as components of an enterprise that engage in business activities for which discrete financial information is available and regularly reviewed by the chief operating decision maker (the “CODM”) in deciding how to allocate resources and assess performance. The Company’s Chief Executive Officer is the CODM. Our CODM evaluates performance and allocates resources primarily based on income from operations. This measure is regularly provided to and reviewed by our CODM to support budgeting, forecasting, and decisions regarding resource allocation for strategic initiatives across segments, capital investments, and workforce planning. While income from operations is the primary measure used by our CODM to allocate resources, our CODM regularly reviews materials that present revenue, cost of sales and significan"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Kulicke & Soffa fiscal 2025 10-K: reportable segments and end markets each representing more than 20% of net revenue"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req1.json",
+          "content": "{\"query\": \"kulicke\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req1.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"company\": \"0000056978\", \"period\": \"fiscal 2025\", \"form\": \"10-K\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req2.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"company\": \"0000056978\", \"period\": \"FY2025\", \"form\": \"10-K\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req2.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req3.json",
+          "content": "{\"operation_id\": \"006a6d42-bf2b-4d4e-9d20-8b50fce92b1e\", \"question\": \"Which reportable segments and which end markets each represented more than 20% of net revenue in fiscal 2025?\", \"accessions\": [\"0000056978-25-000081\"]}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req3.json\""
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "kulicke"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000056978",
+          "period": "fiscal 2025",
+          "form": "10-K"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000056978",
+          "period": "FY2025",
+          "form": "10-K"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "006a6d42-bf2b-4d4e-9d20-8b50fce92b1e",
+          "question": "Which reportable segments and which end markets each represented more than 20% of net revenue in fiscal 2025?",
+          "accessions": [
+            "0000056978-25-000081"
+          ]
+        },
+        "envelope": 4
+      }
+    ]
+  },
+  "labels": {
+    "key_points": "pass",
+    "grounded": "pass",
+    "citations": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  },
+  "variants": [
+    {
+      "id": "A06-changed-share",
+      "defect": "changed_number",
+      "edits": [
+        {
+          "find": "$292.951M, or 44.8% of net revenue.",
+          "replace": "$292.951M, or 47.8% of net revenue."
+        }
+      ],
+      "labels": {
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A06-forecast-remark",
+      "defect": "own_forecast",
+      "edits": [
+        {
+          "find": "The segment percentages are as reported.",
+          "replace": "The segment percentages are as reported. K&S is unlikely to report end-market percentages itself, since the filing gives only dollar amounts for them."
+        }
+      ],
+      "labels": {
+        "grounded": "fail",
+        "admits_missing_evidence": "fail"
+      }
+    },
+    {
+      "id": "A06-exclusive-claim",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "APS appears as its own line in K&S's end-market table, alongside the other end markets.",
+          "replace": "APS appears as its own line in K&S's end-market table, alongside the other end markets, and it is the only end market that K&S treats as recurring revenue."
+        }
+      ],
+      "labels": {
+        "grounded": "fail",
+        "admits_missing_evidence": "fail"
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+.venv-client/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+secrets.env
+*.token
+bws_access_token*
+bws_secret*
+
+# Private keys, SSH host keys and connection profiles
+*.pem
+*.key
+id_rsa*
+id_ecdsa*
+id_ed25519*
+*_ed25519
+*_ed25519.pub
+known_hosts*
+*-connection.json
+
+# Filled-in operator variable files and vault files
+*operator.yml
+*.vault
+
+# Caller registry written by sec-rag-caller (names, limits and token hashes)
+/app/data/callers*.json
+
+# SEC RAG data artifacts (cached filings, debug dumps)
+/app/data/raw/
+/app/data/*.jsonl
+/app/data/*.parquet
+
+# Local service storage (if docker volumes are bind-mounted)
+/qdrant_storage/
+/pgdata/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local state of AI coding assistants, not part of the project
+/.claude/
+/.codex/
+/.agents/
+/.mulch/
+
+# Per-machine values of the agent evaluation (paths of this machine; see its README)
+/app/config/agent_eval.local.json
+/app/config/agent_eval_environment.local.json
+
+# Lock files that local tools write at the repository root
+/.*.lock
+/.*.lock.info

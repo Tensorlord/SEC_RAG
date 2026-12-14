@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "T07",
+  "case_id": "B21",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Ile Boot Barn planuje wydać na inwestycje w roku obrotowym 2027?",
+      "agent": [
+        "Znalazłem spółkę (Boot Barn Holdings, CIK 0001610250). Teraz szukam jej raportu 10-K za rok obrotowy 2026, bo to w nim zwykle podawany jest plan nakładów na rok 2027.",
+        "Raport jest zaindeksowany. Teraz wyszukuję w nim fragmenty o planowanych nakładach inwestycyjnych na rok 2027.",
+        "Boot Barn szacuje, że w roku obrotowym 2027 jego nakłady inwestycyjne wyniosą **od 95,0 do 100,0 mln USD**. Kwota jest podana po odliczeniu dodatków od wynajmujących na wyposażenie lokali (landlord tenant allowances). Spółka przeznaczy ją głównie na otwarcia nowych sklepów.\n\nŹródło: raport roczny 10-K za rok obrotowy zakończony 28 marca 2026, numer 0001610250-26-902101, Part II, Item 7, fragment od znaku 132600 do 132772. Raport złożono 19 maja 2026.\n\nTo szacunek z tego raportu rocznego. Nie sprawdzałem, czy kwartalne raporty 10-Q za rok 2027 go później nie zmieniły."
+      ]
+    }
+  ],
+  "label": "answer"
+}

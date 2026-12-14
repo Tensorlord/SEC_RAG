@@ -1,0 +1,573 @@
+{
+  "schema_version": 1,
+  "corpus": {
+    "schema_version": 1,
+    "parser_version": "synthetic-parser-fixture-v1",
+    "chunker_version": "synthetic-chunker-fixture-v1",
+    "evidence_kind": "synthetic_test_only",
+    "chunks": [
+      {
+        "chunk_id": "chunk-1",
+        "text": "Fixture table evidence 1: revenue 1 units.",
+        "accession": "fixture-accession-1",
+        "form": "10-K",
+        "issuer_id": "fixture-issuer-1",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-1",
+        "filed_year": 2025,
+        "size_bucket": "short",
+        "raw_bytes": 500,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": null,
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-1.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "chunk-2",
+        "text": "Fixture table evidence 2: revenue 2 units.",
+        "accession": "fixture-accession-2",
+        "form": "10-K",
+        "issuer_id": "fixture-issuer-2",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-2",
+        "filed_year": 2026,
+        "size_bucket": "long",
+        "raw_bytes": 5000,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": null,
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-2.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "chunk-3",
+        "text": "Fixture table evidence 3: revenue 3 units.",
+        "accession": "fixture-accession-3",
+        "form": "10-K/A",
+        "issuer_id": "fixture-issuer-3",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-3",
+        "filed_year": 2025,
+        "size_bucket": "short",
+        "raw_bytes": 500,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": "fixture-original-3",
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-3.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "original-3",
+        "text": "Superseded fixture table 3: revenue zero.",
+        "accession": "fixture-original-3",
+        "form": "10-K",
+        "issuer_id": "fixture-issuer-3",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-3",
+        "filed_year": 2025,
+        "size_bucket": "short",
+        "raw_bytes": 500,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": null,
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-original-3.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "chunk-4",
+        "text": "Fixture table evidence 4: revenue 4 units.",
+        "accession": "fixture-accession-4",
+        "form": "10-K/A",
+        "issuer_id": "fixture-issuer-4",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-4",
+        "filed_year": 2026,
+        "size_bucket": "long",
+        "raw_bytes": 5000,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": "fixture-original-4",
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-4.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "original-4",
+        "text": "Superseded fixture table 4: revenue zero.",
+        "accession": "fixture-original-4",
+        "form": "10-K",
+        "issuer_id": "fixture-issuer-4",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-4",
+        "filed_year": 2026,
+        "size_bucket": "long",
+        "raw_bytes": 5000,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": null,
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-original-4.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "chunk-5",
+        "text": "Fixture table evidence 5: revenue 5 units.",
+        "accession": "fixture-accession-5",
+        "form": "10-Q",
+        "issuer_id": "fixture-issuer-5",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-5",
+        "filed_year": 2025,
+        "size_bucket": "short",
+        "raw_bytes": 500,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": null,
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-5.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "chunk-6",
+        "text": "Fixture table evidence 6: revenue 6 units.",
+        "accession": "fixture-accession-6",
+        "form": "10-Q",
+        "issuer_id": "fixture-issuer-6",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-6",
+        "filed_year": 2026,
+        "size_bucket": "long",
+        "raw_bytes": 5000,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": null,
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-6.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "chunk-7",
+        "text": "Fixture table evidence 7: revenue 7 units.",
+        "accession": "fixture-accession-7",
+        "form": "10-Q/A",
+        "issuer_id": "fixture-issuer-7",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-7",
+        "filed_year": 2025,
+        "size_bucket": "short",
+        "raw_bytes": 500,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": "fixture-original-7",
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-7.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "original-7",
+        "text": "Superseded fixture table 7: revenue zero.",
+        "accession": "fixture-original-7",
+        "form": "10-Q",
+        "issuer_id": "fixture-issuer-7",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-7",
+        "filed_year": 2025,
+        "size_bucket": "short",
+        "raw_bytes": 500,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": null,
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-original-7.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "chunk-8",
+        "text": "Fixture table evidence 8: revenue 8 units.",
+        "accession": "fixture-accession-8",
+        "form": "10-Q/A",
+        "issuer_id": "fixture-issuer-8",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-8",
+        "filed_year": 2026,
+        "size_bucket": "long",
+        "raw_bytes": 5000,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": "fixture-original-8",
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-8.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "original-8",
+        "text": "Superseded fixture table 8: revenue zero.",
+        "accession": "fixture-original-8",
+        "form": "10-Q",
+        "issuer_id": "fixture-issuer-8",
+        "report_period": "2025-12-31",
+        "cluster_id": "issuer-report-8",
+        "filed_year": 2026,
+        "size_bucket": "long",
+        "raw_bytes": 5000,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": null,
+        "source_url": "https://www.sec.gov/Archives/fixture/fixture-original-8.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "chunk_id": "distractor",
+        "text": "Unrelated fixture evidence.",
+        "accession": "fixture-distractor",
+        "form": "10-K",
+        "issuer_id": "fixture-distractor-issuer",
+        "report_period": "2025-12-31",
+        "cluster_id": "fixture-distractor-report",
+        "filed_year": 2025,
+        "size_bucket": "short",
+        "raw_bytes": 500,
+        "section": "financial-statements",
+        "is_table": true,
+        "amendment_of": null,
+        "source_url": "https://www.sec.gov/Archives/fixture/distractor.htm",
+        "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    ]
+  },
+  "gold": {
+    "schema_version": 1,
+    "evidence_kind": "synthetic_test_only",
+    "queries": [
+      {
+        "query_id": "q1",
+        "question": "What revenue does fixture fixture-accession-1 state?",
+        "cluster_id": "issuer-report-1",
+        "relevant_chunk_ids": [
+          "chunk-1"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chunk-1",
+            "quote": "Fixture table evidence 1: revenue 1 units.",
+            "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-1.htm",
+            "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "preferred_accession": null,
+        "superseded_accessions": [],
+        "review": {
+          "status": "human_verified",
+          "reviewer_kind": "human",
+          "reviewer": "SYNTHETIC FIXTURE ONLY; NOT A REAL HUMAN APPROVAL",
+          "reviewed_at": "2026-10-20",
+          "evidence_record": "synthetic_test_only",
+          "corpus_sha256": "78f3bd7d4a51d128061da1f53ac15ea8c0d1d808a0bd0cbac0a7e57e3e7117f9"
+        },
+        "superseded_chunk_ids": []
+      },
+      {
+        "query_id": "q2",
+        "question": "What revenue does fixture fixture-accession-2 state?",
+        "cluster_id": "issuer-report-2",
+        "relevant_chunk_ids": [
+          "chunk-2"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chunk-2",
+            "quote": "Fixture table evidence 2: revenue 2 units.",
+            "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-2.htm",
+            "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "preferred_accession": null,
+        "superseded_accessions": [],
+        "review": {
+          "status": "human_verified",
+          "reviewer_kind": "human",
+          "reviewer": "SYNTHETIC FIXTURE ONLY; NOT A REAL HUMAN APPROVAL",
+          "reviewed_at": "2026-10-20",
+          "evidence_record": "synthetic_test_only",
+          "corpus_sha256": "78f3bd7d4a51d128061da1f53ac15ea8c0d1d808a0bd0cbac0a7e57e3e7117f9"
+        },
+        "superseded_chunk_ids": []
+      },
+      {
+        "query_id": "q3",
+        "question": "What revenue does fixture fixture-accession-3 state?",
+        "cluster_id": "issuer-report-3",
+        "relevant_chunk_ids": [
+          "chunk-3"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chunk-3",
+            "quote": "Fixture table evidence 3: revenue 3 units.",
+            "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-3.htm",
+            "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "preferred_accession": "fixture-accession-3",
+        "superseded_accessions": [
+          "fixture-original-3"
+        ],
+        "review": {
+          "status": "human_verified",
+          "reviewer_kind": "human",
+          "reviewer": "SYNTHETIC FIXTURE ONLY; NOT A REAL HUMAN APPROVAL",
+          "reviewed_at": "2026-10-20",
+          "evidence_record": "synthetic_test_only",
+          "corpus_sha256": "78f3bd7d4a51d128061da1f53ac15ea8c0d1d808a0bd0cbac0a7e57e3e7117f9"
+        },
+        "superseded_chunk_ids": [
+          "original-3"
+        ]
+      },
+      {
+        "query_id": "q4",
+        "question": "What revenue does fixture fixture-accession-4 state?",
+        "cluster_id": "issuer-report-4",
+        "relevant_chunk_ids": [
+          "chunk-4"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chunk-4",
+            "quote": "Fixture table evidence 4: revenue 4 units.",
+            "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-4.htm",
+            "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "preferred_accession": "fixture-accession-4",
+        "superseded_accessions": [
+          "fixture-original-4"
+        ],
+        "review": {
+          "status": "human_verified",
+          "reviewer_kind": "human",
+          "reviewer": "SYNTHETIC FIXTURE ONLY; NOT A REAL HUMAN APPROVAL",
+          "reviewed_at": "2026-10-20",
+          "evidence_record": "synthetic_test_only",
+          "corpus_sha256": "78f3bd7d4a51d128061da1f53ac15ea8c0d1d808a0bd0cbac0a7e57e3e7117f9"
+        },
+        "superseded_chunk_ids": [
+          "original-4"
+        ]
+      },
+      {
+        "query_id": "q5",
+        "question": "What revenue does fixture fixture-accession-5 state?",
+        "cluster_id": "issuer-report-5",
+        "relevant_chunk_ids": [
+          "chunk-5"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chunk-5",
+            "quote": "Fixture table evidence 5: revenue 5 units.",
+            "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-5.htm",
+            "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "preferred_accession": null,
+        "superseded_accessions": [],
+        "review": {
+          "status": "human_verified",
+          "reviewer_kind": "human",
+          "reviewer": "SYNTHETIC FIXTURE ONLY; NOT A REAL HUMAN APPROVAL",
+          "reviewed_at": "2026-10-20",
+          "evidence_record": "synthetic_test_only",
+          "corpus_sha256": "78f3bd7d4a51d128061da1f53ac15ea8c0d1d808a0bd0cbac0a7e57e3e7117f9"
+        },
+        "superseded_chunk_ids": []
+      },
+      {
+        "query_id": "q6",
+        "question": "What revenue does fixture fixture-accession-6 state?",
+        "cluster_id": "issuer-report-6",
+        "relevant_chunk_ids": [
+          "chunk-6"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chunk-6",
+            "quote": "Fixture table evidence 6: revenue 6 units.",
+            "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-6.htm",
+            "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "preferred_accession": null,
+        "superseded_accessions": [],
+        "review": {
+          "status": "human_verified",
+          "reviewer_kind": "human",
+          "reviewer": "SYNTHETIC FIXTURE ONLY; NOT A REAL HUMAN APPROVAL",
+          "reviewed_at": "2026-10-20",
+          "evidence_record": "synthetic_test_only",
+          "corpus_sha256": "78f3bd7d4a51d128061da1f53ac15ea8c0d1d808a0bd0cbac0a7e57e3e7117f9"
+        },
+        "superseded_chunk_ids": []
+      },
+      {
+        "query_id": "q7",
+        "question": "What revenue does fixture fixture-accession-7 state?",
+        "cluster_id": "issuer-report-7",
+        "relevant_chunk_ids": [
+          "chunk-7"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chunk-7",
+            "quote": "Fixture table evidence 7: revenue 7 units.",
+            "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-7.htm",
+            "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "preferred_accession": "fixture-accession-7",
+        "superseded_accessions": [
+          "fixture-original-7"
+        ],
+        "review": {
+          "status": "human_verified",
+          "reviewer_kind": "human",
+          "reviewer": "SYNTHETIC FIXTURE ONLY; NOT A REAL HUMAN APPROVAL",
+          "reviewed_at": "2026-10-20",
+          "evidence_record": "synthetic_test_only",
+          "corpus_sha256": "78f3bd7d4a51d128061da1f53ac15ea8c0d1d808a0bd0cbac0a7e57e3e7117f9"
+        },
+        "superseded_chunk_ids": [
+          "original-7"
+        ]
+      },
+      {
+        "query_id": "q8",
+        "question": "What revenue does fixture fixture-accession-8 state?",
+        "cluster_id": "issuer-report-8",
+        "relevant_chunk_ids": [
+          "chunk-8"
+        ],
+        "evidence": [
+          {
+            "chunk_id": "chunk-8",
+            "quote": "Fixture table evidence 8: revenue 8 units.",
+            "source_url": "https://www.sec.gov/Archives/fixture/fixture-accession-8.htm",
+            "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ],
+        "preferred_accession": "fixture-accession-8",
+        "superseded_accessions": [
+          "fixture-original-8"
+        ],
+        "review": {
+          "status": "human_verified",
+          "reviewer_kind": "human",
+          "reviewer": "SYNTHETIC FIXTURE ONLY; NOT A REAL HUMAN APPROVAL",
+          "reviewed_at": "2026-10-20",
+          "evidence_record": "synthetic_test_only",
+          "corpus_sha256": "78f3bd7d4a51d128061da1f53ac15ea8c0d1d808a0bd0cbac0a7e57e3e7117f9"
+        },
+        "superseded_chunk_ids": [
+          "original-8"
+        ]
+      }
+    ]
+  },
+  "models": {
+    "baseline": {
+      "model": "text-embedding-3-small",
+      "dimensions": 2,
+      "fixture_only": true
+    },
+    "local": {
+      "model": "fixture-local",
+      "dimensions": 2,
+      "fixture_only": true
+    }
+  },
+  "history": [],
+  "rankings": {
+    "local": {
+      "q1": [
+        "chunk-1"
+      ],
+      "q2": [
+        "chunk-2"
+      ],
+      "q3": [
+        "chunk-3"
+      ],
+      "q4": [
+        "chunk-4"
+      ],
+      "q5": [
+        "distractor"
+      ],
+      "q6": [
+        "distractor"
+      ],
+      "q7": [
+        "distractor"
+      ],
+      "q8": [
+        "distractor"
+      ]
+    },
+    "baseline": {
+      "q1": [
+        "chunk-1"
+      ],
+      "q2": [
+        "chunk-2"
+      ],
+      "q3": [
+        "chunk-3"
+      ],
+      "q4": [
+        "chunk-4"
+      ],
+      "q5": [
+        "chunk-5"
+      ],
+      "q6": [
+        "chunk-6"
+      ],
+      "q7": [
+        "chunk-7"
+      ],
+      "q8": [
+        "chunk-8"
+      ]
+    }
+  },
+  "expected": {
+    "local_mean": 0.5,
+    "baseline_mean": 1,
+    "difference": -0.5,
+    "decision": "fail",
+    "lower": -0.875,
+    "upper": -0.125
+  },
+  "diagnostic_expected": {
+    "baseline_source": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "local_precedence": [
+      null,
+      null,
+      true,
+      true,
+      null,
+      null,
+      false,
+      false
+    ]
+  },
+  "hybrid_config": {
+    "fixture_only": true,
+    "dense_weight": 0.5,
+    "lexical_weight": 0.5,
+    "filters": {}
+  }
+}

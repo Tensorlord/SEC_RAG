@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "description": "Hand-derived sanitized scenario; counts and statuses derived independently from rows, not from code output.",
+  "config": {
+    "amendment_base_forms": {
+      "10-K/A": "10-K",
+      "10-Q/A": "10-Q"
+    },
+    "requests_per_submissions_metadata": 1,
+    "requests_per_text_verification": 2,
+    "requests_per_original_acquisition": 2,
+    "planning_shard_requests_per_cik": 2,
+    "requests_per_second": 2.0
+  },
+  "manifest_rows": [
+    {
+      "accession": "0000000100-25-000001",
+      "cik": "0000000100",
+      "form": "10-K",
+      "filed_date": "2025-02-01",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    },
+    {
+      "accession": "0000000100-25-000002",
+      "cik": "0000000100",
+      "form": "10-Q",
+      "filed_date": "2025-05-01",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    },
+    {
+      "accession": "0000000600-25-000001",
+      "cik": "0000000600",
+      "form": "10-K",
+      "filed_date": "2025-02-01",
+      "registrants": [
+        {
+          "cik": "0000000600"
+        }
+      ]
+    },
+    {
+      "accession": "0000000600-25-000002",
+      "cik": "0000000600",
+      "form": "10-K",
+      "filed_date": "2025-02-10",
+      "registrants": [
+        {
+          "cik": "0000000600"
+        }
+      ]
+    },
+    {
+      "accession": "0000000400-25-000002",
+      "cik": "0000000400",
+      "form": "10-K",
+      "filed_date": "2025-06-01",
+      "registrants": [
+        {
+          "cik": "0000000400"
+        }
+      ]
+    },
+    {
+      "accession": "0000000100-25-000003",
+      "cik": "0000000100",
+      "form": "10-K/A",
+      "filed_date": "2025-03-01",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    },
+    {
+      "accession": "0000000200-25-000001",
+      "cik": "0000000200",
+      "form": "10-K/A",
+      "filed_date": "2025-03-02",
+      "registrants": [
+        {
+          "cik": "0000000200"
+        }
+      ]
+    },
+    {
+      "accession": "0000000300-25-000001",
+      "cik": "0000000300",
+      "form": "10-Q/A",
+      "filed_date": "2025-06-01",
+      "registrants": [
+        {
+          "cik": "0000000300"
+        }
+      ]
+    },
+    {
+      "accession": "0000000400-25-000001",
+      "cik": "0000000400",
+      "form": "10-K/A",
+      "filed_date": "2025-01-15",
+      "registrants": [
+        {
+          "cik": "0000000400"
+        }
+      ]
+    },
+    {
+      "accession": "0000000100-25-000004",
+      "cik": "0000000100",
+      "form": "10-Q/A",
+      "filed_date": "2025-07-01",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    },
+    {
+      "accession": "0000000500-25-000001",
+      "cik": "0000000500",
+      "form": "10-K/A",
+      "filed_date": "2025-03-10",
+      "registrants": [
+        {
+          "cik": "0000000500"
+        },
+        {
+          "cik": "0000000600"
+        }
+      ]
+    }
+  ],
+  "post_window_rows": [
+    {
+      "accession": "0000000100-26-000001",
+      "cik": "0000000100",
+      "form": "10-K/A",
+      "filed_date": "2026-01-05",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    },
+    {
+      "accession": "0000000700-26-000001",
+      "cik": "0000000700",
+      "form": "10-Q/A",
+      "filed_date": "2026-01-06",
+      "registrants": [
+        {
+          "cik": "0000000700"
+        }
+      ]
+    },
+    {
+      "accession": "0000000100-26-000002",
+      "cik": "0000000100",
+      "form": "10-K",
+      "filed_date": "2026-01-07",
+      "registrants": [
+        {
+          "cik": "0000000100"
+        }
+      ]
+    }
+  ],
+  "verified_chains": [
+    {
+      "amendment_accession": "0000000100-25-000003",
+      "original_accession": "0000000100-25-000001",
+      "population": "base"
+    },
+    {
+      "amendment_accession": "0000000200-25-000001",
+      "original_accession": "0000000200-24-000009",
+      "population": "supplemental"
+    }
+  ],
+  "expected": {
+    "population": {
+      "rows": 12,
+      "unique_accessions": 11,
+      "alias_rows": 1,
+      "rows_by_form": {
+        "10-K": 4,
+        "10-K/A": 5,
+        "10-Q": 1,
+        "10-Q/A": 2
+      },
+      "unique_accessions_by_form": {
+        "10-K": 4,
+        "10-K/A": 4,
+        "10-Q": 1,
+        "10-Q/A": 2
+      }
+    },
+    "in_window_amendments": {
+      "unique_accessions": 6,
+      "by_form": {
+        "10-K/A": 4,
+        "10-Q/A": 2
+      },
+      "status_counts": {
+        "verified_original_in_window": 1,
+        "verified_original_out_of_window": 1,
+        "unresolved_out_of_window_original_indicated": 2,
+        "unresolved_in_window_original_possible_single": 1,
+        "unresolved_in_window_original_possible_multiple": 1
+      },
+      "items": [
+        {
+          "accession": "0000000100-25-000003",
+          "form": "10-K/A",
+          "filed_date": "2025-03-01",
+          "ciks": [
+            "0000000100"
+          ],
+          "status": "verified_original_in_window",
+          "candidate_original_accessions": [],
+          "verified_original_accession": "0000000100-25-000001"
+        },
+        {
+          "accession": "0000000100-25-000004",
+          "form": "10-Q/A",
+          "filed_date": "2025-07-01",
+          "ciks": [
+            "0000000100"
+          ],
+          "status": "unresolved_in_window_original_possible_single",
+          "candidate_original_accessions": [
+            "0000000100-25-000002"
+          ]
+        },
+        {
+          "accession": "0000000200-25-000001",
+          "form": "10-K/A",
+          "filed_date": "2025-03-02",
+          "ciks": [
+            "0000000200"
+          ],
+          "status": "verified_original_out_of_window",
+          "candidate_original_accessions": [],
+          "verified_original_accession": "0000000200-24-000009"
+        },
+        {
+          "accession": "0000000300-25-000001",
+          "form": "10-Q/A",
+          "filed_date": "2025-06-01",
+          "ciks": [
+            "0000000300"
+          ],
+          "status": "unresolved_out_of_window_original_indicated",
+          "candidate_original_accessions": []
+        },
+        {
+          "accession": "0000000400-25-000001",
+          "form": "10-K/A",
+          "filed_date": "2025-01-15",
+          "ciks": [
+            "0000000400"
+          ],
+          "status": "unresolved_out_of_window_original_indicated",
+          "candidate_original_accessions": []
+        },
+        {
+          "accession": "0000000500-25-000001",
+          "form": "10-K/A",
+          "filed_date": "2025-03-10",
+          "ciks": [
+            "0000000500",
+            "0000000600"
+          ],
+          "status": "unresolved_in_window_original_possible_multiple",
+          "candidate_original_accessions": [
+            "0000000600-25-000001",
+            "0000000600-25-000002"
+          ]
+        }
+      ]
+    },
+    "post_window_amendments": {
+      "unique_accessions": 2,
+      "by_form": {
+        "10-K/A": 1,
+        "10-Q/A": 1
+      },
+      "unique_accessions_by_form": {
+        "10-K": 1,
+        "10-K/A": 1,
+        "10-Q/A": 1
+      },
+      "status_counts": {
+        "post_window_in_window_original_possible": 1,
+        "post_window_no_in_window_original_candidate": 1
+      },
+      "items": [
+        {
+          "accession": "0000000100-26-000001",
+          "form": "10-K/A",
+          "filed_date": "2026-01-05",
+          "ciks": [
+            "0000000100"
+          ],
+          "status": "post_window_in_window_original_possible",
+          "candidate_original_accessions": [
+            "0000000100-25-000001"
+          ]
+        },
+        {
+          "accession": "0000000700-26-000001",
+          "form": "10-Q/A",
+          "filed_date": "2026-01-06",
+          "ciks": [
+            "0000000700"
+          ],
+          "status": "post_window_no_in_window_original_candidate",
+          "candidate_original_accessions": []
+        }
+      ]
+    },
+    "supplements": {
+      "verified_out_of_window_originals": [
+        "0000000200-24-000009"
+      ],
+      "verified_count": 1,
+      "total_count": null,
+      "status": "unknown_until_resolution_step"
+    },
+    "resolution_requests": {
+      "already_retrieved_issuer_ciks": [
+        "0000000100",
+        "0000000200"
+      ],
+      "pending_issuer_ciks": [
+        "0000000300",
+        "0000000400",
+        "0000000500",
+        "0000000600",
+        "0000000700"
+      ],
+      "submissions_metadata": 5,
+      "text_verification": 12,
+      "lower_bound": 17,
+      "planning_upper_estimate": 27,
+      "minimum_seconds_at_configured_rate": 8.5,
+      "planning_upper_seconds_at_configured_rate": 13.5,
+      "original_acquisition_indicative": {
+        "lower": 4,
+        "upper": 8
+      }
+    }
+  }
+}

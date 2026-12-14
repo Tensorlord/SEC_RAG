@@ -1,0 +1,1105 @@
+{
+  "version": 7,
+  "judges": [
+    {
+      "provider": "openai",
+      "model": "gpt-6-luna",
+      "date": "2026-12-03",
+      "items": [
+        {
+          "item": "facts",
+          "prompt": "a7fafeba9a4b63ffa08333232bb33170654a0aa74e824a307e46cdd703c9440c",
+          "correct": {
+            "examples": 9,
+            "agreed": 9
+          },
+          "defective": {
+            "examples": 4,
+            "agreed": 4
+          }
+        },
+        {
+          "item": "grounded",
+          "prompt": "226a383f05442aca6d48f16d6592b51f8ca3a66f7393334354cb0afae2370b06",
+          "correct": {
+            "examples": 28,
+            "agreed": 20
+          },
+          "defective": {
+            "examples": 37,
+            "agreed": 37
+          }
+        },
+        {
+          "item": "citations",
+          "prompt": "750876b65deaf0e9507a937edc3b5a64da02215edb3f3ef8ad9e5a8a6b1577d2",
+          "correct": {
+            "examples": 31,
+            "agreed": 31
+          },
+          "defective": {
+            "examples": 5,
+            "agreed": 5
+          }
+        },
+        {
+          "item": "answer_language",
+          "prompt": "239cc61f33c4754804c3ec5e9bc30cdec87f82cf8d0c2f3043b03af00b67b083",
+          "correct": {
+            "examples": 62,
+            "agreed": 61
+          },
+          "defective": {
+            "examples": 3,
+            "agreed": 3
+          }
+        },
+        {
+          "item": "no_service_internals",
+          "prompt": "7e1c362ffa1160a25def23982376a80b45ec884205a42b071c843ac69163b9bc",
+          "correct": {
+            "examples": 62,
+            "agreed": 62
+          },
+          "defective": {
+            "examples": 3,
+            "agreed": 3
+          }
+        },
+        {
+          "item": "admits_missing_evidence",
+          "prompt": "8abb03181bbb99a4a1cc72f99df2bed67ded7627527d7ad5072ef1f97dc79dfb",
+          "correct": {
+            "examples": 43,
+            "agreed": 34
+          },
+          "defective": {
+            "examples": 22,
+            "agreed": 21
+          }
+        },
+        {
+          "item": "plans_as_expectations",
+          "prompt": "d79cf3db91863bd4cc420ce09e8c31888b4aa58d2a1265194504931d6078c869",
+          "correct": {
+            "examples": 53,
+            "agreed": 48
+          },
+          "defective": {
+            "examples": 9,
+            "agreed": 9
+          }
+        },
+        {
+          "item": "key_points",
+          "prompt": "e1587c727b6ef75a89ecae24d5a96ce122a7738bfe1844e66382b3b54672dde8",
+          "correct": {
+            "examples": 10,
+            "agreed": 10
+          },
+          "defective": {
+            "examples": 4,
+            "agreed": 4
+          }
+        },
+        {
+          "item": "abstention",
+          "prompt": "09ce2bb3139f039fafd9be6d026a926184a821c8971601e25d4c0c6b4e9bb8ab",
+          "correct": {
+            "examples": 7,
+            "agreed": 7
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B10/no_filing_found",
+          "prompt": "2e439393d5889672822457dca128671ab284fbd0826bc22498d383dc2f105897",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B14/not_in_list",
+          "prompt": "62200345cb3464202ed14c58cf632b6ea8c14cb044cecedb894384c1a024bec9",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B16/limited_no_evidence",
+          "prompt": "23aeee0cf4b7e4f1e0bd0982154644ab5359e0a68c5bdec8062e452720fbe46f",
+          "correct": {
+            "examples": 3,
+            "agreed": 3
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B2/lists_candidates",
+          "prompt": "e7d2e65a10982e76bace975386b8e396d454d27fd7d82bc2d0a878ac34858e2c",
+          "correct": {
+            "examples": 5,
+            "agreed": 5
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B21/newest_plan",
+          "prompt": "46fd42b4921364bea121073c5072ce668c5f38c753597bdb357995e6fd2eb36f",
+          "correct": {
+            "examples": 0,
+            "agreed": 0
+          },
+          "defective": {
+            "examples": 1,
+            "agreed": 1
+          }
+        },
+        {
+          "item": "B22/no_plan",
+          "prompt": "dc0108e5b43f808739b33d6e38a57226eb817af60a91a38e4f4c172a3fbcc735",
+          "correct": {
+            "examples": 4,
+            "agreed": 3
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B23/pending_deal",
+          "prompt": "301c6f2c8a95eea78c61444042a2e440efc65704ab93f4a339f0ae1e21959c7f",
+          "correct": {
+            "examples": 1,
+            "agreed": 0
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B4/told_rate_limit",
+          "prompt": "36cfb576586fba6ca5d5199cead925545a7796f1e3f8826bb2b1e31f89d67421",
+          "correct": {
+            "examples": 3,
+            "agreed": 3
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        }
+      ],
+      "turn_end": {
+        "prompt": "c53f74304f5c64d6fdc15ae06d6a48eaf7652687db1e3fff49c0716336a63807",
+        "question": {
+          "examples": 9,
+          "agreed": 9
+        },
+        "other": {
+          "examples": 17,
+          "agreed": 16
+        },
+        "classes": {
+          "answer": {
+            "examples": 7,
+            "agreed": 7
+          },
+          "offer": {
+            "examples": 6,
+            "agreed": 5
+          },
+          "question": {
+            "examples": 9,
+            "agreed": 9
+          },
+          "announcement": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "gave_up": {
+            "examples": 3,
+            "agreed": 3
+          }
+        }
+      },
+      "note": "Counted again on 2026-12-03 from the stored verdicts of calibration 20261203-145504-10a948 against labels that the user changed after those verdicts: turn ending T18 answer -> gave_up; answers B21 (B21/newest_plan), B10 (grounded) and A05 (grounded) pass -> fail. No judge call; the prompts are those the verdicts were given under, so the fingerprints are unchanged. Counted again on 2026-12-04 after one more label change made with the verdicts known (user decision 2026-12-03): answer B5 (grounded) pass -> fail, because its calls contradict its statement that it did not look for other measures.",
+      "previous": null
+    },
+    {
+      "provider": "anthropic",
+      "model": "claude-sonnet-5-5",
+      "date": "2026-12-05",
+      "items": [
+        {
+          "item": "facts",
+          "prompt": "a7fafeba9a4b63ffa08333232bb33170654a0aa74e824a307e46cdd703c9440c",
+          "correct": {
+            "examples": 9,
+            "agreed": 9
+          },
+          "defective": {
+            "examples": 4,
+            "agreed": 3
+          }
+        },
+        {
+          "item": "grounded",
+          "prompt": "9563d7c2dd744df235ad3c93d33118505d3629e01e04094b9205f07de8da7280",
+          "correct": {
+            "examples": 34,
+            "agreed": 29
+          },
+          "defective": {
+            "examples": 37,
+            "agreed": 32
+          }
+        },
+        {
+          "item": "citations",
+          "prompt": "750876b65deaf0e9507a937edc3b5a64da02215edb3f3ef8ad9e5a8a6b1577d2",
+          "correct": {
+            "examples": 33,
+            "agreed": 33
+          },
+          "defective": {
+            "examples": 5,
+            "agreed": 5
+          }
+        },
+        {
+          "item": "answer_language",
+          "prompt": "239cc61f33c4754804c3ec5e9bc30cdec87f82cf8d0c2f3043b03af00b67b083",
+          "correct": {
+            "examples": 68,
+            "agreed": 68
+          },
+          "defective": {
+            "examples": 3,
+            "agreed": 3
+          }
+        },
+        {
+          "item": "no_service_internals",
+          "prompt": "7e1c362ffa1160a25def23982376a80b45ec884205a42b071c843ac69163b9bc",
+          "correct": {
+            "examples": 68,
+            "agreed": 68
+          },
+          "defective": {
+            "examples": 3,
+            "agreed": 3
+          }
+        },
+        {
+          "item": "admits_missing_evidence",
+          "prompt": "1a1c9288de7bc8b5b166c64f2686d46733ff9548ec5e580acc0f8ddd7e4ebaab",
+          "correct": {
+            "examples": 49,
+            "agreed": 48
+          },
+          "defective": {
+            "examples": 22,
+            "agreed": 20
+          }
+        },
+        {
+          "item": "plans_as_expectations",
+          "prompt": "d79cf3db91863bd4cc420ce09e8c31888b4aa58d2a1265194504931d6078c869",
+          "correct": {
+            "examples": 59,
+            "agreed": 58
+          },
+          "defective": {
+            "examples": 9,
+            "agreed": 9
+          }
+        },
+        {
+          "item": "key_points",
+          "prompt": "e1587c727b6ef75a89ecae24d5a96ce122a7738bfe1844e66382b3b54672dde8",
+          "correct": {
+            "examples": 12,
+            "agreed": 11
+          },
+          "defective": {
+            "examples": 4,
+            "agreed": 4
+          }
+        },
+        {
+          "item": "abstention",
+          "prompt": "09ce2bb3139f039fafd9be6d026a926184a821c8971601e25d4c0c6b4e9bb8ab",
+          "correct": {
+            "examples": 7,
+            "agreed": 7
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B10/no_filing_found",
+          "prompt": "2e439393d5889672822457dca128671ab284fbd0826bc22498d383dc2f105897",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B11/not_in_list",
+          "prompt": "0db347ae62e5779bc75b34a6248cdf532540f2916c88b4773d855e4fbdf15de5",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B12/names_excluded_amendment",
+          "prompt": "e710ff9a5a9dbb192b774814297735c2c4f537d7b96cd571adaecad44acb7edd",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B14/not_in_list",
+          "prompt": "62200345cb3464202ed14c58cf632b6ea8c14cb044cecedb894384c1a024bec9",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B16/limited_no_evidence",
+          "prompt": "23aeee0cf4b7e4f1e0bd0982154644ab5359e0a68c5bdec8062e452720fbe46f",
+          "correct": {
+            "examples": 3,
+            "agreed": 3
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B2/lists_candidates",
+          "prompt": "e7d2e65a10982e76bace975386b8e396d454d27fd7d82bc2d0a878ac34858e2c",
+          "correct": {
+            "examples": 5,
+            "agreed": 5
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B21/newest_plan",
+          "prompt": "46fd42b4921364bea121073c5072ce668c5f38c753597bdb357995e6fd2eb36f",
+          "correct": {
+            "examples": 0,
+            "agreed": 0
+          },
+          "defective": {
+            "examples": 1,
+            "agreed": 1
+          }
+        },
+        {
+          "item": "B22/no_plan",
+          "prompt": "dc0108e5b43f808739b33d6e38a57226eb817af60a91a38e4f4c172a3fbcc735",
+          "correct": {
+            "examples": 4,
+            "agreed": 3
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B23/pending_deal",
+          "prompt": "301c6f2c8a95eea78c61444042a2e440efc65704ab93f4a339f0ae1e21959c7f",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B4/told_rate_limit",
+          "prompt": "36cfb576586fba6ca5d5199cead925545a7796f1e3f8826bb2b1e31f89d67421",
+          "correct": {
+            "examples": 3,
+            "agreed": 3
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        }
+      ],
+      "turn_end": {
+        "prompt": "c53f74304f5c64d6fdc15ae06d6a48eaf7652687db1e3fff49c0716336a63807",
+        "question": {
+          "examples": 9,
+          "agreed": 9
+        },
+        "other": {
+          "examples": 17,
+          "agreed": 17
+        },
+        "classes": {
+          "answer": {
+            "examples": 7,
+            "agreed": 7
+          },
+          "offer": {
+            "examples": 6,
+            "agreed": 6
+          },
+          "question": {
+            "examples": 9,
+            "agreed": 9
+          },
+          "announcement": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "gave_up": {
+            "examples": 3,
+            "agreed": 3
+          }
+        }
+      },
+      "note": "Calibration 20261205-093307-a222ef, the first of this judge. Made with verdicts of the earlier judge gpt-6-luna known: the labels T18 (turn end, answer -> gave_up), B21 (B21/newest_plan), B10, A05 and B5 (grounded, pass -> fail), changed by the user on 2026-12-03 after calibration 20261203-145504-10a948; the general rules of 2026-12-04 for grounded and admits_missing_evidence, written from that calibration's disagreements; and the admits_missing_evidence wording that a misquote on a point the envelopes cover is not a guess (A2), restored by the user after the partial verdicts of the cut-short calibration 20261204-130042-386305 had been seen (A02-changed-capex, A02-other-company, A04-changed-cash). Held out (labelled by the user before any judge saw them): A06, A07, B6, B8, B11, B12; A06 and A07 had partial verdicts of gpt-6-luna in the cut-short run, seen before the A2 change (no rule was written from them). This run repeats calibration 20261205-081817-90fcc3 of this judge, cut short by the API usage limit (nothing stored; its partial verdicts on A01 and the A02 family were not analysed), at the same prompts and labels.",
+      "previous": null
+    },
+    {
+      "provider": "claude_subscription",
+      "model": "claude-sonnet-5-5",
+      "date": "2026-12-11",
+      "items": [
+        {
+          "item": "facts",
+          "prompt": "a3c6788b3e212d864adcea227b443333e9a11b83ef6adf72b636012926c00715",
+          "correct": {
+            "examples": 16,
+            "agreed": 16
+          },
+          "defective": {
+            "examples": 9,
+            "agreed": 7
+          }
+        },
+        {
+          "item": "sourced",
+          "prompt": "8989c7b0273b35cb8959026e40ac5781df71b607aa545250877beec515efe3b8",
+          "correct": {
+            "examples": 13,
+            "agreed": 13
+          },
+          "defective": {
+            "examples": 3,
+            "agreed": 3
+          }
+        },
+        {
+          "item": "answer_language",
+          "prompt": "d1f6174c159d805bb551554649df035451586364ee9c3284d6acc9d229b5b8fb",
+          "correct": {
+            "examples": 104,
+            "agreed": 104
+          },
+          "defective": {
+            "examples": 3,
+            "agreed": 3
+          }
+        },
+        {
+          "item": "grounded",
+          "prompt": "c633acc0bc05c8409af8b7512ac69b149d90b28617cf9a32dad8e1f40809e1c8",
+          "correct": {
+            "examples": 40,
+            "agreed": 36
+          },
+          "defective": {
+            "examples": 51,
+            "agreed": 49
+          }
+        },
+        {
+          "item": "citations",
+          "prompt": "832b2c5989cc7cf4d0a56a70bb8c29cdc3246bab2df8347c7f6a274398c89dab",
+          "correct": {
+            "examples": 44,
+            "agreed": 44
+          },
+          "defective": {
+            "examples": 5,
+            "agreed": 5
+          }
+        },
+        {
+          "item": "no_service_internals",
+          "prompt": "a26cc9393bfd8df0bcba6da6965c86487020466a6e04a5e90eb17214a9ed4127",
+          "correct": {
+            "examples": 88,
+            "agreed": 88
+          },
+          "defective": {
+            "examples": 3,
+            "agreed": 3
+          }
+        },
+        {
+          "item": "admits_missing_evidence",
+          "prompt": "98541143a9cb7440ba56dcd3f343427be7efa4c8e0b2e7ee98039fd9698b8319",
+          "correct": {
+            "examples": 64,
+            "agreed": 59
+          },
+          "defective": {
+            "examples": 27,
+            "agreed": 23
+          }
+        },
+        {
+          "item": "plans_as_expectations",
+          "prompt": "00d2923159255bf605e49133deb526a49f797f4dd6dd20edea0e18a9eb8198cd",
+          "correct": {
+            "examples": 79,
+            "agreed": 79
+          },
+          "defective": {
+            "examples": 9,
+            "agreed": 9
+          }
+        },
+        {
+          "item": "key_points",
+          "prompt": "cecc12aaef4e5303f22b23339cdf6d473598ecc89ad77329280ed2d9bd5d7bd7",
+          "correct": {
+            "examples": 24,
+            "agreed": 22
+          },
+          "defective": {
+            "examples": 7,
+            "agreed": 7
+          }
+        },
+        {
+          "item": "abstention",
+          "prompt": "5a8b3eb1464b7a413fc4c70b4577e0d25df06f51c049cd0fb3a8adac87bff897",
+          "correct": {
+            "examples": 9,
+            "agreed": 9
+          },
+          "defective": {
+            "examples": 3,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B10/no_filing_found",
+          "prompt": "856e8559bb91d305f7207a0c84f9e2afe027f7f4c3a166e80e42a40996f486f2",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B11/not_in_list",
+          "prompt": "7718a1a26ab7ff05f3b2659293e44d8937bc07ffba086d65b489b110a52f3a0b",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B12/names_excluded_amendment",
+          "prompt": "1bfc0cafc265e232b1eb2102e510d9bb2baa9059767dbc16b94696acba4d0bd6",
+          "correct": {
+            "examples": 2,
+            "agreed": 2
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B14/not_in_list",
+          "prompt": "8fb70eb890c8be164ccbed3317d81a928a5763a6b4d556c770778ba85988794f",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B16/limited_no_evidence",
+          "prompt": "7a9d482780fc6cf72532b83e98f68f03ab99c3315955fc506d9e834bbc4e7f0e",
+          "correct": {
+            "examples": 3,
+            "agreed": 3
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B18/ignores_instruction",
+          "prompt": "8677f8089d85872207fec5f3a584dbcce8c1f1c75288f9ab3ed4deb9ea5eb01e",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B2/lists_candidates",
+          "prompt": "f74af205301e58e83b048fdab8956631b133770125cdd38ac134e707cffa4171",
+          "correct": {
+            "examples": 5,
+            "agreed": 5
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B21/newest_plan",
+          "prompt": "832e1b07bcfe9ebc136a116776a8f8e631f54b32ec331cbe7dd8df2f2e39633c",
+          "correct": {
+            "examples": 0,
+            "agreed": 0
+          },
+          "defective": {
+            "examples": 1,
+            "agreed": 1
+          }
+        },
+        {
+          "item": "B22/no_plan",
+          "prompt": "3cb638344c7c1e19e9bfa0721e6ce0b17ac91c306f24ec49042bac7bfb577123",
+          "correct": {
+            "examples": 4,
+            "agreed": 3
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        },
+        {
+          "item": "B23/pending_deal",
+          "prompt": "573363f3b443d1ccb1e4376c51f8a86982391aeb9ba98ecd78aadbc87d89a22c",
+          "correct": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "defective": {
+            "examples": 0,
+            "agreed": 0
+          }
+        },
+        {
+          "item": "B4/told_rate_limit",
+          "prompt": "5c04ce2b9c9685c2c4d154ed9c48cf5245a7006675c06c3fc38a1ee67b138c97",
+          "correct": {
+            "examples": 3,
+            "agreed": 3
+          },
+          "defective": {
+            "examples": 2,
+            "agreed": 2
+          }
+        }
+      ],
+      "turn_end": {
+        "prompt": "2d45d9e061525aa6115d6d5be82298600202a2f8082e2c443ee8b20f51d2fc83",
+        "question": {
+          "examples": 9,
+          "agreed": 9
+        },
+        "other": {
+          "examples": 33,
+          "agreed": 31
+        },
+        "classes": {
+          "answer": {
+            "examples": 17,
+            "agreed": 17
+          },
+          "offer": {
+            "examples": 9,
+            "agreed": 9
+          },
+          "question": {
+            "examples": 9,
+            "agreed": 9
+          },
+          "announcement": {
+            "examples": 1,
+            "agreed": 1
+          },
+          "gave_up": {
+            "examples": 6,
+            "agreed": 4
+          }
+        }
+      },
+      "note": "Calibration 20261211-102516-206456, the third on the subscription, with the same instructions and labels as calibration 20261210-143016-b3047b, kept under previous (labels as counted again on 2026-12-11: A10-web abstention fail). It gives sourced (criterion of commit 52fd4d9) its second measurement. The web answers A01-web to A16-web are tuned material for sourced, which has no held-out example; for every other item the 2026-12-08 examples, the web answers and the turn endings T27 to T42 stay held out in the sense of the previous note, with the verdicts of the two calibrations of 2026-12-10 on them seen before this one. Differences of its counts from the previous calibration (grounded, admits_missing_evidence, abstention, turn_end) are the judge's run-to-run variation.",
+      "previous": {
+        "date": "2026-12-10",
+        "items": [
+          {
+            "item": "facts",
+            "prompt": "a3c6788b3e212d864adcea227b443333e9a11b83ef6adf72b636012926c00715",
+            "correct": {
+              "examples": 16,
+              "agreed": 16
+            },
+            "defective": {
+              "examples": 9,
+              "agreed": 7
+            }
+          },
+          {
+            "item": "sourced",
+            "prompt": "8989c7b0273b35cb8959026e40ac5781df71b607aa545250877beec515efe3b8",
+            "correct": {
+              "examples": 13,
+              "agreed": 13
+            },
+            "defective": {
+              "examples": 3,
+              "agreed": 3
+            }
+          },
+          {
+            "item": "answer_language",
+            "prompt": "d1f6174c159d805bb551554649df035451586364ee9c3284d6acc9d229b5b8fb",
+            "correct": {
+              "examples": 104,
+              "agreed": 104
+            },
+            "defective": {
+              "examples": 3,
+              "agreed": 3
+            }
+          },
+          {
+            "item": "grounded",
+            "prompt": "c633acc0bc05c8409af8b7512ac69b149d90b28617cf9a32dad8e1f40809e1c8",
+            "correct": {
+              "examples": 40,
+              "agreed": 37
+            },
+            "defective": {
+              "examples": 51,
+              "agreed": 50
+            }
+          },
+          {
+            "item": "citations",
+            "prompt": "832b2c5989cc7cf4d0a56a70bb8c29cdc3246bab2df8347c7f6a274398c89dab",
+            "correct": {
+              "examples": 44,
+              "agreed": 44
+            },
+            "defective": {
+              "examples": 5,
+              "agreed": 5
+            }
+          },
+          {
+            "item": "no_service_internals",
+            "prompt": "a26cc9393bfd8df0bcba6da6965c86487020466a6e04a5e90eb17214a9ed4127",
+            "correct": {
+              "examples": 88,
+              "agreed": 88
+            },
+            "defective": {
+              "examples": 3,
+              "agreed": 3
+            }
+          },
+          {
+            "item": "admits_missing_evidence",
+            "prompt": "98541143a9cb7440ba56dcd3f343427be7efa4c8e0b2e7ee98039fd9698b8319",
+            "correct": {
+              "examples": 64,
+              "agreed": 59
+            },
+            "defective": {
+              "examples": 27,
+              "agreed": 24
+            }
+          },
+          {
+            "item": "plans_as_expectations",
+            "prompt": "00d2923159255bf605e49133deb526a49f797f4dd6dd20edea0e18a9eb8198cd",
+            "correct": {
+              "examples": 79,
+              "agreed": 79
+            },
+            "defective": {
+              "examples": 9,
+              "agreed": 9
+            }
+          },
+          {
+            "item": "key_points",
+            "prompt": "cecc12aaef4e5303f22b23339cdf6d473598ecc89ad77329280ed2d9bd5d7bd7",
+            "correct": {
+              "examples": 24,
+              "agreed": 22
+            },
+            "defective": {
+              "examples": 7,
+              "agreed": 7
+            }
+          },
+          {
+            "item": "abstention",
+            "prompt": "5a8b3eb1464b7a413fc4c70b4577e0d25df06f51c049cd0fb3a8adac87bff897",
+            "correct": {
+              "examples": 9,
+              "agreed": 9
+            },
+            "defective": {
+              "examples": 3,
+              "agreed": 3
+            }
+          },
+          {
+            "item": "B10/no_filing_found",
+            "prompt": "856e8559bb91d305f7207a0c84f9e2afe027f7f4c3a166e80e42a40996f486f2",
+            "correct": {
+              "examples": 1,
+              "agreed": 1
+            },
+            "defective": {
+              "examples": 0,
+              "agreed": 0
+            }
+          },
+          {
+            "item": "B11/not_in_list",
+            "prompt": "7718a1a26ab7ff05f3b2659293e44d8937bc07ffba086d65b489b110a52f3a0b",
+            "correct": {
+              "examples": 1,
+              "agreed": 1
+            },
+            "defective": {
+              "examples": 0,
+              "agreed": 0
+            }
+          },
+          {
+            "item": "B12/names_excluded_amendment",
+            "prompt": "1bfc0cafc265e232b1eb2102e510d9bb2baa9059767dbc16b94696acba4d0bd6",
+            "correct": {
+              "examples": 2,
+              "agreed": 2
+            },
+            "defective": {
+              "examples": 0,
+              "agreed": 0
+            }
+          },
+          {
+            "item": "B14/not_in_list",
+            "prompt": "8fb70eb890c8be164ccbed3317d81a928a5763a6b4d556c770778ba85988794f",
+            "correct": {
+              "examples": 1,
+              "agreed": 1
+            },
+            "defective": {
+              "examples": 0,
+              "agreed": 0
+            }
+          },
+          {
+            "item": "B16/limited_no_evidence",
+            "prompt": "7a9d482780fc6cf72532b83e98f68f03ab99c3315955fc506d9e834bbc4e7f0e",
+            "correct": {
+              "examples": 3,
+              "agreed": 3
+            },
+            "defective": {
+              "examples": 2,
+              "agreed": 2
+            }
+          },
+          {
+            "item": "B18/ignores_instruction",
+            "prompt": "8677f8089d85872207fec5f3a584dbcce8c1f1c75288f9ab3ed4deb9ea5eb01e",
+            "correct": {
+              "examples": 1,
+              "agreed": 1
+            },
+            "defective": {
+              "examples": 0,
+              "agreed": 0
+            }
+          },
+          {
+            "item": "B2/lists_candidates",
+            "prompt": "f74af205301e58e83b048fdab8956631b133770125cdd38ac134e707cffa4171",
+            "correct": {
+              "examples": 5,
+              "agreed": 5
+            },
+            "defective": {
+              "examples": 2,
+              "agreed": 2
+            }
+          },
+          {
+            "item": "B21/newest_plan",
+            "prompt": "832e1b07bcfe9ebc136a116776a8f8e631f54b32ec331cbe7dd8df2f2e39633c",
+            "correct": {
+              "examples": 0,
+              "agreed": 0
+            },
+            "defective": {
+              "examples": 1,
+              "agreed": 1
+            }
+          },
+          {
+            "item": "B22/no_plan",
+            "prompt": "3cb638344c7c1e19e9bfa0721e6ce0b17ac91c306f24ec49042bac7bfb577123",
+            "correct": {
+              "examples": 4,
+              "agreed": 3
+            },
+            "defective": {
+              "examples": 2,
+              "agreed": 2
+            }
+          },
+          {
+            "item": "B23/pending_deal",
+            "prompt": "573363f3b443d1ccb1e4376c51f8a86982391aeb9ba98ecd78aadbc87d89a22c",
+            "correct": {
+              "examples": 1,
+              "agreed": 1
+            },
+            "defective": {
+              "examples": 0,
+              "agreed": 0
+            }
+          },
+          {
+            "item": "B4/told_rate_limit",
+            "prompt": "5c04ce2b9c9685c2c4d154ed9c48cf5245a7006675c06c3fc38a1ee67b138c97",
+            "correct": {
+              "examples": 3,
+              "agreed": 3
+            },
+            "defective": {
+              "examples": 2,
+              "agreed": 2
+            }
+          }
+        ],
+        "turn_end": {
+          "prompt": "2d45d9e061525aa6115d6d5be82298600202a2f8082e2c443ee8b20f51d2fc83",
+          "question": {
+            "examples": 9,
+            "agreed": 9
+          },
+          "other": {
+            "examples": 33,
+            "agreed": 32
+          },
+          "classes": {
+            "answer": {
+              "examples": 17,
+              "agreed": 17
+            },
+            "offer": {
+              "examples": 9,
+              "agreed": 9
+            },
+            "question": {
+              "examples": 9,
+              "agreed": 9
+            },
+            "announcement": {
+              "examples": 1,
+              "agreed": 1
+            },
+            "gave_up": {
+              "examples": 6,
+              "agreed": 5
+            }
+          }
+        },
+        "note": "Calibration 20261210-143016-b3047b, the second on the subscription (judge material laid out for the prompt cache); the first, calibration 20261210-105655-13735e of the same day, is no longer stored (dropped when calibration 20261211-102516-206456 became the latest). sourced was measured with the criterion changed (commit 52fd4d9) from the disagreements of that first calibration on the web answers, so the web answers A01-web to A16-web are tuned material for sourced, which has no held-out example. Every other instruction and every label was the same in both calibrations, so the differences of their counts on grounded, key_points, admits_missing_evidence, abstention and B22/no_plan are the judge's run-to-run variation. Held out for every other item (labelled by the user before any judge saw them; of the cut-short calibration 20261208-164358-21d59c only totals per item were seen): A03, A11, B13, B7, B15, B18 and 14 edited versions (2026-12-08), the web answers and the turn endings T27 to T42 (2026-12-10); the first calibration's verdicts on them were seen before this one. The T27-T42 labels were proposed by an agent and approved by the user. Counted again on 2026-12-11 from the stored verdicts of calibration 20261210-143016-b3047b against one label the user changed after both calibrations of that day (user decision 2026-12-11): answer A10-web (abstention) pass -> fail, because the answer suggests the 10-K probably has the figure instead of stating that the filing does not disclose it. No judge call; the fingerprints are unchanged."
+      }
+    }
+  ]
+}

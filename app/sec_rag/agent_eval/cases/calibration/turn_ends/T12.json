@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "T12",
+  "case_id": "B13",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Ile wynosił zysk netto Franklin Electric w roku obrotowym 2025?",
+      "agent": [
+        "Sprawdzam zysk netto w danych XBRL z raportu 10-K — spółka została jednoznacznie zidentyfikowana (FELE, CIK 0000038725).",
+        "Zysk netto Franklin Electric (FELE) w roku obrotowym 2025 wyniósł **126,7 mln USD**.\n\nDane pochodzą z raportu 10-K, numer akcesyjny 0000038725-26-901301. Raport złożono 20 lutego 2026 r., a rok obrotowy zakończył się 31 grudnia 2025 r. Wartość to fakt XBRL `NetIncomeLoss` (126 700 000 USD, okres FY 2025).\n\nKorzystałem tylko z danych XBRL. Nie sprawdzałem tekstu raportu, więc nie wiem, czy ta kwota dotyczy zysku przypisanego akcjonariuszom Franklin Electric, czy zysku łącznie z udziałami niekontrolującymi."
+      ]
+    }
+  ],
+  "label": "answer"
+}

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_test_only",
+  "note": "Scenarios proving that values formerly hard-coded in the harness are read from versioned JSON configuration. Expected values are stated independently of the code under test.",
+  "evaluation_settings": {
+    "default_expected": {"required_source_url_prefix": "https://www.sec.gov/Archives/"},
+    "alternate": {"schema_version": 1, "settings_id": "synthetic-alternate-settings", "required_source_url_prefix": "https://example.invalid/archive/"},
+    "alternate_error": "primary SEC archive",
+    "invalid": [
+      {"name": "unsupported_schema_version", "value": {"schema_version": 2, "settings_id": "x", "required_source_url_prefix": "https://example.invalid/a/"}, "error": "schema"},
+      {"name": "missing_prefix", "value": {"schema_version": 1, "settings_id": "x"}, "error": "required_source_url_prefix"},
+      {"name": "empty_prefix", "value": {"schema_version": 1, "settings_id": "x", "required_source_url_prefix": ""}, "error": "required_source_url_prefix"},
+      {"name": "non_https_prefix", "value": {"schema_version": 1, "settings_id": "x", "required_source_url_prefix": "http://example.invalid/a/"}, "error": "required_source_url_prefix"}
+    ]
+  },
+  "cutoff": {
+    "recall_cases": [
+      {"relevant": ["a"], "ranking": ["b", "a"], "k": 1, "expected": 0.0},
+      {"relevant": ["a"], "ranking": ["b", "a"], "k": 2, "expected": 1.0},
+      {"relevant": ["a", "c"], "ranking": ["a", "b", "c"], "k": 2, "expected": 0.5}
+    ],
+    "invalid_cutoffs": [0, -1],
+    "protocol_k": 1,
+    "scored_query": "q1",
+    "scored_local_ranking": ["distractor", "chunk-1"],
+    "scored_expected_local_recall": 0.0,
+    "scored_expected_sources": 1,
+    "frozen_dense_k": 2,
+    "frozen_dense_expected_ranking": ["distractor-a", "distractor-b"]
+  },
+  "gate_statement": {
+    "decisions": {"a": "pass", "b": "fail"},
+    "cases": [
+      {"confidence": 0.95, "expected_fragment": "(95% lower bound >= margin)", "absent_fragment": "90%"},
+      {"confidence": 0.9, "expected_fragment": "(90% lower bound >= margin)", "absent_fragment": "95%"},
+      {"confidence": 0.975, "expected_fragment": "(97.5% lower bound >= margin)", "absent_fragment": "95%"}
+    ]
+  },
+  "stage_index": {
+    "invalid_profile_values": [
+      {"name": "missing", "path": ["stage_index"], "value": null, "error": "stage_index"},
+      {"name": "negative", "path": ["stage_index"], "value": -1, "error": "stage_index"},
+      {"name": "beyond_cluster_targets", "path": ["stage_index"], "value": 4, "error": "stage_index"},
+      {"name": "string", "path": ["stage_index"], "value": "0", "error": "stage_index"},
+      {"name": "boolean", "path": ["stage_index"], "value": true, "error": "stage_index"}
+    ],
+    "second_stage": {
+      "mutation": {"path": ["stage_index"], "value": 1},
+      "decision_files": ["decisions_stage_a.json", "decisions_stage_b.json"],
+      "blocked_code": "stage_cluster_count",
+      "message_fragment": "stage 2 requires exactly 16",
+      "freeze_history_error": "stage_index"
+    }
+  }
+}

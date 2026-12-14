@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "companies": [
+    {"cik": "0000320193", "name": "Apple"},
+    {"cik": "0001045810", "name": "NVIDIA"},
+    {"cik": "0000789019", "name": "Microsoft"},
+    {"cik": "0000066740", "name": "3M"},
+    {"cik": "0000920371", "name": "Simpson Manufacturing"},
+    {"cik": "0000056701", "name": "Koss"},
+    {"cik": "0001945619", "name": "Kinetic Seas"},
+    {"cik": "0001337298", "name": "FutureFuel"},
+    {"cik": "0000095029", "name": "Sturm Ruger"},
+    {"cik": "0001040896", "name": "Intellicheck"},
+    {"cik": "0001598428", "name": "Metallus"},
+    {"cik": "0000025475", "name": "Crawford"}
+  ]
+}

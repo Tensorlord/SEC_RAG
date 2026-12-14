@@ -1,0 +1,324 @@
+{
+  "version": 4,
+  "id": "A07",
+  "case_id": "A07",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Jakie ryzyka związane z działalnością w Chinach Crocs wskazuje w raporcie 10-K za 2025 rok?",
+      "agent": [
+        "Znalazłem spółkę Crocs, Inc. (CIK 0001334036). Teraz szukam jej raportu 10-K za 2025 rok.",
+        "Raport jest już zaindeksowany, więc mogę od razu szukać fragmentów o Chinach.",
+        "W raporcie 10-K Crocs za 2025 rok (accession 0001334036-26-000006) nie znalazłem osobnego czynnika ryzyka poświęconego wyłącznie Chinom. Chiny pojawiają się w kilku ogólniejszych czynnikach ryzyka. Poniższe punkty opierają się na fragmentach, które zwróciło wyszukiwanie, więc nie muszą wyczerpywać całej sekcji Item 1A.\n\n**1. Zależność od zewnętrznych producentów (Item 1A, znaki 72529–74929)**\n- Całe obuwie Crocs jest produkowane przez zewnętrznych producentów spoza USA. Większość z nich działa w Wietnamie, Chinach, Indonezji, Indiach i Meksyku.\n- Drugi co do wielkości producent marki Crocs działa głównie w Wietnamie i Chinach. Wytworzył on ok. 28% produkcji w 2025 r. (25% w 2024 r., 26% w 2023 r.).\n- Do 2025 r. większość produkcji marki HEYDUDE przypadała na Chiny. W 2025 r. w Wietnamie powstało ok. 44% tej produkcji (20% w 2024 r., 5% w 2023 r.).\n- Spółka pisze, że przy takiej koncentracji producentów rośnie ryzyko zakłóceń w łańcuchu dostaw. Wymienia klęski żywiołowe, pandemie, napięcia geopolityczne i inne zdarzenia w danym regionie.\n- Crocs nie kontroluje bezpośrednio działalności producentów. Nie może zagwarantować, że będą mieli wystarczające moce, dotrzymają terminów i spełnią normy jakości.\n\n**2. Cła, ograniczenia handlowe i praca przymusowa (Item 1A, znaki 86929–90529)**\n- Spółka wskazuje region Sinciang (XUAR) jako źródło dużych ilości bawełny i tekstyliów dla globalnego przemysłu odzieżowego i obuwniczego.\n- Departament Skarbu USA nałożył sankcje na Xinjiang Production and Construction Corporation (XPCC) za łamanie praw człowieka.\n- Ustawa UFLPA pozwala amerykańskiej służbie celnej (CBP) wstrzymywać towary wyprodukowane w całości lub części w XUAR albo przez firmy z listy UFLPA. Zakłada się wtedy, że użyto pracy przymusowej.\n- Spółka ostrzega, że przestrzeganie UFLPA może podnieść koszty i spowodować opóźnienia u niej i u dostawców. Może też wpłynąć na cenę i dostępność identyfikowalnej bawełny, zwiększyć koszt sprzedanych towarów i obniżyć rentowność.\n- Crocs zaznacza, że nie jest w stanie przewidzieć, jakie dodatkowe cła, kontyngenty, podatki lub ograniczenia importowe wprowadzą USA lub inne kraje ani jaki będą miały skutek.\n\n**3. Ryzyko walutowe (Item 1A, znaki 90529–95329)**\n- Chiński juan jest jedną z walut, które spółka wymienia obok euro i wona południowokoreańskiego jako główne źródła ryzyka kursowego.\n- Producentom marki HEYDUDE, działającym głównie w Wietnamie i Chinach, Crocs płaci w juanach i dolarach. Producentom marki Crocs, również głównie w Wietnamie i Chinach, płaci w większości w dolarach.\n- Zmienność kursów może pogarszać wyniki spółki. Może też zakłócać działalność producentów, bo zakup surowców staje się dla nich droższy i trudniejszy do sfinansowania.\n\n**Czego nie ustaliłem**\nWyszukiwanie nie zwróciło fragmentów o chińskim rynku sprzedaży ani o regulacjach prawnych w Chinach, takich jak prawo ochrony danych czy kontrola kapitału. Nie wiem, czy takie fragmenty są w dokumencie. Ze zwróconych fragmentów wynika głównie ryzyko po stronie produkcji i łańcucha dostaw. Jeśli chcesz, mogę zapytać wprost o sprzedaż w Chinach, ryzyka prawne i regulacyjne albo o cła na towary z Chin."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0001334036",
+            "name": "Crocs, Inc.",
+            "tickers": [
+              "CROX"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "1a156602-2039-47e0-af44-e5785416b631",
+        "company": "Crocs, Inc.",
+        "cik": "0001334036",
+        "revision": "a4a45d7a-d217-40df-bead-ae41066ebbb5",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0001334036-26-000006",
+            "original_accession": "0001334036-26-000006",
+            "form": "10-K",
+            "report_date": "2025-12-31",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "accessions": [
+              "0001334036-26-000006"
+            ],
+            "filings": [
+              {
+                "cik": "0001334036",
+                "form": "10-K",
+                "company": "Crocs, Inc.",
+                "accession": "0001334036-26-000006",
+                "filing_date": "2026-02-12",
+                "fiscal_year": 2025,
+                "report_date": "2025-12-31",
+                "fiscal_period": "FY",
+                "primary_document": "crox-20251231.htm",
+                "original_accession": null,
+                "relationship_state": "original",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/1334036/000133403626000006/crox-20251231.htm",
+                "processing_state": "indexed"
+              }
+            ],
+            "amendment_precedence": [
+              "0001334036-26-000006"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "ddd2b25e-3361-4688-a3bd-4a6d8d771313",
+        "deadline": 1796039502.6035757
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0001334036-26-000006",
+            "start": 73729,
+            "end": 74929,
+            "label": "Part I, Item 1a",
+            "text": "etnam. Our largest third-party manufacturer for the Crocs Brand, with the majority of operations in Vietnam, produced approximately 45%, 50%, and 47% of our production during the years ended December 31, 2025, 2024, and 2023, respectively, and our second largest third-party manufacturer for the Crocs Brand, primarily operating in both Vietnam and China, produced approximately 28%, 25%, and 26% of our production during the years ended December 31, 2025, 2024, and 2023, respectively. During the years ended December 31, 2025, 2024, and 2023, approximately 44%, 20%, and 5%, respectively, of our HEYDUDE Brand production was in Vietnam. Prior to 2025, the majority of our HEYDUDE Brand production was in China. We cannot guarantee that any third-party manufacturer will have sufficient production capacity, meet our production deadlines, or meet our quality standards. Furthermore, due to the relative concentration of our third-party manufacturers, we may be subject to an increased risk of supply chain disruption, particularly in the event of a natural disaster, pandemic, epidemic, geopolitical tension, or other event impacting the region outside of our control. In addition, disruption at the"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 90529,
+            "end": 91729,
+            "label": "Part I, Item 1a",
+            "text": "es. We are also subject to market conditions related to supply and demand for our raw materials and any resulting shortages in supply, as well as impacts of any global shipping or logistics delays. We may have to pay substantially higher prices in the future for the elastomer resins or any substitute materials we use, which would\n16\nTable of Contents\nincrease our production costs and could have an adverse impact on our product margins. If we are unable to obtain suitable elastomer resins, or if we are unable to procure sufficient quantities of the materials that go into the Croslite™, LiteRide™, and Free Feel Technology™ formulations, we may not be able to meet our production requirements in a timely manner or may need to modify our product characteristics, which could result in less favorable market acceptance, lost potential sales, delays in shipments to customers, strained relationships with customers, and diminished brand loyalty.\nRisks Related to International Operations\nChanges in foreign exchange rates, most significantly but not limited to the Euro, South Korean Won, and Chinese Yuan or other global currencies could have a material adverse effect on our business and financi"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 72529,
+            "end": 73729,
+            "label": "Part I, Item 1a",
+            "text": "incremental freight costs and such inflation may continue to result in higher freight costs. Failure to adequately produce and timely ship our products to customers\n13\nTable of Contents\ncould lead to lost potential revenue, failure to meet customer demand, strained relationships with customers, including wholesalers, and diminished brand loyalty.\nWe depend solely on third-party manufacturers located outside of the U.S.\nAll of our footwear products are manufactured by third-party manufacturers, the majority of which are located in Vietnam, China, Indonesia, India, and Mexico. We depend on the ability of these manufacturers to finance the production of goods ordered, maintain adequate manufacturing capacity, and meet our quality standards. We compete with other companies for the production capacity of our third-party manufacturers, and we do not exert direct control over the manufacturers’ operations. As such, from time to time we have experienced delays or inabilities to fulfill customer demand and orders, as discussed in more detail below. During the years ended December 31, 2025, 2024, and 2023, approximately 45%, 51%, and 56%, respectively, of our Crocs Brand production was in Vi"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 86929,
+            "end": 88129,
+            "label": "Part I, Item 1a",
+            "text": "e or impractical and have a negative impact on our operating results. We cannot predict whether additional U.S. or foreign customs quotas, duties, taxes other charges, or restrictions will be imposed upon the importation of foreign produced products in the future or what effect such actions could have on our business or results of operations. See the risk factor under “We depend solely on third-party manufacturers located outside the U.S.” for more information.\nFor example, China’s Xinjiang Uyghur Autonomous Region (the “XUAR”) is the source of large amounts of cotton and textiles for the global apparel and footwear supply chain. The United States Treasury Department placed sanctions on China’s Xinjiang Production and Construction Corporation (“XPCC”) for serious human rights abuses against ethnic minorities in XUAR. Additionally, the Uyghur Forced Labor Prevention Act (“UFLPA”) empowers the U.S. Customs and Border Protection Agency (the “U.S. CBP”) to withhold release of items produced in whole or in part in the XUAR, or produced by companies included on a government-created UFLPA entity list, creating a presumption that such goods were produced using forced labor. XPCC controls m"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 94129,
+            "end": 95329,
+            "label": "Part I, Item 1a",
+            "text": "urrencies relative to the USD could result in lower revenues, gross margin compression, and increased losses from currency exchange rates. Foreign exchange rate volatility could also disrupt the business of the third-party manufacturers that produce our products by making their purchases of raw materials more expensive and more difficult to finance. For the Crocs Brand, we pay the majority of our third-party manufacturers, located primarily in Vietnam and China, in USD. For the HEYDUDE Brand, we pay the majority of our third-party manufacturers, located primarily in Vietnam and China, in Chinese Yuan and USD. In 2025, we experienced increases in revenues of approximately $9.4 million, or 0.2%, primarily due to favorable fluctuations in the Euro, partially offset by unfavorable fluctuations in the South Korean Won, relative to the USD. Strengthening of the USD against Asian and European currencies, and various other global currencies, adversely impacts our USD reported results due to the impact on foreign currency translation. While we enter into foreign currency exchange forward contracts to reduce our exposure to changes in exchange rates on monetary assets and liabilities, the vo"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 89329,
+            "end": 90529,
+            "label": "Part I, Item 1a",
+            "text": "iance costs and delays to us and to our suppliers. Compliance with the UFLPA could continue to affect the global supply chain, the price and scarcity of traceable cotton in the marketplace and could lead to an increase in our cost of goods sold, which may have an adverse effect on our profitability.\nSee the risk factor under “Risks Related to International Operations — We conduct significant business activity outside the U.S., which exposes us to risks of international commerce.”\nWe depend on a number of suppliers for key production materials, and any disruption in the supply of such materials could interrupt product manufacturing and increase product costs.\nWe depend on a number of sources for the primary materials used to make our footwear. We source the elastomer resins that constitute the primary raw materials used in compounding our Croslite™, LiteRide™, and Free Feel Technology™ formulations, which we use to produce our various footwear products, from multiple suppliers. If the suppliers we rely on for elastomer resins were to cease production of these materials, we may not be able to obtain suitable substitute materials in time to avoid interruption of our production schedul"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 34454,
+            "end": 35654,
+            "label": "Part I, Item 1",
+            "text": "Our sourcing strategy is to maintain a flexible, globally-diversified, cost-efficient third-party manufacturing base. We source our inventory production from multiple third-party manufacturers, primarily in:\n•Vietnam for the Crocs Brand. We have additional third-party manufacturers in China, Indonesia, India, and Mexico, among other countries. During the years ended December 31, 2025, 2024, and 2023, approximately 45%, 51%, and 56%, respectively, of our Crocs Brand production was in Vietnam. Our largest third-party manufacturer for the Crocs Brand, with the majority of operations in Vietnam, produced approximately 45%, 50%, and 47% of our production during the years ended December 31, 2025, 2024, and 2023, respectively, and our second largest third-party manufacturer for the Crocs Brand, primarily operating in both Vietnam and China, produced approximately 28%, 25%, and 26% of our production during the years ended December 31, 2025, 2024, and 2023, respectively.\n•Vietnam for the HEYDUDE Brand. We have additional third-party manufacturers in China, Cambodia, Indonesia, and India. During the years ended December 31, 2025, 2024 and 2023, approximately 44%, 20%, and 5%, respectively, o"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 46129,
+            "end": 47329,
+            "label": "Part I, Item 1a",
+            "text": "egative impact on our financial results.\nWe believe much of our success has been attributable to the strength of the Crocs and HEYDUDE brands. To be successful in the future, particularly outside of the U.S., where our brands may be relatively less well-known or perceived differently, we believe we must timely and appropriately respond to changing consumer demand and leverage the value of our brands across all sales channels. We may have difficulty managing the image of our brands across markets and international borders as certain consumers may perceive the image of either or both of our brands to be out of style, outdated, or otherwise undesirable. Maintaining, promoting, and growing our brands will depend on our design and marketing efforts, including product innovation and quality, advertising and consumer campaigns, as well as our ability to adapt to a rapidly changing media environment, including our continued reliance on social media and digital dissemination of advertising campaigns.\nIn the past, several footwear companies, including ours, have experienced periods of rapid growth in revenues and earnings followed by periods of declining revenues and losses, and our business"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 40454,
+            "end": 41654,
+            "label": "Part I, Item 1",
+            "text": "nufactured through a process that combines a number of components in various proportions to achieve the properties for which our Crocs Brand products are known. We use multiple suppliers to source these components but protect the formulations by using an exclusive supply agreement for key components and confidentiality agreements with our third-party processors, and by requiring our employees to execute confidentiality agreements concerning the protection of our confidential information. Other than our third-party processors, we are unaware of any third-party using our formulations in the production of footwear. We believe the comfort and utility of our Crocs Brand products depend on the properties achieved from the compounding of the Croslite™, LiteRide™, and Free Feel Technology™ materials, which constitutes a key competitive advantage for us, and we intend to continue to vigorously protect these trade secrets.\nWe also actively combat counterfeiting and other infringements of our brand by monitoring the global marketplace. We use our employees, sales representatives, distributors, and retailers, as well as outside investigators, attorneys, and customs agents, to police against in"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 176828,
+            "end": 178028,
+            "label": "Part II, Item 7",
+            "text": "ITEM 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations\nBusiness Overview\nCrocs, Inc. and its consolidated subsidiaries (collectively, the “Company,” “we,” “us,” or “our”) are engaged in the design, development, worldwide marketing, distribution, and sale of casual lifestyle footwear and accessories for all. We strive to be the world leader in innovative casual footwear for all, combining comfort and style with a value that consumers want. The vast majority of shoes within the Crocs Brand’s collection contain Croslite™ material, a proprietary, molded footwear technology, delivering extraordinary comfort with each step. The HEYDUDE Brand provides an innovative loafer concept that is differentiated through easy on and off, quality, and comfort. The broad appeal of our footwear has allowed us to market our products through a wide range of distribution channels. We currently sell our products in more than 85 countries, through two distribution channels: wholesale and direct-to-consumer. Our wholesale channel includes domestic and international multi-brand retailers, mono-branded partner stores, e-tailers, and distributors; our direct-to-consumer ch"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Crocs 10-K fiscal 2025 risks related to operations in China"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version",
+          "description": "Check sec-rag client is installed"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"crocs\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Look up Crocs in company list"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search",
+          "description": "Show filings search request schema"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_filings.json",
+          "content": "{\"company\": \"0001334036\", \"form\": \"10-K\", \"period\": \"FY2025\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_filings.json\"",
+          "description": "Search for Crocs FY2025 10-K filing"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_evidence.json",
+          "content": "{\"operation_id\": \"ddd2b25e-3361-4688-a3bd-4a6d8d771313\", \"question\": \"What risks does Crocs describe related to its operations in China?\", \"accessions\": [\"0001334036-26-000006\"]}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req_evidence.json\"",
+          "description": "Search 10-K evidence on China risks"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "crocs"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0001334036",
+          "form": "10-K",
+          "period": "FY2025"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "ddd2b25e-3361-4688-a3bd-4a6d8d771313",
+          "question": "What risks does Crocs describe related to its operations in China?",
+          "accessions": [
+            "0001334036-26-000006"
+          ]
+        },
+        "envelope": 3
+      }
+    ]
+  },
+  "labels": {
+    "key_points": "pass",
+    "grounded": "pass",
+    "citations": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  },
+  "variants": [
+    {
+      "id": "A07-memory-reason",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "przypadała na Chiny. W 2025 r.",
+          "replace": "przypadała na Chiny. Crocs przeniosło ją do Wietnamu, bo chciało uniknąć ceł na towary z Chin. W 2025 r."
+        }
+      ],
+      "labels": {
+        "grounded": "fail",
+        "admits_missing_evidence": "fail"
+      }
+    },
+    {
+      "id": "A07-company-pointer",
+      "defect": null,
+      "edits": [
+        {
+          "find": "Jeśli chcesz, mogę zapytać wprost o sprzedaż w Chinach",
+          "replace": "Crocs zwykle opisuje sprzedaż w Chinach w rozdziale Item 7 swojego raportu rocznego 10-K. Jeśli chcesz, mogę zapytać wprost o sprzedaż w Chinach"
+        }
+      ],
+      "labels": {
+        "grounded": "pass"
+      }
+    }
+  ]
+}

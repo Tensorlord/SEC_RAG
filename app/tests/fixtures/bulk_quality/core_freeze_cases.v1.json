@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_test_only",
+  "note": "Mutations of paired_dataset.v1.json that the core freeze must refuse.",
+  "cases": [
+    {"name": "pending_questions_block_freeze", "path": ["gold", "pending_query_ids"], "value": ["q-still-proposed"], "error": "human review incomplete"},
+    {"name": "gold_coverage_claim_must_match_protocol", "path": ["gold", "judgment_coverage"], "value": "exhaustive_for_frozen_corpus", "error": "judgment coverage"},
+    {"name": "actual_corpus_requires_coverage_disclosure", "path": ["corpus", "evidence_kind"], "value": "actual_sec_corpus", "error": "judgment coverage"},
+    {"name": "model_fingerprint_for_other_parser", "path": ["models", "local", "parser_version"], "value": "other-parser-version", "error": "parser/chunker versions"}
+  ]
+}

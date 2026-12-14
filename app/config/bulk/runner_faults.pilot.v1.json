@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "marker_directory": "fault-markers",
+  "hold_poll_seconds": 1.0,
+  "hold_timeout_seconds": 1800,
+  "faults": [
+    {
+      "name": "during_download_write",
+      "boundary": "raw_written",
+      "accession_ordinal": 0,
+      "occurrence": 1,
+      "action": "exit",
+      "exit_code": 77
+    },
+    {
+      "name": "after_download",
+      "boundary": "downloaded",
+      "accession_ordinal": 0,
+      "occurrence": 1,
+      "action": "hold",
+      "exit_code": 78
+    },
+    {
+      "name": "after_parse",
+      "boundary": "parsed",
+      "accession_ordinal": 0,
+      "occurrence": 1,
+      "action": "exit",
+      "exit_code": 77
+    },
+    {
+      "name": "during_embedding",
+      "boundary": "embed_batch",
+      "accession_ordinal": 0,
+      "occurrence": 2,
+      "action": "hold",
+      "exit_code": 78
+    },
+    {
+      "name": "after_partial_upsert",
+      "boundary": "upsert_batch",
+      "accession_ordinal": 0,
+      "occurrence": 2,
+      "action": "exit",
+      "exit_code": 77
+    },
+    {
+      "name": "after_upsert_before_readiness",
+      "boundary": "upserted",
+      "accession_ordinal": 0,
+      "occurrence": 1,
+      "action": "hold",
+      "exit_code": 78
+    },
+    {
+      "name": "before_ready_second_accession",
+      "boundary": "verified",
+      "accession_ordinal": 1,
+      "occurrence": 1,
+      "action": "exit",
+      "exit_code": 77
+    }
+  ]
+}

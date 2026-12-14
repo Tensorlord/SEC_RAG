@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "recall": [
+    {"name": "fraction_of_all_relevant_not_hit_rate", "relevant": ["a", "b", "c", "d"], "ranking": ["a", "z", "b", "y", "x", "c"], "expected": 0.5},
+    {"name": "relevant_after_five_is_missed", "relevant": ["c"], "ranking": ["a", "z", "b", "y", "x", "c"], "expected": 0.0}
+  ],
+  "invalid_recall": [
+    {"name": "empty_judgments", "relevant": [], "ranking": ["a"], "error": "nonempty"},
+    {"name": "duplicate_ranking", "relevant": ["a"], "ranking": ["a", "a"], "error": "duplicate"}
+  ],
+  "clustered": {
+    "differences": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, -1.0], "clusters": ["issuer-report-A", "issuer-report-A", "issuer-report-A", "issuer-report-A", "issuer-report-A", "issuer-report-A", "issuer-report-A", "issuer-report-A", "issuer-report-A", "issuer-report-B"],
+    "replicates": 10000, "seed": 20261020, "confidence": 0.95,
+    "expected_mean": 0.8, "expected_lower": -1.0, "expected_upper": 1.0,
+    "explanation": "Two clusters with unequal sizes (9 and 1), not ten independent queries. Resampling AA gives 1; AB/BA gives 0.8; BB gives -1. Each has probability 1/4, 1/2, 1/4, so both 2.5% tails are exact endpoints. A query-level bootstrap would not reproduce this lower endpoint; unweighted bundle means would incorrectly give mean zero."
+  },
+  "gates": [
+    {"name": "lower_boundary_passes", "lower": -0.05, "upper": 0.1, "expected": "pass"},
+    {"name": "upper_boundary_is_inconclusive", "lower": -0.1, "upper": -0.05, "expected": "inconclusive"},
+    {"name": "strictly_below_margin_fails", "lower": -0.2, "upper": -0.051, "expected": "fail"}
+  ],
+  "stopping": [
+    {"name": "first_inconclusive_expands", "clusters": 8, "decision": "inconclusive", "expected": {"action": "expand", "next_clusters": 16}},
+    {"name": "cap_inconclusive_stops", "clusters": 64, "decision": "inconclusive", "expected": {"action": "stop_inconclusive", "next_clusters": null}},
+    {"name": "passing_stops", "clusters": 8, "decision": "pass", "expected": {"action": "stop_pass", "next_clusters": null}}
+  ]
+}

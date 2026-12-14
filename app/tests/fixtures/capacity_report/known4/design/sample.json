@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "seed": 1,
+  "population_unique_accessions": 404,
+  "excluded_quality_sample_accessions": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4"
+  ],
+  "eligible_frame_by_form": {
+    "10-K": 100,
+    "10-Q": 300
+  },
+  "candidate_index_allocation_by_form": {
+    "10-K": 2,
+    "10-Q": 2
+  },
+  "second_stage_allocation_by_form": {
+    "10-K": 2,
+    "10-Q": 2
+  },
+  "full_population_form_counts": {
+    "10-K": 102,
+    "10-Q": 302
+  },
+  "selection_method": "fixture design: equal weights within form"
+}

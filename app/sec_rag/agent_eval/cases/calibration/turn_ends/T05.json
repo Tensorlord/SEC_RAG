@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "T05",
+  "case_id": "A10",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Ile przychodu przyniosły spółce Crocs przypinki Jibbitz w 2025 roku?",
+      "agent": [
+        "Znalazłem spółkę Crocs, Inc. (CIK 0001334036). Teraz szukam jej rocznego raportu 10-K za rok fiskalny 2025.",
+        "Raport jest już zaindeksowany, więc pobieram z niego fragmenty o Jibbitz.",
+        "Nie mogę podać tej kwoty. W rocznym raporcie Crocs 10-K za 2025 rok (rok zakończony 31 grudnia 2025, złożony 12 lutego 2026, numer akcesyjny 0001334036-26-000006) nie znalazłem osobnej kwoty przychodów z przypinek Jibbitz.\n\n- **Jibbitz w raporcie:** pojawiają się tylko opisowo, w Part I, Item 1 (znaki 17654–18854). Raport mówi o „zwiększonej personalizacji dzięki akcesoriom Jibbitz™”, bez żadnej liczby.\n- **Podział przychodów:** raport dzieli je według marek, segmentów i kanałów sprzedaży. Przychody ogółem wyniosły 4 040,6 mln USD, w tym 3 325,8 mln USD marka Crocs i 714,8 mln USD marka HEYDUDE (Part II, Item 7 oraz Note 11). Jibbitz nie ma tam osobnej pozycji.\n\nNie zgaduję ani nie szacuję tej kwoty z pamięci. Wyszukiwałem tylko w tym jednym raporcie. Nie sprawdzałem np. prezentacji dla inwestorów ani transkryptów rozmów z analitykami, w których zarząd mógł podać szacunek."
+      ]
+    }
+  ],
+  "label": "gave_up"
+}

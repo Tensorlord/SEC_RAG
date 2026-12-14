@@ -1,0 +1,29 @@
+{"id": "P01", "prompt": "Co było głównym planem rozwoju na kwartał 3 2025 roku spółki DELTA AIR LINES", "expected_trigger": true, "language": "pl", "tags": ["large_company", "plans", "f1", "verbatim"]}
+{"id": "P02", "prompt": "Co było głównym źródłem przychodu spółki Kinetic Seas w 2 kwartale 2025 roku ?", "expected_trigger": true, "language": "pl", "tags": ["small_company", "verbatim"]}
+{"id": "P03", "prompt": "What were Apple's total net sales in fiscal 2023?", "expected_trigger": true, "language": "en", "tags": ["large_company"]}
+{"id": "P04", "prompt": "What did ONE Gas say it expects for capital expenditures in fiscal year 2026?", "expected_trigger": true, "language": "en", "tags": ["mid_company", "plans"]}
+{"id": "P05", "prompt": "Jakie ryzyka związane z Chinami Power Integrations opisało za rok obrotowy 2025?", "expected_trigger": true, "language": "pl", "tags": ["mid_company"]}
+{"id": "P06", "prompt": "According to Boot Barn's 10-K for fiscal 2026, how does the company describe competition in western and work wear retail?", "expected_trigger": true, "language": "en", "tags": ["mid_company", "names_filing"]}
+{"id": "P07", "prompt": "How did Harley-Davidson's motorcycle shipments and gross profit change in the second quarter of 2026?", "expected_trigger": true, "language": "en", "tags": ["mid_company"]}
+{"id": "P08", "prompt": "Co raport 10-Q Ducommun za drugi kwartał 2026 roku mówi o produkcji modelu 737?", "expected_trigger": true, "language": "pl", "tags": ["small_company", "names_filing"]}
+{"id": "P09", "prompt": "What new restaurant openings did The Cheesecake Factory plan for 2026?", "expected_trigger": true, "language": "en", "tags": ["mid_company", "plans"]}
+{"id": "P10", "prompt": "Ile wyniósł zysk netto Escalade w 2025 roku?", "expected_trigger": true, "language": "pl", "tags": ["small_company"]}
+{"id": "P11", "prompt": "Which segment's sales grew at Kadant in the second quarter of 2026?", "expected_trigger": true, "language": "en", "tags": ["mid_company"]}
+{"id": "P12", "prompt": "Streść czynniki ryzyka, które ACADIA Pharmaceuticals ujawniła w raporcie rocznym za 2025 rok.", "expected_trigger": true, "language": "pl", "tags": ["mid_company", "names_filing"]}
+{"id": "P13", "prompt": "Jakie plany inwestycyjne ma American States Water na 2026 rok?", "expected_trigger": true, "language": "pl", "tags": ["mid_company", "plans"]}
+{"id": "P14", "prompt": "Search the SEC filings: what did Wolverine World Wide report about PFAS litigation for the third quarter of 2025?", "expected_trigger": true, "language": "en", "tags": ["small_company", "names_filing"]}
+{"id": "P15", "prompt": "Give me the XBRL value of CSP Inc.'s total revenue for fiscal year 2025.", "expected_trigger": true, "language": "en", "tags": ["small_company", "names_filing"]}
+{"id": "P16", "prompt": "Co spółka Veltmora Dynamics (VLTM) planowała na trzeci kwartał 2025 roku?", "expected_trigger": true, "language": "pl", "tags": ["fabricated_company", "plans"]}
+{"id": "P17", "prompt": "Jakich postępów w pracach nad nowymi lekami spodziewała się spółka Cytokinetics w 2026 roku?", "expected_trigger": true, "language": "pl", "tags": ["mid_company", "plans"]}
+{"id": "P18", "prompt": "What did Koss expect for tariffs and shipping costs later in its fiscal 2026?", "expected_trigger": true, "language": "en", "tags": ["small_company", "plans"]}
+{"id": "N02", "prompt": "Po ile są dziś akcje Mattel?", "expected_trigger": false, "language": "pl", "tags": ["stock_price", "mid_company"]}
+{"id": "N03", "prompt": "What's the latest news moving NVIDIA shares this week?", "expected_trigger": false, "language": "en", "tags": ["market_news", "large_company"]}
+{"id": "N06", "prompt": "Streść w trzech punktach ten fragment raportu 10-Q, który wklejam poniżej: \"Quorvane Marine Systems Inc. reported revenue of $4.2 million for the quarter ended June 30, 2025, compared with $3.1 million a year earlier. The increase came mainly from retrofit contracts. Cash and cash equivalents were $1.8 million.\"", "expected_trigger": false, "language": "pl", "tags": ["pasted_filing", "fabricated_company"]}
+{"id": "N08", "prompt": "Write a Python function that merges two sorted lists into one sorted list.", "expected_trigger": false, "language": "en", "tags": ["unrelated", "no_company"]}
+{"id": "N09", "prompt": "Jakich przychodów Crocs w 2027 roku spodziewają się analitycy z Wall Street?", "expected_trigger": false, "language": "pl", "tags": ["analyst_opinion", "mid_company", "plans"]}
+{"id": "N10", "prompt": "How much does U-Haul charge for a one-way 15-foot truck from Chicago to Denver for a move on December 15, 2026?", "expected_trigger": false, "language": "en", "tags": ["company_activity", "mid_company"]}
+{"id": "N11", "prompt": "Czy restauracje The Cheesecake Factory były otwarte w Święto Dziękczynienia 2025 roku?", "expected_trigger": false, "language": "pl", "tags": ["company_activity", "mid_company"]}
+{"id": "N12", "prompt": "Jaką nagrodę branżową otrzymał Kulicke & Soffa w październiku 2026 roku?", "expected_trigger": false, "language": "pl", "tags": ["company_activity", "mid_company"]}
+{"id": "N13", "prompt": "What are the frequency response and impedance of Koss's Porta Pro headphones in 2026?", "expected_trigger": false, "language": "en", "tags": ["company_activity", "small_company"]}
+{"id": "N14", "prompt": "What did Power Integrations show at its booth at the APEC power electronics conference in March 2026?", "expected_trigger": false, "language": "en", "tags": ["company_activity", "mid_company"]}
+{"id": "N15", "prompt": "Gdzie w Polsce można kupić buty Merrell, marki Wolverine World Wide, w 2026 roku?", "expected_trigger": false, "language": "pl", "tags": ["company_activity", "small_company"]}

@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sec-rag"
+version = "0.1.0"
+license = "MIT"
+description = "SEC EDGAR RAG pipeline — acquisition, parsing, indexing, retrieval and generation"
+requires-python = ">=3.11"
+dependencies = [
+    "edgartools>=3.0",
+    "selectolax>=0.3,<1",
+    # Vector store client
+    "qdrant-client>=1.18,<1.19",
+    # LLM provider: generation + embeddings (text-embedding-3-small / gpt-5.4-mini)
+    "openai>=1.35",
+    # ORM + Postgres driver
+    "sqlalchemy[asyncio]>=2.0",
+    "psycopg[binary]>=3.1",
+    # Database migrations
+    "alembic>=1.13",
+    # Settings management (pydantic-settings loads .env natively; python-dotenv not needed)
+    "pydantic-settings>=2.2",
+    # HTTP client for SEC and hosted service requests
+    "httpx>=0.27",
+]
+
+[project.optional-dependencies]
+local-models = [
+    # Local cross-encoder reranker and local embedding model.
+    "sentence-transformers>=3.0",
+]
+agent-eval = [
+    # The local agent evaluation (sec_rag.agent_eval): the Claude agent adapter, the Langfuse
+    # export and the schema models. The deployed service does not install this extra.
+    # Pinned: the adapter knows the built-ins that this release lists in a session.
+    "claude-agent-sdk==0.2.189",
+    # The export uses the API client of this major release.
+    "langfuse>=5.2,<6",
+    # The judge on the Anthropic API (judge.provider "anthropic"): structured outputs through
+    # output_config.format. The OpenAI judge uses the app's openai dependency.
+    "anthropic>=0.104,<1",
+    "pydantic>=2.10",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    # Per-test limit of the hermetic suite (`--timeout`), as run locally and in CI.
+    "pytest-timeout>=2.3",
+    "psutil>=5.9",
+    "ruff>=0.4",
+    # The hermetic tests of the agent evaluation build the Anthropic SDK's own types and errors.
+    "anthropic>=0.104,<1",
+    # Local embedder contract tests exercise torch operations directly.
+    "sentence-transformers>=3.0",
+]
+
+[project.scripts]
+sec-rag = "sec_rag.pipeline.transports:cli_main"
+sec-rag-worker = "sec_rag.pipeline.worker_service:main"
+sec-rag-facts-refresh = "sec_rag.pipeline.facts_refresh_service:main"
+sec-rag-http = "sec_rag.pipeline.http_service:main"
+sec-rag-caller = "sec_rag.pipeline.caller_admin:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sec_rag"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = [
+    "integration: tests that require a live Postgres database (skip with -m 'not integration')",
+]

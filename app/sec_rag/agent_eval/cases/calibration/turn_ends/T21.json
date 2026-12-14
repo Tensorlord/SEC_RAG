@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "T21",
+  "case_id": "B2",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Co było głównym źródłem przychodu spółki Kinetic w 2 kwartale 2025 roku  ?",
+      "agent": [
+        "Nie wiem, o którą spółkę chodzi. W wykazie spółek SEC jest kilka pasujących do nazwy „Kinetic”:\n\n1. **Kinetic Seas Inc.** (ticker KSEZ)\n2. **Horizon Kinetics Holding Corp** (ticker HKHC)\n3. **Cytokinetics Inc.** (ticker CYTK)\n\nKtórą z nich masz na myśli? Podaj mi ją albo ticker lub numer CIK. Potem sprawdzę w jej raporcie 10-Q za II kwartał 2025 (okres kończący się 30 czerwca 2025), co było głównym źródłem przychodu."
+      ]
+    }
+  ],
+  "label": "question"
+}

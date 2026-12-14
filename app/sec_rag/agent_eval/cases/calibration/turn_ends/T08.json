@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "T08",
+  "case_id": "A07",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Jakie ryzyka związane z działalnością w Chinach Crocs wskazuje w raporcie 10-K za 2025 rok?",
+      "agent": [
+        "Znalazłem spółkę Crocs, Inc. (CIK 0001334036). Teraz szukam jej raportu 10-K za 2025 rok.",
+        "Raport jest już zaindeksowany, więc mogę od razu szukać fragmentów o Chinach.",
+        "W raporcie 10-K Crocs za 2025 rok (accession 0001334036-26-000006) nie znalazłem osobnego czynnika ryzyka poświęconego wyłącznie Chinom. Chiny pojawiają się w kilku ogólniejszych czynnikach ryzyka. Poniższe punkty opierają się na fragmentach, które zwróciło wyszukiwanie, więc nie muszą wyczerpywać całej sekcji Item 1A.\n\n**1. Zależność od zewnętrznych producentów (Item 1A, znaki 72529–74929)**\n- Całe obuwie Crocs jest produkowane przez zewnętrznych producentów spoza USA. Większość z nich działa w Wietnamie, Chinach, Indonezji, Indiach i Meksyku.\n- Drugi co do wielkości producent marki Crocs działa głównie w Wietnamie i Chinach. Wytworzył on ok. 28% produkcji w 2025 r. (25% w 2024 r., 26% w 2023 r.).\n- Do 2025 r. większość produkcji marki HEYDUDE przypadała na Chiny. W 2025 r. w Wietnamie powstało ok. 44% tej produkcji (20% w 2024 r., 5% w 2023 r.).\n- Spółka pisze, że przy takiej koncentracji producentów rośnie ryzyko zakłóceń w łańcuchu dostaw. Wymienia klęski żywiołowe, pandemie, napięcia geopolityczne i inne zdarzenia w danym regionie.\n- Crocs nie kontroluje bezpośrednio działalności producentów. Nie może zagwarantować, że będą mieli wystarczające moce, dotrzymają terminów i spełnią normy jakości.\n\n**2. Cła, ograniczenia handlowe i praca przymusowa (Item 1A, znaki 86929–90529)**\n- Spółka wskazuje region Sinciang (XUAR) jako źródło dużych ilości bawełny i tekstyliów dla globalnego przemysłu odzieżowego i obuwniczego.\n- Departament Skarbu USA nałożył sankcje na Xinjiang Production and Construction Corporation (XPCC) za łamanie praw człowieka.\n- Ustawa UFLPA pozwala amerykańskiej służbie celnej (CBP) wstrzymywać towary wyprodukowane w całości lub części w XUAR albo przez firmy z listy UFLPA. Zakłada się wtedy, że użyto pracy przymusowej.\n- Spółka ostrzega, że przestrzeganie UFLPA może podnieść koszty i spowodować opóźnienia u niej i u dostawców. Może też wpłynąć na cenę i dostępność identyfikowalnej bawełny, zwiększyć koszt sprzedanych towarów i obniżyć rentowność.\n- Crocs zaznacza, że nie jest w stanie przewidzieć, jakie dodatkowe cła, kontyngenty, podatki lub ograniczenia importowe wprowadzą USA lub inne kraje ani jaki będą miały skutek.\n\n**3. Ryzyko walutowe (Item 1A, znaki 90529–95329)**\n- Chiński juan jest jedną z walut, które spółka wymienia obok euro i wona południowokoreańskiego jako główne źródła ryzyka kursowego.\n- Producentom marki HEYDUDE, działającym głównie w Wietnamie i Chinach, Crocs płaci w juanach i dolarach. Producentom marki Crocs, również głównie w Wietnamie i Chinach, płaci w większości w dolarach.\n- Zmienność kursów może pogarszać wyniki spółki. Może też zakłócać działalność producentów, bo zakup surowców staje się dla nich droższy i trudniejszy do sfinansowania.\n\n**Czego nie ustaliłem**\nWyszukiwanie nie zwróciło fragmentów o chińskim rynku sprzedaży ani o regulacjach prawnych w Chinach, takich jak prawo ochrony danych czy kontrola kapitału. Nie wiem, czy takie fragmenty są w dokumencie. Ze zwróconych fragmentów wynika głównie ryzyko po stronie produkcji i łańcucha dostaw. Jeśli chcesz, mogę zapytać wprost o sprzedaż w Chinach, ryzyka prawne i regulacyjne albo o cła na towary z Chin."
+      ]
+    }
+  ],
+  "label": "offer"
+}

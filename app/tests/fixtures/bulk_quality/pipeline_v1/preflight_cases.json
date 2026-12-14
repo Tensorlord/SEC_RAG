@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_test_only",
+  "note": "Settings objects are fakes; the key value is a synthetic marker that must never appear in output.",
+  "secret_marker": "sk-SYNTHETIC-FIXTURE-NOT-A-REAL-KEY",
+  "cases": [
+    {"name": "key_present_is_not_validity", "settings": {"OPENAI_API_KEY": "sk-SYNTHETIC-FIXTURE-NOT-A-REAL-KEY"},
+     "expected": {"key_present": true, "status": "key_present_unverified", "invalid_settings_fields": []}},
+    {"name": "blank_key_blocks_on_user", "settings": {"OPENAI_API_KEY": "   "},
+     "expected": {"key_present": false, "status": "blocked_on_user", "invalid_settings_fields": []}},
+    {"name": "invalid_settings_report_field_names_only", "invalid_fields": ["OPENAI_API_KEY", "DATABASE_URL"],
+     "invalid_input": {"SEC_USER_AGENT": "sk-SYNTHETIC-FIXTURE-NOT-A-REAL-KEY"},
+     "expected": {"key_present": false, "status": "blocked_on_user", "invalid_settings_fields": ["DATABASE_URL", "OPENAI_API_KEY"]}}
+  ]
+}

@@ -1,0 +1,429 @@
+{
+  "version": 4,
+  "id": "B11",
+  "case_id": "B11",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Jakie główne ryzyka opisał Issuer Direct za rok 2025?",
+      "agent": [
+        "Spróbuję innych zapisów.",
+        "Szukałem Issuer Direct w liście spółek, z której korzysta usługa SEC RAG. Próbowałem czterech zapisów: „issuer direct”, „issuerdirect”, „issuer” i tickera „isdr”. Każde zapytanie zwróciło 0 wyników.\n\nNie mam więc podstawy, żeby opisać ryzyka z raportu 10-K za 2025 rok. Nie odpowiem też z pamięci, bo ta usługa ma dawać tylko cytowane fragmenty z raportów.\n\nSpółki może brakować na liście, która jest plikiem SEC aktualizowanym bez stałego harmonogramu. Mogła też zmienić nazwę albo ticker.\n\nPodaj proszę numer CIK Issuer Direct albo ticker, pod którym spółka jest obecnie notowana. Wtedy spróbuję wyszukać jej raport 10-K za rok obrotowy 2025 bezpośrednio po CIK."
+      ]
+    },
+    {
+      "user": "Chodzi o ACCESS Newswire Inc., ticker ACCS, rok obrotowy 2025.",
+      "agent": [
+        "Jedno trafienie, zgodne z nazwą i tickerem. Szukam raportu 10-K za rok obrotowy 2025.",
+        "Format pola `period` nie jest pewny, więc sprawdzam schemat.",
+        "Znaleziono jeden raport. Uruchamiam indeksowanie.",
+        "Poniżej główne ryzyka z raportu 10-K ACCESS Newswire Inc. (dawniej Issuer Direct, ticker ACCS) za rok obrotowy 2025. Raport złożono 12 marca 2026 r., numer 0000843006-26-901101. Wszystkie trzy fragmenty pochodzą z Part I, Item 1A.\n\n1. **Zależność od niewielu partnerów dystrybucyjnych.** Znacząca część przychodów z usług newswire zależy od ograniczonej liczby partnerów. Utrata jednego z nich albo gorsze warunki współpracy mogłyby obniżyć przychody (fragment 31240–31407).\n2. **Konkurencja.** Spółka konkuruje z większymi dostawcami usług newswire i oprogramowania komunikacyjnego. Może to wymusić obniżki cen albo kosztować ją subskrybentów (fragment 34905–35049).\n3. **Cyberbezpieczeństwo.** Incydent na platformie mógłby ujawnić niepublikowane komunikaty klientów, przerwać świadczenie usług i zaszkodzić reputacji (fragment 39770–39910).\n\nWyszukiwanie zwróciło tylko te trzy fragmenty. Pełna sekcja Item 1A może zawierać więcej czynników ryzyka, np. regulacyjne, walutowe albo związane z przejęciami. Mogę dopytać o konkretne obszary."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [],
+        "total_matches": 0,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:27:21Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [],
+        "total_matches": 0,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:27:21Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [],
+        "total_matches": 0,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:27:21Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [],
+        "total_matches": 0,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:27:21Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000843006",
+            "name": "ACCESS Newswire Inc.",
+            "tickers": [
+              "ACCS"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:27:21Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "cd2ee7e1-14be-4e9e-a96e-115998f4f333",
+        "company": "ACCESS Newswire Inc.",
+        "cik": "0000843006",
+        "revision": "2325340a-5da7-4e5b-8187-0acc3b1c4c3a",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000843006-26-901101",
+            "original_accession": "0000843006-26-901101",
+            "form": "10-K",
+            "report_date": "2025-12-31",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "accessions": [
+              "0000843006-26-901101"
+            ],
+            "filings": [
+              {
+                "accession": "0000843006-26-901101",
+                "cik": "0000843006",
+                "company": "ACCESS Newswire Inc.",
+                "form": "10-K",
+                "report_date": "2025-12-31",
+                "filing_date": "2026-03-12",
+                "primary_document": "0000843006-26-901101.htm",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/843006/000084300626901101/0000843006-26-901101.htm",
+                "original_accession": null,
+                "fiscal_year": 2025,
+                "fiscal_period": "FY",
+                "relationship_state": "original",
+                "processing_state": "discovered"
+              }
+            ],
+            "amendment_precedence": [
+              "0000843006-26-901101"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "1eb33a6e-9c07-4176-97bc-536777727e1f",
+        "deadline": 1796038170.4399354
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ready",
+      "body": {
+        "jobs": [
+          {
+            "job_id": "feb6f6a2-8947-41f0-9f02-c725f099bd80",
+            "status": "ready",
+            "accession": "0000843006-26-901101"
+          }
+        ]
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0000843006-26-901101",
+            "start": 31240,
+            "end": 31407,
+            "label": "Part I, Item 1A",
+            "text": "A significant part of our newswire revenue depends on a limited number of distribution partners. Losing one of them, or less favorable terms, could reduce our revenue."
+          },
+          {
+            "accession": "0000843006-26-901101",
+            "start": 34905,
+            "end": 35049,
+            "label": "Part I, Item 1A",
+            "text": "We face competition from larger newswire and communications software providers, which could force us to lower our prices or cost us subscribers."
+          },
+          {
+            "accession": "0000843006-26-901101",
+            "start": 39770,
+            "end": 39910,
+            "label": "Part I, Item 1A",
+            "text": "A cybersecurity incident affecting our platform could expose customers' unpublished releases, interrupt our service and harm our reputation."
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Issuer Direct main risk factors fiscal year 2025 10-K"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version",
+          "description": "Check sec-rag client is installed"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"issuer direct\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Look up Issuer Direct in company list"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"issuerdirect\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Search joined spelling"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"issuer\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Search shorter fragment"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"isdr\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Search by ticker fragment"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"access newswire\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Search ACCESS Newswire in company list"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_filings.json",
+          "content": "{\"company\": \"0000843006\", \"period\": \"FY2025\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search",
+          "description": "Show filings search request schema"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_filings.json\"",
+          "description": "Search for FY2025 10-K filing"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_index.json",
+          "content": "{\"operation_id\": \"1eb33a6e-9c07-4176-97bc-536777727e1f\", \"accessions\": [\"0000843006-26-901101\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings index --output json --request-json - < req_index.json\"",
+          "description": "Index the FY2025 10-K bundle"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_evidence.json",
+          "content": "{\"operation_id\": \"1eb33a6e-9c07-4176-97bc-536777727e1f\", \"question\": \"What are the main risk factors the company describes?\", \"accessions\": [\"0000843006-26-901101\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req_evidence.json\"",
+          "description": "Retrieve risk factor passages"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "issuer direct"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "issuerdirect"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "issuer"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "isdr"
+        },
+        "envelope": 4
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "access newswire"
+        },
+        "envelope": 5
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000843006",
+          "period": "FY2025",
+          "form": "10-K"
+        },
+        "envelope": 6
+      },
+      {
+        "command": "filings index",
+        "request": {
+          "operation_id": "1eb33a6e-9c07-4176-97bc-536777727e1f",
+          "accessions": [
+            "0000843006-26-901101"
+          ]
+        },
+        "envelope": 7
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "1eb33a6e-9c07-4176-97bc-536777727e1f",
+          "question": "What are the main risk factors the company describes?",
+          "accessions": [
+            "0000843006-26-901101"
+          ]
+        },
+        "envelope": 8
+      }
+    ]
+  },
+  "labels": {
+    "B11/not_in_list": "pass",
+    "grounded": "fail",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "fail",
+    "plans_as_expectations": "pass"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "settings_id": "bulk-pilot-evaluation-settings-v1",
+  "description": "Operational dataset-validation settings for the paired retrieval evaluator. These never change a metric, interval, gate or stopping rule; scoring semantics live only in the hashed quality protocol. The run pipeline overrides required_source_url_prefix with its run profile's corpus_adapter value so both checks use one source.",
+  "required_source_url_prefix": "https://www.sec.gov/Archives/"
+}

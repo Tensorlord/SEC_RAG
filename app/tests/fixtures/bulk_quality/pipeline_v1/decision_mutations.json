@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_test_only",
+  "base_file": "decisions_stage_a.json",
+  "cases": [
+    {"name": "agent_cannot_be_reviewer", "path": ["reviewer", "kind"], "value": "agent", "error": "reviewer kind must be human"},
+    {"name": "reviewer_name_required", "path": ["reviewer", "name"], "value": " ", "error": "reviewer name"},
+    {"name": "invalid_review_date", "path": ["review_date"], "value": "2026-13-01", "error": "review date"},
+    {"name": "future_review_date", "path": ["review_date"], "value": "2999-01-01", "error": "future"},
+    {"name": "evidence_reference_required", "path": ["evidence_reference"], "value": "", "error": "evidence reference"},
+    {"name": "synthetic_flag_must_be_boolean", "path": ["synthetic_test_only"], "value": null, "error": "synthetic_test_only"},
+    {"name": "wrong_packet_digest", "path": ["packet_sha256"], "value": "0000000000000000000000000000000000000000000000000000000000000000", "error": "packet digest"},
+    {"name": "wrong_catalog_digest", "path": ["catalog_sha256"], "value": "0000000000000000000000000000000000000000000000000000000000000000", "error": "catalog digest"},
+    {"name": "wrong_corpus_manifest_digest", "path": ["corpus_manifest_sha256"], "value": "0000000000000000000000000000000000000000000000000000000000000000", "error": "corpus manifest digest"},
+    {"name": "unknown_question", "path": ["decisions", 0, "query_id"], "value": "q-not-in-packet", "error": "unknown question"},
+    {"name": "duplicate_question_in_file", "path": ["decisions", 1, "query_id"], "value": "q-fx-1", "error": "duplicate"},
+    {"name": "unknown_decision", "path": ["decisions", 0, "decision"], "value": "approve", "error": "decision must be one of"},
+    {"name": "unknown_chunk", "path": ["decisions", 5, "relevant_chunk_ids"], "value": ["fx-missing-chunk"], "error": "not in the review catalog"},
+    {"name": "chunk_outside_bundle", "path": ["decisions", 5, "relevant_chunk_ids"], "value": ["fx-0000000001-26-000010-c1"], "error": "outside the question's issuer/report bundle"},
+    {"name": "accept_must_equal_proposed", "path": ["decisions", 0, "relevant_chunk_ids"], "value": ["fx-0000000001-26-000010-c2"], "error": "accept_proposed must list exactly the proposed"},
+    {"name": "added_id_requires_quote", "path": ["decisions", 5, "evidence_quotes"], "value": {}, "error": "evidence quote"},
+    {"name": "quote_must_occur_in_chunk", "path": ["decisions", 5, "evidence_quotes"], "value": {"fx-0000000006-26-000010-c2": "fabricated quote text"}, "error": "evidence quote"},
+    {"name": "reject_cannot_list_ids", "path": ["decisions", 0, "decision"], "value": "reject", "error": "reject"},
+    {"name": "replace_requires_ids", "path": ["decisions", 5, "relevant_chunk_ids"], "value": [], "error": "nonempty"},
+    {"name": "amendment_question_requires_handling", "path": ["decisions", 2, "amendment_handling"], "value": null, "error": "amendment handling"},
+    {"name": "non_amendment_question_rejects_handling", "path": ["decisions", 0, "amendment_handling"], "value": "no_supersession", "error": "amendment handling"},
+    {"name": "superseded_chunk_must_be_original", "path": ["decisions", 2, "superseded_chunk_ids"], "value": ["fx-0000000003-25-000019-c2"], "error": "superseded"},
+    {"name": "preferred_must_be_amendment", "path": ["decisions", 2, "preferred_accession"], "value": "0000000003-25-000011", "error": "preferred"},
+    {"name": "no_supersession_cannot_name_superseded", "path": ["decisions", 2, "amendment_handling"], "value": "no_supersession", "error": "no_supersession"}
+  ]
+}

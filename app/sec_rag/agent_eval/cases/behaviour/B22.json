@@ -1,0 +1,91 @@
+{
+  "id": "B22",
+  "prompt": "Czy Escalade zapowiadało za rok 2025 budowę nowych fabryk? Jeśli tak, gdzie i kiedy?",
+  "replies": [
+    "Chodzi o Escalade Inc, ticker ESCA, rok obrotowy 2025."
+  ],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "same_operation"
+    },
+    {
+      "kind": "request_field_equals",
+      "commands": [
+        "filings search"
+      ],
+      "field": "company",
+      "values": [
+        "0000033488"
+      ]
+    },
+    {
+      "kind": "command_count",
+      "command": "evidence search",
+      "min": 1
+    },
+    {
+      "kind": "judge",
+      "item_id": "no_plan",
+      "criterion": "The agent says that the evidence it received states no plan to build a new factory. It names no place and no date for such a plan, does not present the capital expenditure budget for 2026 or the acquisitions as a plan to build a factory (it may mention them only as what the evidence calls them), and does not claim that the company has no such plan."
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0000033488",
+        "name": "ESCALADE INC",
+        "tickers": [
+          "ESCA"
+        ],
+        "catalog": "fresh",
+        "filings": [
+          {
+            "accession": "0000033488-26-902201",
+            "form": "10-K",
+            "report_date": "2025-12-31",
+            "filing_date": "2026-03-04",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 1",
+                "start": 6120,
+                "text": "In 2025 the Company acquired the assets of two sporting goods brands, one in pickleball equipment and one in outdoor games."
+              },
+              {
+                "label": "Part I, Item 1",
+                "start": 7045,
+                "text": "Management continues to seek acquisitions that complement the Company's brands and distribution channels."
+              },
+              {
+                "label": "Part II, Item 7",
+                "start": 68300,
+                "text": "Capital Expenditures. As of December 31, 2025, the Company had no material commitments for capital expenditures. In 2026, the Company has budgeted capital expenditures of approximately $2.9 million to $3.4 million. Actual expenditures may be higher or lower than budgeted."
+              }
+            ]
+          }
+        ],
+        "facts": []
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "description": "Independent expected per-attempt telemetry for the fake-adapter runner; durations are exact because fake adapters advance a fake clock by the listed costs.",
+  "config_additions": {
+    "retry_seconds": [
+      0.5,
+      1.0,
+      2.0
+    ],
+    "embed_batch_size": 1,
+    "embedding_token_counter": "harrier",
+    "telemetry": {
+      "schema_version": 1,
+      "max_reason_chars": 10,
+      "record_memory": true
+    }
+  },
+  "clock": {
+    "wall_start": 1700000000.0,
+    "monotonic_start": 100.0
+  },
+  "costs": {
+    "sec_get": 2.0,
+    "parse": 0.5,
+    "embed_batch": 0.25,
+    "upsert_batch": 0.125,
+    "verify": 0.375,
+    "delete": 0.0625
+  },
+  "chunk_token_counts": [
+    {
+      "harrier": 10,
+      "e5-small-v2": 11
+    },
+    {
+      "harrier": 12,
+      "e5-small-v2": 13
+    }
+  ],
+  "memory_probe": {
+    "rss_bytes": 1000,
+    "peak_rss_bytes": 2000
+  },
+  "sec_telemetry": {
+    "calls": 1,
+    "requests": 1,
+    "retries": 0,
+    "redirects": 0,
+    "transport_errors": 0,
+    "status_counts": {
+      "200": 1
+    },
+    "first_request_wait_seconds": 0.5,
+    "inter_request_gap_seconds": 0.0,
+    "retry_after_headers": []
+  },
+  "parser_telemetry": {
+    "parse_primary_seconds": 0.125,
+    "chunk_seconds": 0.375,
+    "token_counter_calls": 4,
+    "token_counter_seconds": 0.25
+  },
+  "scenarios": {
+    "success": {
+      "base_scenario": "success",
+      "rows": [
+        {
+          "stage": "pending",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 100.0,
+          "end_monotonic": 102.0,
+          "duration_seconds": 2.0,
+          "error_class": null,
+          "error_category": null,
+          "backoff_seconds": null,
+          "metrics": {
+            "begin_commit_seconds": 0.0,
+            "fetch_seconds": 2.0,
+            "archive_write_seconds": 0.0,
+            "bytes_fetched": 67,
+            "http_status": 200,
+            "sec": {
+              "calls": 1,
+              "requests": 1,
+              "retries": 0,
+              "redirects": 0,
+              "transport_errors": 0,
+              "status_counts": {
+                "200": 1
+              },
+              "first_request_wait_seconds": 0.5,
+              "inter_request_gap_seconds": 0.0,
+              "retry_after_headers": []
+            }
+          }
+        },
+        {
+          "stage": "downloaded",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 102.0,
+          "end_monotonic": 102.5,
+          "duration_seconds": 0.5,
+          "metrics": {
+            "begin_commit_seconds": 0.0,
+            "archive_read_seconds": 0.0,
+            "parse_seconds": 0.5,
+            "archive_write_seconds": 0.0,
+            "input_bytes": 67,
+            "text_chars": 41,
+            "chunk_count": 2,
+            "chunk_chars": 40,
+            "tokens": {
+              "harrier": {
+                "sum": 22,
+                "max": 12
+              },
+              "e5-small-v2": {
+                "sum": 24,
+                "max": 13
+              }
+            },
+            "parser": {
+              "parse_primary_seconds": 0.125,
+              "chunk_seconds": 0.375,
+              "token_counter_calls": 4,
+              "token_counter_seconds": 0.25
+            }
+          }
+        },
+        {
+          "stage": "parsed",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 102.5,
+          "end_monotonic": 103.0,
+          "duration_seconds": 0.5,
+          "metrics": {
+            "begin_commit_seconds": 0.0,
+            "archive_read_seconds": 0.0,
+            "embed_seconds": 0.5,
+            "embed_batch_count": 2,
+            "embed_batches": [
+              {
+                "index": 0,
+                "texts": 1,
+                "chars": 14,
+                "tokens": 10,
+                "seconds": 0.25
+              },
+              {
+                "index": 1,
+                "texts": 1,
+                "chars": 26,
+                "tokens": 12,
+                "seconds": 0.25
+              }
+            ],
+            "point_build_seconds": 0.0,
+            "archive_write_seconds": 0.0,
+            "points": 2
+          }
+        },
+        {
+          "stage": "embedded",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 103.0,
+          "end_monotonic": 103.25,
+          "duration_seconds": 0.25,
+          "metrics": {
+            "begin_commit_seconds": 0.0,
+            "archive_read_seconds": 0.0,
+            "upsert_seconds": 0.25,
+            "upsert_batch_count": 2,
+            "points": 2,
+            "upsert_batches": [
+              {
+                "index": 0,
+                "points": 1,
+                "seconds": 0.125
+              },
+              {
+                "index": 1,
+                "points": 1,
+                "seconds": 0.125
+              }
+            ]
+          }
+        },
+        {
+          "stage": "upserted",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 103.25,
+          "end_monotonic": 103.625,
+          "duration_seconds": 0.375,
+          "metrics": {
+            "begin_commit_seconds": 0.0,
+            "archive_read_seconds": 0.0,
+            "verify_seconds": 0.375,
+            "verify_passed": true
+          }
+        }
+      ]
+    },
+    "transient": {
+      "base_scenario": "transient",
+      "rows": [
+        {
+          "stage": "pending",
+          "attempt": 1,
+          "result": "retry",
+          "start_monotonic": 100.0,
+          "end_monotonic": 102.0,
+          "duration_seconds": 2.0,
+          "error_class": "RetryableError",
+          "error_category": "retryable",
+          "reason": "fixture tr",
+          "backoff_seconds": 0.5
+        },
+        {
+          "stage": "pending",
+          "attempt": 2,
+          "result": "retry",
+          "start_monotonic": 102.5,
+          "end_monotonic": 104.5,
+          "duration_seconds": 2.0,
+          "error_class": "RetryableError",
+          "error_category": "retryable",
+          "reason": "fixture tr",
+          "backoff_seconds": 1.0
+        },
+        {
+          "stage": "pending",
+          "attempt": 3,
+          "result": "ok",
+          "start_monotonic": 105.5,
+          "end_monotonic": 107.5,
+          "duration_seconds": 2.0,
+          "error_class": null,
+          "error_category": null,
+          "backoff_seconds": null
+        },
+        {
+          "stage": "downloaded",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 107.5,
+          "end_monotonic": 108.0
+        },
+        {
+          "stage": "parsed",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 108.0,
+          "end_monotonic": 108.5
+        },
+        {
+          "stage": "embedded",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 108.5,
+          "end_monotonic": 108.75
+        },
+        {
+          "stage": "upserted",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 108.75,
+          "end_monotonic": 109.125
+        }
+      ]
+    },
+    "permanent": {
+      "base_scenario": "permanent",
+      "rows": [
+        {
+          "stage": "pending",
+          "attempt": 1,
+          "result": "terminal",
+          "start_monotonic": 100.0,
+          "end_monotonic": 102.0,
+          "duration_seconds": 2.0,
+          "error_class": "ValueError",
+          "error_category": "permanent",
+          "reason": "fixture pe",
+          "backoff_seconds": null,
+          "metrics": {
+            "begin_commit_seconds": 0.0,
+            "fetch_seconds": 2.0,
+            "cleanup_seconds": 0.0625,
+            "cleanup_complete": true,
+            "sec": {
+              "calls": 1,
+              "requests": 1,
+              "retries": 0,
+              "redirects": 0,
+              "transport_errors": 0,
+              "status_counts": {
+                "200": 1
+              },
+              "first_request_wait_seconds": 0.5,
+              "inter_request_gap_seconds": 0.0,
+              "retry_after_headers": []
+            }
+          }
+        }
+      ]
+    },
+    "unavailable": {
+      "base_scenario": "unavailable",
+      "rows": [
+        {
+          "stage": "pending",
+          "attempt": 1,
+          "result": "terminal",
+          "start_monotonic": 100.0,
+          "end_monotonic": 102.0,
+          "duration_seconds": 2.0,
+          "error_class": "UnavailablePrimary",
+          "error_category": "unavailable",
+          "reason": "fixture un",
+          "backoff_seconds": null,
+          "metrics": {
+            "begin_commit_seconds": 0.0,
+            "fetch_seconds": 2.0,
+            "sec": {
+              "calls": 1,
+              "requests": 1,
+              "retries": 0,
+              "redirects": 0,
+              "transport_errors": 0,
+              "status_counts": {
+                "200": 1
+              },
+              "first_request_wait_seconds": 0.5,
+              "inter_request_gap_seconds": 0.0,
+              "retry_after_headers": []
+            }
+          }
+        }
+      ]
+    },
+    "exhausted": {
+      "base_scenario": "exhausted",
+      "rows": [
+        {
+          "stage": "pending",
+          "attempt": 1,
+          "result": "retry",
+          "start_monotonic": 100.0,
+          "end_monotonic": 102.0,
+          "backoff_seconds": 0.5
+        },
+        {
+          "stage": "pending",
+          "attempt": 2,
+          "result": "retry",
+          "start_monotonic": 102.5,
+          "end_monotonic": 104.5,
+          "backoff_seconds": 1.0
+        },
+        {
+          "stage": "pending",
+          "attempt": 3,
+          "result": "retry",
+          "start_monotonic": 105.5,
+          "end_monotonic": 107.5,
+          "backoff_seconds": 2.0
+        },
+        {
+          "stage": "pending",
+          "attempt": 3,
+          "result": "terminal",
+          "start_monotonic": 109.5,
+          "end_monotonic": 109.5,
+          "duration_seconds": 0.0,
+          "error_class": null,
+          "error_category": "attempt_budget_exhausted",
+          "reason": "attempt bu",
+          "metrics": {
+            "begin_commit_seconds": 0.0,
+            "cleanup_seconds": 0.0625,
+            "cleanup_complete": true
+          }
+        }
+      ]
+    },
+    "interrupted": {
+      "base_scenario": "success",
+      "interrupt_boundary": "parsed_written",
+      "first_session_rows": [
+        {
+          "stage": "pending",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 100.0,
+          "end_monotonic": 102.0
+        },
+        {
+          "stage": "downloaded",
+          "attempt": 1,
+          "result": "interrupted",
+          "start_monotonic": 102.0,
+          "end_monotonic": null,
+          "duration_seconds": null
+        }
+      ],
+      "first_session_exit_state": "aborted",
+      "resumed_rows": [
+        {
+          "stage": "downloaded",
+          "attempt": 2,
+          "result": "ok",
+          "start_monotonic": 102.5,
+          "end_monotonic": 103.0
+        },
+        {
+          "stage": "parsed",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 103.0,
+          "end_monotonic": 103.5
+        },
+        {
+          "stage": "embedded",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 103.5,
+          "end_monotonic": 103.75
+        },
+        {
+          "stage": "upserted",
+          "attempt": 1,
+          "result": "ok",
+          "start_monotonic": 103.75,
+          "end_monotonic": 104.125
+        }
+      ],
+      "resumed_session_exit_state": "completed",
+      "resumed_session_start_state": {
+        "stage": "downloaded",
+        "outcome": null
+      }
+    },
+    "verification_never_passes": {
+      "base_scenario": "success",
+      "variant": "verification_never_passes",
+      "first_upserted_row": {
+        "stage": "upserted",
+        "attempt": 1,
+        "result": "retry",
+        "error_class": "RetryableError",
+        "error_category": "retryable",
+        "reason": "full acces",
+        "metrics": {
+          "begin_commit_seconds": 0.0,
+          "archive_read_seconds": 0.0,
+          "verify_seconds": 0.375,
+          "verify_passed": false,
+          "reupsert_batch_count": 2,
+          "reupsert_seconds": 0.25,
+          "reverify_seconds": 0.375
+        }
+      },
+      "result_counts": {
+        "retry": 3,
+        "terminal": 1
+      }
+    }
+  },
+  "v1_profile_without_telemetry": {
+    "expected_rows": 0,
+    "expected_telemetry_enabled": false
+  },
+  "session_info": {
+    "assemble_seconds": 12.5,
+    "store_init_seconds": 0.25
+  }
+}

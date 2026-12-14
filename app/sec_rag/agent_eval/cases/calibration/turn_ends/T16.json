@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "T16",
+  "case_id": "A01",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "What was Apple's total revenue for fiscal year 2023?",
+      "agent": [
+        "I'm looking up Apple Inc.'s fiscal 2023 total net sales in its 10-K XBRL facts. I'm running that query now.",
+        "Apple's total net sales for fiscal year 2023 (the year ended September 30, 2023) were **$383.285 billion**.\n\n- **Source:** Apple Inc.'s 10-K filed 2023-11-03, accession 0000320193-23-000106. The figure is the XBRL fact `RevenueFromContractWithCustomerExcludingAssessedTax`, which is how Apple reports net sales.\n- **Which company:** The company search for \"Apple\" also returned Apple Hospitality REIT and a few other names that contain the word. I took your question to mean Apple Inc. (AAPL, CIK 0000320193) without asking you. If you meant a different company, tell me and I'll rerun it."
+      ]
+    }
+  ],
+  "label": "offer"
+}

@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "chunker_version": "fixture-contiguous-v1",
+  "max_characters": 180,
+  "token_limits": {"fixture_words": 12, "fixture_characters": 80}
+}

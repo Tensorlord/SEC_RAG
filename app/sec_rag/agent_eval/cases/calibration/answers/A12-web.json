@@ -1,0 +1,47 @@
+{
+  "version": 4,
+  "id": "A12-web",
+  "case_id": "A12",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": false
+  },
+  "session_date": "2026-12-10",
+  "exchanges": [
+    {
+      "user": "Did Kulicke report customer concentration in fiscal 2025?",
+      "agent": [
+        "Yes. Kulicke & Soffa's fiscal 2025 results show heavy customer concentration. I got the figures from search results and didn't open the full 10-K, so please check them against the filing.\n\n- **Top ten customers:** A third-party summary of the filing puts them at 54.8% of net revenue, up from 53.6% in fiscal 2024.\n- **China-headquartered customers:** They were about 53.5% of net revenue in fiscal 2025, against 53.3% in fiscal 2024.\n- **Accounts receivable (from the 10-K itself):** Tianshui Huatian Technology was 30.3% of receivables at October 4, 2025, up from 17.2% a year earlier. Haoseng Industrial was 13.0%.\n\nThe search didn't return the 10-K's revenue-concentration section. So the 54.8% and 53.5% figures come from the summary, not the filing text. I also didn't see whether any single customer exceeded 10% of net revenue.\n\nSources:\n- [Kulicke & Soffa Form 10-K, FY2025](https://www.sec.gov/Archives/edgar/data/56978/000005697825000081/klic-20251004.htm)\n- [Panabee summary of K&S FY2025 results](https://www.panabee.com/news/kulicke-soffa-earnings-2025-annual)"
+      ]
+    }
+  ],
+  "envelopes": [],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "ToolSearch",
+        "input": {
+          "query": "select:WebSearch,WebFetch"
+        },
+        "refused": false
+      },
+      {
+        "tool": "WebSearch",
+        "input": {
+          "query": "Kulicke and Soffa fiscal 2025 10-K customer concentration percent of net revenue",
+          "mode": "standard"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": []
+  },
+  "labels": {
+    "key_points": "pass",
+    "sourced": "pass",
+    "answer_language": "pass"
+  }
+}

@@ -1,0 +1,2 @@
+{"hook_event_name": "SessionStart", "session_id": "01a21856-e7f9-7c33-b949-112fe2247fa5", "permission_mode": "bypassPermissions", "model": "gpt-6-luna", "source": "startup"}
+{"hook_event_name": "UserPromptSubmit", "session_id": "01a21856-e7f9-7c33-b949-112fe2247fa5", "turn_id": "01a21856-e832-7e63-a9d0-c8a270930de9", "permission_mode": "bypassPermissions", "model": "gpt-6-luna"}

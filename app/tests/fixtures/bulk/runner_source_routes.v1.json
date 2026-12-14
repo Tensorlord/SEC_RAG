@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "filing_index_url_template": "https://www.sec.gov/Archives/edgar/data/{cik}/{accession_compact}/{accession}-index.html",
+  "third_party_filer": {
+    "filing": {
+      "accession": "0001002910-25-000055",
+      "form": "10-K",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/18654/0001002910-25-000055.txt"
+    },
+    "expected_index_url": "https://www.sec.gov/Archives/edgar/data/18654/000100291025000055/0001002910-25-000055-index.html",
+    "index_html": "<html><table class='tableFile' summary='Document Format Files'><tr><td>1</td><td>Annual report</td><td><a href='/Archives/edgar/data/18654/000100291025000055/primary.htm'>primary.htm</a></td><td>10-K</td><td>1</td></tr></table></html>",
+    "expected_primary_document_url": "https://www.sec.gov/Archives/edgar/data/18654/000100291025000055/primary.htm"
+  }
+}

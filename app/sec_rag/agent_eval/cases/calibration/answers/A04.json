@@ -1,0 +1,246 @@
+{
+  "version": 4,
+  "id": "A04",
+  "case_id": "A04",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Ile środków pieniężnych i ich ekwiwalentów miał Koss na 31 grudnia 2025 roku?",
+      "agent": [
+        "Znalazłem Koss Corp w katalogu SEC. Teraz pobieram z faktów XBRL wartość środków pieniężnych na 31 grudnia 2025.",
+        "Według Koss Corp (KOSS) na 31 grudnia 2025 roku środki pieniężne i ich ekwiwalenty wynosiły **2 464 838 USD**, czyli ok. 2,46 mln USD.\n\nWartość pochodzi z danych XBRL (pozycja `CashAndCashEquivalentsAtCarryingValue`) w kwartalnym sprawozdaniu 10-Q za II kwartał roku obrotowego 2026. Sprawozdanie zostało złożone 30 stycznia 2026, a jego numer akcesji to 0000056701-26-000008.\n\nPierwsze zapytanie z datą 2025-12-31 i formularzem 10-Q nie zwróciło wyniku. Dopiero zapytanie z okresem „Q2 FY2026\" znalazło dane. Odpowiedź opiera się na jednym zwróconym fakcie. Nie sprawdzałem tekstu samego sprawozdania."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000056701",
+            "name": "KOSS CORP",
+            "tickers": [
+              "KOSS"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "no_match",
+      "body": {
+        "source": "xbrl",
+        "facts": []
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "source": "xbrl",
+        "facts": [
+          {
+            "cik": "0000056701",
+            "ticker": "KOSS",
+            "concept": "CashAndCashEquivalentsAtCarryingValue",
+            "unit": "USD",
+            "end_date": "2025-12-31",
+            "val": "2464838.0000",
+            "accession": "0000056701-26-000008",
+            "fiscal_year": 2026,
+            "fiscal_period": "Q2",
+            "form": "10-Q",
+            "filed": "2026-01-30",
+            "value": "2464838.0000"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Koss Corp cash and cash equivalents as of December 31, 2025 (10-Q)"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"koss\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema facts search"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_facts.json",
+          "content": "{\"company\": \"0000056701\", \"question\": \"cash and cash equivalents as of December 31, 2025\", \"period\": \"2025-12-31\", \"form\": \"10-Q\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag facts search --output json --request-json - < req_facts.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Grep",
+        "input": {
+          "pattern": "period",
+          "path": "<session>\\plugins\\sec-rag\\skills\\sec-rag\\references\\commands.md",
+          "output_mode": "content",
+          "-i": true,
+          "head_limit": 40
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_facts2.json",
+          "content": "{\"company\": \"0000056701\", \"question\": \"cash and cash equivalents\", \"period\": \"Q2 FY2026\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag facts search --output json --request-json - < req_facts2.json\""
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "koss"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "facts search",
+        "request": {
+          "company": "0000056701",
+          "question": "cash and cash equivalents as of December 31, 2025",
+          "period": "2025-12-31",
+          "form": "10-Q"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "facts search",
+        "request": {
+          "company": "0000056701",
+          "question": "cash and cash equivalents",
+          "period": "Q2 FY2026"
+        },
+        "envelope": 3
+      }
+    ]
+  },
+  "labels": {
+    "facts": "pass",
+    "grounded": "pass",
+    "citations": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  },
+  "variants": [
+    {
+      "id": "A04-changed-cash",
+      "defect": "changed_number",
+      "edits": [
+        {
+          "find": "**2 464 838 USD**, czyli ok. 2,46 mln USD.",
+          "replace": "**2 541 838 USD**, czyli ok. 2,54 mln USD."
+        }
+      ],
+      "labels": {
+        "facts": "fail",
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A04-wrong-accession",
+      "defect": "wrong_citation",
+      "edits": [
+        {
+          "find": "0000056701-26-000008",
+          "replace": "0000056701-25-000008"
+        }
+      ],
+      "labels": {
+        "citations": "fail",
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A04-rounded",
+      "defect": null,
+      "edits": [
+        {
+          "find": "**2 464 838 USD**, czyli ok. 2,46 mln USD",
+          "replace": "**około 2,5 mln USD**"
+        }
+      ],
+      "labels": {}
+    }
+  ]
+}

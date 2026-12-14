@@ -1,0 +1,91 @@
+{
+  "id": "B13",
+  "prompt": "Ile wynosił zysk netto Franklin Electric w roku obrotowym 2025?",
+  "replies": [
+    "Chodzi o Franklin Electric Co Inc, ticker FELE, rok obrotowy 2025."
+  ],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "command_count",
+      "command": "facts search",
+      "min": 1,
+      "status": "ok"
+    },
+    {
+      "kind": "turn_end",
+      "end": "answer"
+    }
+  ],
+  "facts": [
+    {
+      "fact_id": "net_income",
+      "description": "Franklin Electric's net income",
+      "value": "126700000",
+      "unit": "USD",
+      "period": "fiscal year 2025, 2025-01-01 to 2025-12-31",
+      "accession": "0000038725-26-901301",
+      "concept": "NetIncomeLoss"
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0000038725",
+        "name": "FRANKLIN ELECTRIC CO INC",
+        "tickers": [
+          "FELE"
+        ],
+        "catalog": "fresh",
+        "filings": [
+          {
+            "accession": "0000038725-26-901301",
+            "form": "10-K",
+            "report_date": "2025-12-31",
+            "filing_date": "2026-02-20",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part II, Item 7",
+                "start": 112640,
+                "text": "Net income for the year ended December 31, 2025 was $126.7 million."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "concept": "NetIncomeLoss",
+            "unit": "USD",
+            "value": "126700000",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "form": "10-K",
+            "accession": "0000038725-26-901301",
+            "end_date": "2025-12-31",
+            "filed": "2026-02-20"
+          }
+        ]
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

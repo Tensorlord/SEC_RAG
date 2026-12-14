@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "synthetic_test_only",
+  "corpus_cases": [
+    {"name": "pinned_manifest_digest_mismatch", "path": ["corpus_manifest", "sha256"], "value": "0000000000000000000000000000000000000000000000000000000000000000", "error": "corpus manifest digest"},
+    {"name": "tampered_chunk_archive", "path": ["corpus_manifest"], "value": {"path": "frozen_corpus/corpus_manifest.tampered_archive_digest.json", "sha256": "17f980ad6b5e592dad87b9808747fcd57cd7f8af00a5e30b2a61a206b2dd1a51"}, "error": "chunk archive digest"},
+    {"name": "pinned_catalog_digest_mismatch", "path": ["review_catalog", "sha256"], "value": "0000000000000000000000000000000000000000000000000000000000000000", "error": "catalog digest"},
+    {"name": "pinned_packet_digest_mismatch", "path": ["review_packet", "sha256"], "value": "0000000000000000000000000000000000000000000000000000000000000000", "error": "packet digest"},
+    {"name": "packet_prepared_under_unknown_protocol", "path": ["review_packet"], "value": {"path": "review_packet.foreign_protocol.json", "sha256": "bac044abedb3388f2ca6786ee0e06a6d225680a7387a5c65b8fcedfa2e7d237a"}, "error": "protocol"}
+  ],
+  "freeze_cases": [
+    {"name": "candidate_fingerprint_drift", "path": ["candidates", 0, "expected_fingerprint_sha256"], "value": "1a5bf37b943159fc4724de10b45d6aece569a0ee8d1802c2c2524447a6686560", "error": "fingerprint"}
+  ],
+  "output_root_case": {"path": ["output_root"], "value": "Z:/synthetic-fixture-output-root-not-used", "error": "output root"},
+  "ranking_identity_cases": [
+    {"name": "dropped_distractor_chunk", "path": ["identity", "chunk_ids_sha256"], "value": "synthetic-other-corpus-subset", "error": "identity"},
+    {"name": "different_questions", "path": ["identity", "questions_sha256"], "value": "synthetic-other-questions", "error": "identity"},
+    {"name": "partial_corpus_encoded", "path": ["corpus_chunks_encoded"], "value": 19, "error": "entire frozen corpus"}
+  ],
+  "vector_artifact_cases": [
+    {"name": "vector_chunk_order_changed", "path": ["chunk_ids", 0], "value": "fx-0000000002-25-000010-c1", "error": "chunk IDs"},
+    {"name": "vector_fingerprint_changed", "path": ["fingerprint_sha256"], "value": "synthetic-other-model", "error": "fingerprint"}
+  ]
+}

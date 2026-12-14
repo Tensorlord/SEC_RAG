@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "config": {
+    "identity_environment_variable": "SEC_FIXTURE_IDENTITY", "identity_env_file": null,
+    "allowed_hosts": ["www.sec.gov", "data.sec.gov"], "requests_per_second": 2.0,
+    "policy_max_requests_per_second": 10.0, "budget_database": "budget.sqlite3",
+    "sqlite_timeout_seconds": 2.0, "timeout_seconds": 2.0,
+    "max_attempts": 3, "max_redirects": 2, "retry_statuses": [429, 503],
+    "backoff_seconds": [0.0, 0.0], "max_retry_after_seconds": 10.0
+  },
+  "identity": "Sanitized Fixture fixture@example.test",
+  "url": "https://www.sec.gov/Archives/fixture.idx",
+  "responses": [
+    {"status": 302, "headers": {"Location": "https://data.sec.gov/fixture.idx"}, "body": ""},
+    {"status": 429, "headers": {"Retry-After": "0"}, "body": ""},
+    {"status": 302, "headers": {"Location": "https://data.sec.gov/fixture.idx"}, "body": ""},
+    {"status": 200, "headers": {}, "body": "sanitized fixture bytes"}
+  ],
+  "expected": {
+    "urls": ["https://www.sec.gov/Archives/fixture.idx", "https://data.sec.gov/fixture.idx", "https://www.sec.gov/Archives/fixture.idx", "https://data.sec.gov/fixture.idx"],
+    "body": "sanitized fixture bytes", "requests": 4, "minimum_gap": 0.5,
+    "elapsed_tolerance": 0.05, "rate_mismatch": 1.0,
+    "parallel_workers": 3, "process_timeout_seconds": 10.0
+  }
+}

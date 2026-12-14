@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: sec_rag_postgres
+    environment:
+      POSTGRES_USER: sec_user
+      # No default: export SECRAG_DB_PASSWORD (a password of your choice) before `docker compose up`.
+      POSTGRES_PASSWORD: ${SECRAG_DB_PASSWORD:?export SECRAG_DB_PASSWORD with a password for the local Postgres container}
+      POSTGRES_DB: sec_rag
+    # Host ports are bound to loopback only; nothing outside this machine reaches the databases.
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sec_user -d sec_rag"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    restart: unless-stopped
+
+  qdrant:
+    # Pinned to a concrete stable tag for reproducibility.
+    # v1.18.2 ships bash but not curl/wget; use bash /dev/tcp TCP probe via CMD.
+    image: qdrant/qdrant:v1.18.2
+    container_name: sec_rag_qdrant
+    ports:
+      - "127.0.0.1:6333:6333"   # REST API
+      - "127.0.0.1:6334:6334"   # gRPC
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    healthcheck:
+      test: ["CMD", "/usr/bin/bash", "-c", "echo > /dev/tcp/localhost/6333"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+    driver: local
+  qdrant_storage:
+    driver: local

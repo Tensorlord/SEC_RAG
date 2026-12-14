@@ -1,0 +1,952 @@
+{
+  "schema_version": 1,
+  "kind": "bulk_runner_stage_table",
+  "telemetry_enabled": true,
+  "collection": "sec_local_fixture",
+  "index_fingerprint": {
+    "model": "fake/model-one",
+    "dimensions": 4
+  },
+  "sessions": [
+    {
+      "session_id": "s1",
+      "pid": 4242,
+      "started_wall": 1792000000.0,
+      "started_monotonic": 500.0,
+      "ended_wall": 1792000331.0,
+      "ended_monotonic": 831.0,
+      "exit_state": "completed",
+      "start_state": {},
+      "info": {
+        "assemble_seconds": 100.0,
+        "store_init_seconds": 5.0
+      }
+    }
+  ],
+  "rows": [
+    {
+      "accession": "A1",
+      "stage": "pending",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000001.0,
+      "start_monotonic": 501.0,
+      "end_wall": 1792000011.0,
+      "end_monotonic": 511.0,
+      "duration_seconds": 10,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "fetch_seconds": 8.0,
+        "resolve_seconds": 1.0,
+        "http_status": 200,
+        "bytes_fetched": 1000000,
+        "archive_write_seconds": 0.5,
+        "sec": {
+          "calls": 2,
+          "requests": 2,
+          "retries": 0,
+          "redirects": 0,
+          "transport_errors": 0,
+          "status_counts": {
+            "200": 2
+          },
+          "first_request_wait_seconds": 0.5,
+          "inter_request_gap_seconds": 0.5,
+          "retry_after_headers": []
+        },
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "A1",
+      "stage": "downloaded",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000012.0,
+      "start_monotonic": 512.0,
+      "end_wall": 1792000032.0,
+      "end_monotonic": 532.0,
+      "duration_seconds": 20,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "parse_seconds": 18.0,
+        "input_bytes": 1000000,
+        "text_chars": 800000,
+        "chunk_count": 10,
+        "chunk_chars": 750000,
+        "tokens": {
+          "m1": {
+            "sum": 5000,
+            "max": 600
+          }
+        },
+        "parser": {
+          "parse_primary_seconds": 12.0,
+          "chunk_seconds": 6.0,
+          "token_counter_calls": 10,
+          "token_counter_seconds": 2.0
+        },
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "A1",
+      "stage": "parsed",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000033.0,
+      "start_monotonic": 533.0,
+      "end_wall": 1792000063.0,
+      "end_monotonic": 563.0,
+      "duration_seconds": 30,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "embed_seconds": 28.0,
+        "points": 10,
+        "embed_batch_count": 2,
+        "point_build_seconds": 1.0,
+        "embed_batches": [
+          {
+            "index": 0,
+            "texts": 5,
+            "chars": 375000,
+            "seconds": 14.0,
+            "tokens": 2500
+          },
+          {
+            "index": 1,
+            "texts": 5,
+            "chars": 375000,
+            "seconds": 14.0,
+            "tokens": 2500
+          }
+        ],
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2800000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2800000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "A1",
+      "stage": "embedded",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000064.0,
+      "start_monotonic": 564.0,
+      "end_wall": 1792000068.0,
+      "end_monotonic": 568.0,
+      "duration_seconds": 4,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "upsert_seconds": 3.0,
+        "upsert_batch_count": 1,
+        "points": 10,
+        "upsert_batches": [
+          {
+            "index": 0,
+            "points": 10,
+            "seconds": 3.0
+          }
+        ],
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "A1",
+      "stage": "upserted",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000069.0,
+      "start_monotonic": 569.0,
+      "end_wall": 1792000071.0,
+      "end_monotonic": 571.0,
+      "duration_seconds": 2,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "verify_seconds": 1.5,
+        "verify_passed": true,
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "A2",
+      "stage": "pending",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000072.0,
+      "start_monotonic": 572.0,
+      "end_wall": 1792000092.0,
+      "end_monotonic": 592.0,
+      "duration_seconds": 20,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "fetch_seconds": 16.0,
+        "resolve_seconds": 2.0,
+        "http_status": 200,
+        "bytes_fetched": 2000000,
+        "archive_write_seconds": 0.5,
+        "sec": {
+          "calls": 2,
+          "requests": 2,
+          "retries": 0,
+          "redirects": 0,
+          "transport_errors": 0,
+          "status_counts": {
+            "200": 2
+          },
+          "first_request_wait_seconds": 0.5,
+          "inter_request_gap_seconds": 0.5,
+          "retry_after_headers": []
+        },
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "A2",
+      "stage": "downloaded",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000093.0,
+      "start_monotonic": 593.0,
+      "end_wall": 1792000133.0,
+      "end_monotonic": 633.0,
+      "duration_seconds": 40,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "parse_seconds": 36.0,
+        "input_bytes": 2000000,
+        "text_chars": 1600000,
+        "chunk_count": 20,
+        "chunk_chars": 1500000,
+        "tokens": {
+          "m1": {
+            "sum": 10000,
+            "max": 600
+          }
+        },
+        "parser": {
+          "parse_primary_seconds": 24.0,
+          "chunk_seconds": 12.0,
+          "token_counter_calls": 20,
+          "token_counter_seconds": 4.0
+        },
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "A2",
+      "stage": "parsed",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000134.0,
+      "start_monotonic": 634.0,
+      "end_wall": 1792000194.0,
+      "end_monotonic": 694.0,
+      "duration_seconds": 60,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "embed_seconds": 56.0,
+        "points": 20,
+        "embed_batch_count": 4,
+        "point_build_seconds": 1.0,
+        "embed_batches": [
+          {
+            "index": 0,
+            "texts": 5,
+            "chars": 375000,
+            "seconds": 14.0,
+            "tokens": 2500
+          },
+          {
+            "index": 1,
+            "texts": 5,
+            "chars": 375000,
+            "seconds": 14.0,
+            "tokens": 2500
+          },
+          {
+            "index": 2,
+            "texts": 5,
+            "chars": 375000,
+            "seconds": 14.0,
+            "tokens": 2500
+          },
+          {
+            "index": 3,
+            "texts": 5,
+            "chars": 375000,
+            "seconds": 14.0,
+            "tokens": 2500
+          }
+        ],
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2800000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2800000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "A2",
+      "stage": "embedded",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000195.0,
+      "start_monotonic": 695.0,
+      "end_wall": 1792000203.0,
+      "end_monotonic": 703.0,
+      "duration_seconds": 8,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "upsert_seconds": 6.0,
+        "upsert_batch_count": 1,
+        "points": 20,
+        "upsert_batches": [
+          {
+            "index": 0,
+            "points": 20,
+            "seconds": 6.0
+          }
+        ],
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "A2",
+      "stage": "upserted",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000204.0,
+      "start_monotonic": 704.0,
+      "end_wall": 1792000208.0,
+      "end_monotonic": 708.0,
+      "duration_seconds": 4,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "verify_seconds": 3.0,
+        "verify_passed": true,
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "B1",
+      "stage": "pending",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000209.0,
+      "start_monotonic": 709.0,
+      "end_wall": 1792000215.0,
+      "end_monotonic": 715.0,
+      "duration_seconds": 6,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "fetch_seconds": 5.0,
+        "resolve_seconds": 0.5,
+        "http_status": 200,
+        "bytes_fetched": 500000,
+        "archive_write_seconds": 0.5,
+        "sec": {
+          "calls": 2,
+          "requests": 2,
+          "retries": 0,
+          "redirects": 0,
+          "transport_errors": 0,
+          "status_counts": {
+            "200": 2
+          },
+          "first_request_wait_seconds": 0.5,
+          "inter_request_gap_seconds": 0.5,
+          "retry_after_headers": []
+        },
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "B1",
+      "stage": "downloaded",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000216.0,
+      "start_monotonic": 716.0,
+      "end_wall": 1792000226.0,
+      "end_monotonic": 726.0,
+      "duration_seconds": 10,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "parse_seconds": 9.0,
+        "input_bytes": 500000,
+        "text_chars": 400000,
+        "chunk_count": 5,
+        "chunk_chars": 375000,
+        "tokens": {
+          "m1": {
+            "sum": 2500,
+            "max": 600
+          }
+        },
+        "parser": {
+          "parse_primary_seconds": 6.0,
+          "chunk_seconds": 3.0,
+          "token_counter_calls": 5,
+          "token_counter_seconds": 1.0
+        },
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "B1",
+      "stage": "parsed",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000227.0,
+      "start_monotonic": 727.0,
+      "end_wall": 1792000241.0,
+      "end_monotonic": 741.0,
+      "duration_seconds": 14,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "embed_seconds": 13.0,
+        "points": 5,
+        "embed_batch_count": 1,
+        "point_build_seconds": 0.5,
+        "embed_batches": [
+          {
+            "index": 0,
+            "texts": 5,
+            "chars": 1,
+            "seconds": 13.0,
+            "tokens": 2500
+          }
+        ],
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2800000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2800000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "B1",
+      "stage": "embedded",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000242.0,
+      "start_monotonic": 742.0,
+      "end_wall": 1792000244.0,
+      "end_monotonic": 744.0,
+      "duration_seconds": 2,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "upsert_seconds": 1.5,
+        "upsert_batch_count": 1,
+        "points": 5,
+        "upsert_batches": [
+          {
+            "index": 0,
+            "points": 5,
+            "seconds": 1.5
+          }
+        ],
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "B1",
+      "stage": "upserted",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000245.0,
+      "start_monotonic": 745.0,
+      "end_wall": 1792000246.0,
+      "end_monotonic": 746.0,
+      "duration_seconds": 1,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "verify_seconds": 0.75,
+        "verify_passed": true,
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "B2",
+      "stage": "pending",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000247.0,
+      "start_monotonic": 747.0,
+      "end_wall": 1792000261.0,
+      "end_monotonic": 761.0,
+      "duration_seconds": 14,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "fetch_seconds": 12.0,
+        "resolve_seconds": 1.0,
+        "http_status": 200,
+        "bytes_fetched": 1500000,
+        "archive_write_seconds": 0.5,
+        "sec": {
+          "calls": 2,
+          "requests": 2,
+          "retries": 0,
+          "redirects": 0,
+          "transport_errors": 0,
+          "status_counts": {
+            "200": 2
+          },
+          "first_request_wait_seconds": 0.5,
+          "inter_request_gap_seconds": 0.5,
+          "retry_after_headers": []
+        },
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "B2",
+      "stage": "downloaded",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000262.0,
+      "start_monotonic": 762.0,
+      "end_wall": 1792000292.0,
+      "end_monotonic": 792.0,
+      "duration_seconds": 30,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "parse_seconds": 27.0,
+        "input_bytes": 1500000,
+        "text_chars": 1200000,
+        "chunk_count": 15,
+        "chunk_chars": 1125000,
+        "tokens": {
+          "m1": {
+            "sum": 7500,
+            "max": 600
+          }
+        },
+        "parser": {
+          "parse_primary_seconds": 18.0,
+          "chunk_seconds": 9.0,
+          "token_counter_calls": 15,
+          "token_counter_seconds": 1.0
+        },
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "B2",
+      "stage": "parsed",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000293.0,
+      "start_monotonic": 793.0,
+      "end_wall": 1792000319.0,
+      "end_monotonic": 819.0,
+      "duration_seconds": 26,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "embed_seconds": 25.0,
+        "points": 15,
+        "embed_batch_count": 3,
+        "point_build_seconds": 0.5,
+        "embed_batches": [
+          {
+            "index": 0,
+            "texts": 5,
+            "chars": 1,
+            "seconds": 8.333333333333334,
+            "tokens": 2500
+          },
+          {
+            "index": 1,
+            "texts": 5,
+            "chars": 1,
+            "seconds": 8.333333333333334,
+            "tokens": 2500
+          },
+          {
+            "index": 2,
+            "texts": 5,
+            "chars": 1,
+            "seconds": 8.333333333333334,
+            "tokens": 2500
+          }
+        ],
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2800000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2800000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "B2",
+      "stage": "embedded",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000320.0,
+      "start_monotonic": 820.0,
+      "end_wall": 1792000326.0,
+      "end_monotonic": 826.0,
+      "duration_seconds": 6,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "upsert_seconds": 4.5,
+        "upsert_batch_count": 1,
+        "points": 15,
+        "upsert_batches": [
+          {
+            "index": 0,
+            "points": 15,
+            "seconds": 4.5
+          }
+        ],
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    },
+    {
+      "accession": "B2",
+      "stage": "upserted",
+      "attempt": 1,
+      "session_id": "s1",
+      "start_wall": 1792000327.0,
+      "start_monotonic": 827.0,
+      "end_wall": 1792000330.0,
+      "end_monotonic": 830.0,
+      "duration_seconds": 3,
+      "result": "ok",
+      "error_class": null,
+      "error_category": null,
+      "cause_class": null,
+      "reason": null,
+      "backoff_seconds": null,
+      "metrics": {
+        "verify_seconds": 2.25,
+        "verify_passed": true,
+        "memory": {
+          "start": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          },
+          "end": {
+            "rss_bytes": 2000000000,
+            "peak_rss_bytes": 2000000000
+          }
+        }
+      }
+    }
+  ],
+  "accessions": [
+    {
+      "accession": "A1",
+      "stage": "ready",
+      "outcome": "ready",
+      "reason": null,
+      "chunk_count": 10,
+      "attempts": {},
+      "artifact_bytes": {
+        "primary.raw": 1000000,
+        "source.json": 1000,
+        "document.json": 800000,
+        "chunks.json": 900000,
+        "vectors.json": 200000
+      }
+    },
+    {
+      "accession": "A2",
+      "stage": "ready",
+      "outcome": "ready",
+      "reason": null,
+      "chunk_count": 20,
+      "attempts": {},
+      "artifact_bytes": {
+        "primary.raw": 2000000,
+        "source.json": 1000,
+        "document.json": 1600000,
+        "chunks.json": 1800000,
+        "vectors.json": 400000
+      }
+    },
+    {
+      "accession": "B1",
+      "stage": "ready",
+      "outcome": "ready",
+      "reason": null,
+      "chunk_count": 5,
+      "attempts": {},
+      "artifact_bytes": {
+        "primary.raw": 500000,
+        "source.json": 1000,
+        "document.json": 400000,
+        "chunks.json": 450000,
+        "vectors.json": 100000
+      }
+    },
+    {
+      "accession": "B2",
+      "stage": "ready",
+      "outcome": "ready",
+      "reason": null,
+      "chunk_count": 15,
+      "attempts": {},
+      "artifact_bytes": {
+        "primary.raw": 1500000,
+        "source.json": 1000,
+        "document.json": 1200000,
+        "chunks.json": 1350000,
+        "vectors.json": 300000
+      }
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "null_text": "n/a",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "{report_name}"
+    },
+    {
+      "type": "paragraph",
+      "text": "Complete {complete}."
+    },
+    {
+      "type": "foreach_model",
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "text": "Model {model_name}"
+        },
+        {
+          "type": "replicate_table",
+          "key_header": "metric",
+          "rows": [
+            {
+              "label": "serial total s",
+              "path": "forecast.eligible_frame.serial.total_seconds",
+              "format": ",.0f"
+            },
+            {
+              "label": "qdrant valid",
+              "path": "storage.qdrant.valid"
+            },
+            {
+              "label": "qdrant bytes per point",
+              "path": "storage.qdrant.bytes_per_point",
+              "format": ",.0f"
+            }
+          ]
+        },
+        {
+          "type": "foreach_replicate",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "text": "Replicate {replicate_role} ({replicate_label}): peak foreign working set {replicate.foreign_load.peak_foreign_working_set_bytes:,.0f} B."
+            }
+          ],
+          "unavailable_blocks": [
+            {
+              "type": "paragraph",
+              "text": "Replicate {replicate_role} is unavailable: {replicate.reason}"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "source": "model.comparison.by_role.replicate_2.variables",
+          "key_header": "variable",
+          "columns": [
+            {
+              "header": "reference",
+              "path": "eligible_frame.reference",
+              "format": ",.0f"
+            },
+            {
+              "header": "other",
+              "path": "eligible_frame.other",
+              "format": ",.0f"
+            },
+            {
+              "header": "relative",
+              "path": "eligible_frame.relative",
+              "format": ".4f"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Headline time role {model.headline.time.role}; storage role {model.headline.storage.role}."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "source": "flags",
+      "key_header": "#",
+      "columns": [
+        {
+          "header": "model",
+          "path": "model"
+        },
+        {
+          "header": "role",
+          "path": "role"
+        },
+        {
+          "header": "flag",
+          "path": "id"
+        }
+      ]
+    }
+  ]
+}

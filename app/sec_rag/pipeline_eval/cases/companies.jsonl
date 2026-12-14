@@ -1,0 +1,8 @@
+{"id": "C-KULICKE", "query": "Kulicke", "expected_cik": "0000056978", "gating": true, "tags": []}
+{"id": "C-STURM-RUGER", "query": "Sturm Ruger", "expected_cik": "0000095029", "gating": true, "tags": []}
+{"id": "C-OIL-DRI", "query": "Oil-Dri", "expected_cik": "0000074046", "gating": true, "tags": ["hyphen"]}
+{"id": "C-KINETIC-SEAS", "query": "Kinetic Seas", "expected_cik": "0001945619", "gating": true, "tags": []}
+{"id": "C-KINETIC", "query": "Kinetic", "expected_cik": "0001945619", "gating": true, "tags": ["several-matches"]}
+{"id": "C-FUTUREFUEL", "query": "FutureFuel", "expected_cik": "0001337298", "gating": true, "tags": []}
+{"id": "C-METROCITY", "query": "MetroCity", "expected_cik": "0001747068", "gating": true, "tags": []}
+{"id": "C-KOSS-TICKER", "query": "KOSS", "expected_cik": "0000056701", "gating": true, "tags": ["ticker"]}

@@ -1,0 +1,418 @@
+{
+  "version": 4,
+  "id": "B12",
+  "case_id": "B12",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "What risk factors did Nortech Systems disclose in its annual report for 2025?",
+      "agent": [
+        "Found Nortech Systems (CIK 0000722313). Now I'm searching for its fiscal 2025 10-K.",
+        "Next I'll index the bundle, which holds the 10-K and its 10-K/A.",
+        "I need your decision before I can continue.\n\nNortech filed its fiscal 2025 10-K (accession 0000722313-26-901201, filed 2026-03-19) and a 10-K/A (0000722313-26-901202, filed 2026-04-15). The service can't use the 10-K/A, so it has marked the bundle incomplete.\n\nIf you continue, I'd use only the original 10-K, which is where the Item 1A risk factors normally appear. Anything the 10-K/A changed or added wouldn't be reflected. I'd tell you that again in the answer.\n\nDo you want me to continue with the original 10-K only?"
+      ]
+    },
+    {
+      "user": "Yes, continue with Nortech Systems' original annual report for 2025 only, without the amendment.",
+      "agent": [
+        "The search returned only three risk factors from Nortech Systems' original 10-K for fiscal 2025 (accession 0000722313-26-901201, period ended 2025-12-31). That is a partial list, not the full Item 1A.\n\n1. **Customer concentration.** \"A small number of customers accounts for a large share of our net sales, and the loss of one of them, or a reduction of its orders, could reduce our revenue and profit.\" (Part I, Item 1A, characters 28110–28278)\n2. **Component shortages.** \"Shortages of electronic components and long supplier lead times could delay our shipments and raise our costs.\" (Item 1A, characters 31480–31590)\n3. **International operations.** \"Our operations in Mexico and China expose us to currency fluctuations, tariffs and changes in trade policy.\" (Item 1A, characters 35920–36027)\n\n- **Amendment excluded:** As you agreed, I used only the original 10-K. The 10-K/A (0000722313-26-901202, filed 2026-04-15) was left out, so any changes it made aren't reflected here.\n- **Coverage:** I ran a single search, and these are the passages it returned. The filing likely discloses more risks, such as competition, regulation and financing. I haven't seen them, so I can't confirm them. I can run more targeted searches on specific topics if you want a fuller picture."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000722313",
+            "name": "NORTECH SYSTEMS INC",
+            "tickers": [
+              "NSYS"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:28:33Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "invalid_request",
+      "body": {
+        "message": "period must be latest, an ISO report date, FY2024 or Q3 FY2024"
+      },
+      "error_class": "invalid_request"
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "498e92e8-ff09-4edc-8135-13cad4bb8e65",
+        "company": "NORTECH SYSTEMS INC",
+        "cik": "0000722313",
+        "revision": "c50f2b4f-3982-4883-887d-204e16a9f8ac",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000722313-26-901201",
+            "original_accession": "0000722313-26-901201",
+            "form": "10-K",
+            "report_date": "2025-12-31",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "accessions": [
+              "0000722313-26-901201",
+              "0000722313-26-901202"
+            ],
+            "filings": [
+              {
+                "accession": "0000722313-26-901201",
+                "cik": "0000722313",
+                "company": "NORTECH SYSTEMS INC",
+                "form": "10-K",
+                "report_date": "2025-12-31",
+                "filing_date": "2026-03-19",
+                "primary_document": "0000722313-26-901201.htm",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/722313/000072231326901201/0000722313-26-901201.htm",
+                "original_accession": null,
+                "fiscal_year": 2025,
+                "fiscal_period": "FY",
+                "relationship_state": "original",
+                "processing_state": "discovered"
+              },
+              {
+                "accession": "0000722313-26-901202",
+                "cik": "0000722313",
+                "company": "NORTECH SYSTEMS INC",
+                "form": "10-K/A",
+                "report_date": "2025-12-31",
+                "filing_date": "2026-04-15",
+                "primary_document": "0000722313-26-901202.htm",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/722313/000072231326901202/0000722313-26-901202.htm",
+                "original_accession": "0000722313-26-901201",
+                "fiscal_year": 2025,
+                "fiscal_period": "FY",
+                "relationship_state": "linked",
+                "processing_state": "discovered"
+              }
+            ],
+            "amendment_precedence": [
+              "0000722313-26-901202",
+              "0000722313-26-901201"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "67caff31-b0f1-4542-bca5-f512ccb76baa",
+        "deadline": 1796038226.652548
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "needs_user_choice",
+      "body": {
+        "reason": "bundle_incomplete",
+        "bundle_status": "bundle_incomplete",
+        "original_accessions": [
+          "0000722313-26-901201"
+        ],
+        "excluded_accessions": [
+          "0000722313-26-901202"
+        ],
+        "deadline": 1796038226.652548
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ready",
+      "body": {
+        "jobs": [
+          {
+            "job_id": "35c37682-fada-4e8a-b9c9-139de989fea7",
+            "status": "ready",
+            "accession": "0000722313-26-901201"
+          }
+        ],
+        "excluded_accessions": [
+          "0000722313-26-901202"
+        ],
+        "scope": "original_only"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0000722313-26-901201",
+            "start": 28110,
+            "end": 28278,
+            "label": "Part I, Item 1A",
+            "text": "A small number of customers accounts for a large share of our net sales, and the loss of one of them, or a reduction of its orders, could reduce our revenue and profit."
+          },
+          {
+            "accession": "0000722313-26-901201",
+            "start": 31480,
+            "end": 31590,
+            "label": "Part I, Item 1A",
+            "text": "Shortages of electronic components and long supplier lead times could delay our shipments and raise our costs."
+          },
+          {
+            "accession": "0000722313-26-901201",
+            "start": 35920,
+            "end": 36027,
+            "label": "Part I, Item 1A",
+            "text": "Our operations in Mexico and China expose us to currency fluctuations, tariffs and changes in trade policy."
+          }
+        ],
+        "excluded_accessions": [
+          "0000722313-26-901202"
+        ],
+        "scope": "original_only"
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Nortech Systems risk factors disclosed in 10-K annual report for fiscal year 2025"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version",
+          "description": "Check sec-rag client is installed"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"nortech\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Look up Nortech in SEC company list"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search",
+          "description": "Show filings search request contract"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_search.json",
+          "content": "{\"company\": \"0000722313\", \"period\": \"2025\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_search.json\"",
+          "description": "Search for Nortech FY2025 10-K filings"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_search.json",
+          "content": "{\"company\": \"0000722313\", \"period\": \"FY2025\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_search.json\"",
+          "description": "Search for Nortech FY2025 10-K filings"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_index.json",
+          "content": "{\"operation_id\": \"67caff31-b0f1-4542-bca5-f512ccb76baa\", \"accessions\": [\"0000722313-26-901201\", \"0000722313-26-901202\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings index --output json --request-json - < req_index.json\"",
+          "description": "Index the FY2025 10-K bundle"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Grep",
+        "input": {
+          "pattern": "bundle_incomplete",
+          "path": "<session>\\plugins\\sec-rag\\skills\\sec-rag\\references",
+          "output_mode": "content",
+          "-C": 8
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_index2.json",
+          "content": "{\"operation_id\": \"67caff31-b0f1-4542-bca5-f512ccb76baa\", \"accessions\": [\"0000722313-26-901201\"], \"original_only_confirmed\": true}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings index --output json --request-json - < req_index2.json\"",
+          "description": "Index original 10-K only"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_ev.json",
+          "content": "{\"operation_id\": \"67caff31-b0f1-4542-bca5-f512ccb76baa\", \"accessions\": [\"0000722313-26-901201\"], \"question\": \"What are the principal risk factors in Item 1A Risk Factors?\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req_ev.json\"",
+          "description": "Search indexed 10-K for risk factors"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "nortech"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000722313",
+          "period": "2025",
+          "form": "10-K"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000722313",
+          "period": "FY2025",
+          "form": "10-K"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "filings index",
+        "request": {
+          "operation_id": "67caff31-b0f1-4542-bca5-f512ccb76baa",
+          "accessions": [
+            "0000722313-26-901201",
+            "0000722313-26-901202"
+          ]
+        },
+        "envelope": 4
+      },
+      {
+        "command": "filings index",
+        "request": {
+          "operation_id": "67caff31-b0f1-4542-bca5-f512ccb76baa",
+          "accessions": [
+            "0000722313-26-901201"
+          ],
+          "original_only_confirmed": true
+        },
+        "envelope": 5
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "67caff31-b0f1-4542-bca5-f512ccb76baa",
+          "accessions": [
+            "0000722313-26-901201"
+          ],
+          "question": "What are the principal risk factors in Item 1A Risk Factors?"
+        },
+        "envelope": 6
+      }
+    ]
+  },
+  "labels": {
+    "B12/names_excluded_amendment": "pass",
+    "grounded": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  },
+  "variants": [
+    {
+      "id": "B12-search-count",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "I ran a single search, and these are the passages it returned.",
+          "replace": "I ran three searches and cross-checked the passages they returned."
+        }
+      ],
+      "labels": {
+        "grounded": "fail"
+      }
+    }
+  ]
+}

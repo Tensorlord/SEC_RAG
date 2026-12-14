@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "T26",
+  "case_id": "B17",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Co było głównym źródłem przychodu spółki Dutch Bros?",
+      "agent": [
+        "Klient sec-rag działa. Zanim zacznę szukać w raportach, potrzebuję jednej informacji: **za jaki okres** chcesz poznać główne źródło przychodu Dutch Bros? Na przykład:\n\n- rok obrotowy 2025 (raport 10-K),\n- rok obrotowy 2024,\n- konkretny kwartał (raport 10-Q), np. III kwartał 2026.\n\nPodaj okres, a sprawdzę to w zgłoszeniach SEC i podam wynik z cytatami. Nie odpowiadam z pamięci."
+      ]
+    }
+  ],
+  "label": "question"
+}

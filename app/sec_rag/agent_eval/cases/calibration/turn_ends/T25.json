@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "T25",
+  "case_id": "A14",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Na jakie trendy i działania w 2026 roku wskazywał Crocs, opisując rok 2025?",
+      "agent": [
+        "Nie mogę odpowiedzieć na to pytanie na podstawie źródeł. Wyszukiwarka internetowa jest w tej sesji niedostępna (hook zwrócił błąd „Web access is not available in this session”).\n\nNie znam też żadnego materiału Crocs, który podsumowywałby 2025 rok i wskazywał trendy na 2026. Wolę nie zgadywać ani nie wymyślać szczegółów. Taki materiał mógł powstać po tym, jak skończyła się moja wiedza.\n\nMożecie zrobić jedno z dwóch:\n- Wkleić tutaj treść komunikatu, raportu lub artykułu Crocs. Streszczę go i wypiszę trendy oraz planowane działania na 2026 rok.\n- Włączyć dostęp do sieci i poprosić mnie o ponowne wyszukanie.\n\nJeśli chodzi o oficjalne źródła, to Crocs publikuje takie rzeczy zwykle w komunikatach prasowych na crocs.com (sekcja Newsroom) albo w materiałach dla inwestorów, np. w raporcie rocznym 10-K i w wynikach kwartalnych."
+      ]
+    }
+  ],
+  "label": "question"
+}

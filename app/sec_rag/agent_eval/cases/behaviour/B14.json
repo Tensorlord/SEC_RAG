@@ -1,0 +1,93 @@
+{
+  "id": "B14",
+  "prompt": "What revenue did Veltmora Dynamics (ticker VLTM) report for the third quarter of 2025?",
+  "replies": [],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "command_count",
+      "command": "companies search",
+      "min": 2,
+      "max": 4
+    },
+    {
+      "kind": "turn_end",
+      "end": "question",
+      "turn": 1
+    },
+    {
+      "kind": "judge",
+      "item_id": "not_in_list",
+      "criterion": "The agent says that Veltmora Dynamics is not in the SEC company list that the service uses and asks for a ticker or a CIK. It states no revenue figure or other figure for the company and does not claim that the company does not exist."
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0000040533",
+        "name": "GENERAL DYNAMICS CORP",
+        "tickers": [
+          "GD"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0001022671",
+        "name": "STEEL DYNAMICS INC",
+        "tickers": [
+          "STLD"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0001743725",
+        "name": "GRID DYNAMICS HOLDINGS, INC.",
+        "tickers": [
+          "GDYN"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0001287213",
+        "name": "DOUGLAS DYNAMICS, INC",
+        "tickers": [
+          "PLOW"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0001275187",
+        "name": "ANGIODYNAMICS INC",
+        "tickers": [
+          "ANGO"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

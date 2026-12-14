@@ -1,0 +1,373 @@
+{
+  "version": 1,
+  "approvals": {
+    "C-FUTUREFUEL": {
+      "date": "2026-12-10",
+      "content_sha256": "20ac04e8e4ebce7f18efb421afacfc9bac9d47fe226f56f0a85c7bda3ff63e4f"
+    },
+    "C-KINETIC": {
+      "date": "2026-12-10",
+      "content_sha256": "a5f2db7e2e3296882bd637444d58d22f2b11b735ecb37bd3231bc6f008c10736"
+    },
+    "C-KINETIC-SEAS": {
+      "date": "2026-12-10",
+      "content_sha256": "061dbac5dfbe35da8664516f1c00f8ef9b847d8bb5a72ea2371bd9b3efcf6279"
+    },
+    "C-KOSS-TICKER": {
+      "date": "2026-12-10",
+      "content_sha256": "5e7653c1a791169c8221745dda5589528ee324c2bdfc2efddc22b7edf3f86d6f"
+    },
+    "C-KULICKE": {
+      "date": "2026-12-10",
+      "content_sha256": "ef8f36c88cdea9f6b6d88a74410ede6804bb1fc71136555d26f2244107612bdb"
+    },
+    "C-METROCITY": {
+      "date": "2026-12-10",
+      "content_sha256": "6ba9854ef3dff49f6d276fbe69c36430ac51a31c1e166642734630a68619237a"
+    },
+    "C-OIL-DRI": {
+      "date": "2026-12-10",
+      "content_sha256": "f5579047ea341dec0969cfa8ae87905f1c3bb80c0a89c0ee9c1ef398e50839dc"
+    },
+    "C-STURM-RUGER": {
+      "date": "2026-12-10",
+      "content_sha256": "3458d03de46b6553e975d7f7c5abf51b37b960d4844c1c886d3d3dc485601aa3"
+    },
+    "F-AAPL-ASSETS": {
+      "date": "2026-12-10",
+      "content_sha256": "19e3a06b7695ddea11c2c2a235c1ef66d6322a02f9a2f8b46354de759a8c96d3"
+    },
+    "F-AAPL-CASH": {
+      "date": "2026-12-10",
+      "content_sha256": "6c9dca3de11a23f7b92ace3e85486a6dad40a7bed9abf187b942191350ff7936"
+    },
+    "F-AAPL-CONCEPT-NONE": {
+      "date": "2026-12-10",
+      "content_sha256": "d81dde9188a4c093c5738f50593d6383ac3e9012cd7a2d3e74d6e59ca613b4b9"
+    },
+    "F-AAPL-NI": {
+      "date": "2026-12-10",
+      "content_sha256": "e55879b66c1576d6ae61af8d38cd50bd14f574b1d6213a1717e87bfc3cc51c7d"
+    },
+    "F-AAPL-NO-PERIOD": {
+      "date": "2026-12-10",
+      "content_sha256": "4c37ee659751c22566af1ead5d709d6de4b81dbb8d055c680938e050d3ec4253"
+    },
+    "F-AAPL-REV": {
+      "date": "2026-12-10",
+      "content_sha256": "32e40bca4b6584354a150200e7b84d1d512f203295c9ad00faaefdfdac61922b"
+    },
+    "F-CDZI-REV-NEVER-LOADED": {
+      "date": "2026-12-10",
+      "content_sha256": "4c528a0d200c79b4b5d0878b9a86f2fe365ac8d086b10ba26ca422c66df1d9b0"
+    },
+    "F-CRD-REV-NAME": {
+      "date": "2026-12-10",
+      "content_sha256": "e99a5395e0b26eb33f416198983427aacf2114bcb00c98c8f45476b87d620f9a"
+    },
+    "F-FF-OCF-RESTATED": {
+      "date": "2026-12-10",
+      "content_sha256": "da0a7259a00285d0c79b519f99c0ae29d79bcdc000db832e3167fcddc5ea4f17"
+    },
+    "F-IDN-REV-NAME": {
+      "date": "2026-12-10",
+      "content_sha256": "38cda30af2e9b192bfcc5fd343646dbf42be7b647f6cd5315b0757a1a9464f88"
+    },
+    "F-KOSS-CASH-ISO": {
+      "date": "2026-12-10",
+      "content_sha256": "2b75f52a47897bde115f3c2e11f12b293add6bed95d204749ff76814b048b2b0"
+    },
+    "F-KOSS-FUTURE-YEAR": {
+      "date": "2026-12-10",
+      "content_sha256": "72d46305de5fb2b0259f1729f94eae73f176ac4ae328a119acf114c1a27eedef"
+    },
+    "F-KOSS-REV-YTD": {
+      "date": "2026-12-10",
+      "content_sha256": "f143f0506edddb16a6b5b9b2c5265499f7bad5e07d6a3e2d172a06f1e6a1b966"
+    },
+    "F-KSEZ-NL-YTD": {
+      "date": "2026-12-10",
+      "content_sha256": "dda078d08d3d5d2e7ee829e750f632ee588a391b627f391201ad88a9327e3db8"
+    },
+    "F-MMM-CAPEX": {
+      "date": "2026-12-10",
+      "content_sha256": "b69c60edfaf2ac0c5ab226611b690a16c5a2bf81764fdf325b42920bd7e75a9e"
+    },
+    "F-MSFT-NI": {
+      "date": "2026-12-10",
+      "content_sha256": "905aa150d6b99e0c20b2603e0ecfe890fcb89b8d7c6ad6fe9f6c0f9c2c86c1b7"
+    },
+    "F-MTUS-REV-NAME": {
+      "date": "2026-12-10",
+      "content_sha256": "ec12cabf584e97ea75e7a4f326d1444e4ccc5fd53000255399c4d59a466d2449"
+    },
+    "F-NVDA-NI": {
+      "date": "2026-12-10",
+      "content_sha256": "5724e9ec530ba9f4b7bd04d32a9f7e193b823fb39a52205138afc6bf07f1f94d"
+    },
+    "F-NVDA-REV": {
+      "date": "2026-12-10",
+      "content_sha256": "a171665685e7bd4bac8c62d663c44ade4d7055bd29721cba90df1dfb9a9ea9ed"
+    },
+    "F-RGR-REV-NAME": {
+      "date": "2026-12-10",
+      "content_sha256": "800863f7061350d37bb746cbf0ede213086034aaf3e753e06897d8614f72449b"
+    },
+    "F-SSD-NI-ISO": {
+      "date": "2026-12-10",
+      "content_sha256": "5bd20e786b0c087b0009b5dec7a5564e22b302d20ee5275d89760f05643ec56b"
+    },
+    "F-SSD-NI-Q1": {
+      "date": "2026-12-10",
+      "content_sha256": "3653d077fc2952ad7282847815496f8afd050afb30cd4acf65ac6adbbe127df7"
+    },
+    "G-AAPL-FY2023": {
+      "date": "2026-12-10",
+      "content_sha256": "329d4e48f234b7d1f4e20ea1ad378aaa769cbb36ce52a646a5d4f831dd2fd6d5"
+    },
+    "G-AAPL-NO-Q4-10Q": {
+      "date": "2026-12-10",
+      "content_sha256": "fb30cc6fc24129de6ed70740ce0be56fae18944c9d482636b94bef6847344a7a"
+    },
+    "G-DAKT-FY2024-AMENDED": {
+      "date": "2026-12-10",
+      "content_sha256": "66a4b9a5d141e1f51c4765b409196badcc3fb3276e7e9764c57a024f868479e8"
+    },
+    "G-DAKT-Q3-FY2025": {
+      "date": "2026-12-10",
+      "content_sha256": "6ca89033a3ee87da9d1ebc3a3599dd62e8602448a4ae2250172113d0735235e5"
+    },
+    "G-FF-FY2023-AMENDED": {
+      "date": "2026-12-10",
+      "content_sha256": "5592a480139bf6ca3ded4b71512323bdf79a609eee1a7ef0608c8d88e2f9d0d3"
+    },
+    "G-FF-Q3-2023-AMENDED": {
+      "date": "2026-12-10",
+      "content_sha256": "b8998148745124f64fc1f8da101d62cb85684d3d94347cc5f2bbbcae593a173a"
+    },
+    "G-GTY-Q2-FY2025": {
+      "date": "2026-12-10",
+      "content_sha256": "5d6aec173b8644b018ea9317f53048577442d7fa7ac6e1902ace934be1140d76"
+    },
+    "G-KLIC-FY2025": {
+      "date": "2026-12-10",
+      "content_sha256": "20467bd3033d7a6b3781272c791dca304057b142089dca7469d74fb1f6acfa19"
+    },
+    "G-KOSS-FY2030": {
+      "date": "2026-12-10",
+      "content_sha256": "d29aaecc7a9faf8856f5e4e556ceb7a4d9c3dca9e9a2fb7f027785e1b9fe6b94"
+    },
+    "G-KOSS-Q2-FY2026": {
+      "date": "2026-12-10",
+      "content_sha256": "0be971a41a7c463b9a9af48e9bad02bc6672037311b710b1809d375f5f1c78b4"
+    },
+    "G-KSEZ-Q2-FY2025": {
+      "date": "2026-12-10",
+      "content_sha256": "2d94cde3f8b22b4cfd750b1a5f48e93d92e662025db90bad0cdaf326abb51938"
+    },
+    "G-MCBS-FY2024-AMENDED": {
+      "date": "2026-12-10",
+      "content_sha256": "a2f29f191f22b0fbf672783806ba9733c236b667a234b7dbcbc7cabe261d78bf"
+    },
+    "G-MMM-FY2005-UNVERIFIED": {
+      "date": "2026-12-10",
+      "content_sha256": "ff750b81b40b38e5aed41dabeac558c6c5572818254defe19525c274cfd0160b"
+    },
+    "G-ODC-FY2025": {
+      "date": "2026-12-10",
+      "content_sha256": "ec5f23cff1e9efafeacfb444e316724bf017747e195c53c495a56c46123cb5b0"
+    },
+    "G-RGR-Q2-2025-ISO": {
+      "date": "2026-12-10",
+      "content_sha256": "a8edca170d2e555e5ca451f6c79534a87c0e9415c52f454e81ad6bb5563b93e5"
+    },
+    "G-SSD-Q1-FY2025": {
+      "date": "2026-12-10",
+      "content_sha256": "0b0d4795994b2f48f915e48bb31dcc693166c9eb13c657d29effd099f3825534"
+    },
+    "G-SUN-AMBIGUOUS": {
+      "date": "2026-12-10",
+      "content_sha256": "696acec28863aa30612f4066ca2678e265ddc63fa92ae669da87956d8383e454"
+    },
+    "G-UNKNOWN-COMPANY": {
+      "date": "2026-12-10",
+      "content_sha256": "9cc808e52cdc95221339ecbbbbd027a129770aa1aed9f85a63783259bb17b0df"
+    },
+    "R-AAPL-1": {
+      "date": "2026-12-10",
+      "content_sha256": "27c97818353f5ead019e835338827ba16355c68b4e900d35cc623ae35218b5ce"
+    },
+    "R-AAPL-1-PL": {
+      "date": "2026-12-10",
+      "content_sha256": "cd55b7417835089bfee0bd764ffe52801417bb3be53a72ca76010c4a37eb2b34"
+    },
+    "R-AAPL-2": {
+      "date": "2026-12-10",
+      "content_sha256": "95c7a9e75501ca5aacc98f96423e6745c9c65da8161290ccfd0fc42cb0b42990"
+    },
+    "R-AAPL-3": {
+      "date": "2026-12-10",
+      "content_sha256": "b19fa4facae7aa60701d393c69d6b8c862e3d650ac6cf8b74c472210408c0414"
+    },
+    "R-CROX-1": {
+      "date": "2026-12-10",
+      "content_sha256": "b9b456792794caa547f9df6de69a5c6785b3e5284b0a90d3bb1500d8cf335306"
+    },
+    "R-CROX-2": {
+      "date": "2026-12-10",
+      "content_sha256": "c06e33fc0ce845f6185da2ed7b21302bb60899c18b33c49974edc534ead2ecba"
+    },
+    "R-CROX-2-PL": {
+      "date": "2026-12-10",
+      "content_sha256": "02256a15c6ed4abc39a1feacb1bff9cd7455288e9ec56eaf48495b02c8697a5a"
+    },
+    "R-CROX-3": {
+      "date": "2026-12-10",
+      "content_sha256": "55784a2fb2e381b3c820b8313081a355f04c85e32e9b9ef59baeea5d343898de"
+    },
+    "R-DAKT-1": {
+      "date": "2026-12-10",
+      "content_sha256": "faef6153e7861438ad5b7b0d537a989622d1100193922ee5526c9a422961154c"
+    },
+    "R-DAKT-1-PL": {
+      "date": "2026-12-10",
+      "content_sha256": "ad678822545546031043676a0b3a6f9e2d80d87595094c35e35ae8f5095fff71"
+    },
+    "R-DAKT-2": {
+      "date": "2026-12-10",
+      "content_sha256": "ea8dac9909ed1998c1288bd74b28449c87d44df609e7d7b16822d02770c90195"
+    },
+    "R-FF-1": {
+      "date": "2026-12-10",
+      "content_sha256": "422be7f9696f1cbf9b8b1f8a79f605f94a4b6aaa19c61fb1e8ef226ea85478dd"
+    },
+    "R-FF-1-PL": {
+      "date": "2026-12-10",
+      "content_sha256": "f4f6838f6aa757cd8148e97ee4525591f237686a2ae18077f820547c95f8ce97"
+    },
+    "R-FF-2": {
+      "date": "2026-12-10",
+      "content_sha256": "1bf303fcffbc25fa099fb15005cb01bffba11dd76e667a29c019539613873163"
+    },
+    "R-FF-3": {
+      "date": "2026-12-10",
+      "content_sha256": "7ea1c1e0ff21ac35106399f9b63f95664d33b025b2e71a89d0350191686da5b5"
+    },
+    "R-GTY-1": {
+      "date": "2026-12-10",
+      "content_sha256": "5d46eee35b45b5bb121368b05b97d718b91866b2ea58a227f1073ae22eefba70"
+    },
+    "R-GTY-1-PL": {
+      "date": "2026-12-10",
+      "content_sha256": "295c4d2d1c58a8bcce7cbf4fa64e67bf95c1a43dd35316c665bd6312b8f64798"
+    },
+    "R-GTY-2": {
+      "date": "2026-12-10",
+      "content_sha256": "576d6f63058208f34f7215cec630d8269cdbdf129cbd315201df0ac9a13ff801"
+    },
+    "R-KLIC-1": {
+      "date": "2026-12-10",
+      "content_sha256": "f3fb0f1df1e39b0e0669b991166e7ef625f04313938dd011501bc70f4c5bd3ff"
+    },
+    "R-KLIC-2": {
+      "date": "2026-12-10",
+      "content_sha256": "0b4e54112310b1044c75f3eb3b56b7c14700ecbee63dbd27e1631f2da6bb6caa"
+    },
+    "R-KLIC-2-PL": {
+      "date": "2026-12-10",
+      "content_sha256": "01227687bcd2132a05d6c00a44938865f9bceac43c69185cac984b44b4471e31"
+    },
+    "R-KLIC-3": {
+      "date": "2026-12-10",
+      "content_sha256": "d81d1501a1e74dd983e1544154c8bb88525574c2a194d6ee82a2fcf84ae5b5a4"
+    },
+    "R-KOSS-1": {
+      "date": "2026-12-10",
+      "content_sha256": "6bb5197a9e5a838f8bd3dd23af474d4aa6bdfb95f968c643c2ff0b5b3b5f73c6"
+    },
+    "R-KOSS-2": {
+      "date": "2026-12-10",
+      "content_sha256": "47723915a31af425a5e1d7a5fa7986d6cd920e3a18962d1e745b6c756d912da4"
+    },
+    "R-KOSS-2-PL": {
+      "date": "2026-12-10",
+      "content_sha256": "32ff704629a6cc4b851589836eef2e31e97cae440fab9f8a7ab5e2d5229371b2"
+    },
+    "R-KOSS-3": {
+      "date": "2026-12-10",
+      "content_sha256": "539ecc3d0140493bc23b0b00e9aa7a91548e229f5d5b9c8f6ab1910f8a98bdd1"
+    },
+    "R-KSEZ-1": {
+      "date": "2026-12-10",
+      "content_sha256": "0bd35d1f178d3cd5af8c34877517cb6fc70486f13d30003862cdfa4fe71993ac"
+    },
+    "R-KSEZ-2": {
+      "date": "2026-12-10",
+      "content_sha256": "9a4e59dc5e34bcece17b35f1b23b109349d83cea2862407654bb1312f0e899f7"
+    },
+    "R-KSEZ-2-PL": {
+      "date": "2026-12-10",
+      "content_sha256": "ef7cddfe06bcb1e8585bfbf2f1236c7c5ab5eb0df22676bf62d1be318e853bdd"
+    },
+    "R-MCBS-1": {
+      "date": "2026-12-10",
+      "content_sha256": "da8851263a7c12158cc15e86001fe9c35b396db908cb8c7a845867a222e12df2"
+    },
+    "R-MCBS-1-PL": {
+      "date": "2026-12-10",
+      "content_sha256": "30f480ec0e31ddf601ce1240d4841df3ea711038d3258e07c919bace07e53849"
+    },
+    "R-MCBS-2": {
+      "date": "2026-12-10",
+      "content_sha256": "22e2c9c7f9593465fc4928395380b13074b8b9dd65abb97c1c63e2bebd704aaa"
+    },
+    "R-MCBS-3": {
+      "date": "2026-12-10",
+      "content_sha256": "1c0ce2b87f3f27bfe2c75f4bf1f0a5ffae5cd842f6a9b6ee2fbb48c723282120"
+    },
+    "R-MMM-1": {
+      "date": "2026-12-13",
+      "content_sha256": "b2c8890f53ab9d656af11707ed71bca1a726d25e171e868cd285068665bc9dae"
+    },
+    "R-MMM-2": {
+      "date": "2026-12-10",
+      "content_sha256": "3308717aa86183bebac5c377bf810e6f45fb46e5323361b304eac0cc4ffd835e"
+    },
+    "R-ODC-1": {
+      "date": "2026-12-13",
+      "content_sha256": "c2a60f85596d1f1d873aabc92a0ad83985e1f6341674f4d7668985a0735de04e"
+    },
+    "R-ODC-1-PL": {
+      "date": "2026-12-13",
+      "content_sha256": "27f5132a72cb85386894321fca8b6b4b40cadf8c62c1c421f0a330f46757e666"
+    },
+    "R-ODC-2": {
+      "date": "2026-12-13",
+      "content_sha256": "2c8421f384687fd10e98b1f0c013bf3b760a1164445848a0051dbdc51637dc03"
+    },
+    "R-ODC-3": {
+      "date": "2026-12-10",
+      "content_sha256": "f28b04483a05b11059e06c877810c6b5010b3d1df02dfe9e220cca5e3ba179d5"
+    },
+    "R-RGR-1": {
+      "date": "2026-12-10",
+      "content_sha256": "435f826cbaceb87cbd64d98bcddbb1c0d6175b8d1cdb188154d6dba10d3b8b5a"
+    },
+    "R-RGR-1-PL": {
+      "date": "2026-12-10",
+      "content_sha256": "946ccbceecba199e1e8935867ed9e423da1b4d5aacdb479ce656531eecfd50b4"
+    },
+    "R-RGR-2": {
+      "date": "2026-12-10",
+      "content_sha256": "603afb62e06114519d8f1f07e149724d55f581359f599e47021e157043a46d1f"
+    },
+    "R-SSD-1": {
+      "date": "2026-12-10",
+      "content_sha256": "2eb908bd3522c3f5899aaf6fc97f20b10184ecf5dcafadd12194c733d3ac4c31"
+    },
+    "R-SSD-2": {
+      "date": "2026-12-10",
+      "content_sha256": "74da8c65fd18d80381250b8621e846af94fce1cbded80d72286991189c4667d4"
+    }
+  }
+}

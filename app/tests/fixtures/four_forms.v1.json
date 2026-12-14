@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "description": "Sanitized authored fixtures, not actual SEC evidence. Expected text manually specified from the complete input body, including non-selected items and table cells.",
+  "cases": [
+    {
+      "name": "annual_long_all_items_and_difficult_table",
+      "metadata": {"accession": "0000000001-25-000001", "form": "10-K", "source_url": "https://example.invalid/annual.htm", "bundle_id": "sample-annual"},
+      "source": "<!doctype html><html><head><title>not body text</title><style>.x {color:red}</style></head><body><h1>Annual report</h1><p>Cover statement &amp; period.</p><h2>PART I</h2><h3>ITEM 1. Business</h3><p>We manufacture sensors for industrial customers. Our products are sold in several markets, and our service teams maintain equipment for customers throughout each reporting year.</p><h3>ITEM 2. Properties</h3><p>Factory ownership remains outside selected risk and management sections.</p><table><caption>Property commitments</caption><tr><th rowspan='2'>Facility</th><th colspan='2'>Payments</th></tr><tr><th>Current</th><th>Later</th></tr><tr><td>North <b>plant</b></td><td>12</td><td>24</td></tr><tr><td>South plant<table><tr><td>Annex</td><td>3</td></tr></table></td><td>5</td><td>7</td></tr></table><p>All facilities remain available. We retain the original measurement basis and explain that lease commitments are payable under terms negotiated before the period end. No paragraph at the tail of this report should disappear.</p><h2>PART IV</h2><h3>ITEM 15. Exhibits and Financial Statement Schedules</h3><p>The primary document exhibit list is retained; separately filed exhibit attachments are not acquired.</p><h3>Signatures</h3><p>Signed by the authorized officer. END OF ANNUAL REPORT.</p><script>not filing prose</script></body></html>",
+      "expected_text": "Annual report\nCover statement & period.\nPART I\nITEM 1. Business\nWe manufacture sensors for industrial customers. Our products are sold in several markets, and our service teams maintain equipment for customers throughout each reporting year.\nITEM 2. Properties\nFactory ownership remains outside selected risk and management sections.\nProperty commitments\nFacility\tPayments\nCurrent\tLater\nNorth plant\t12\t24\nSouth plant\nAnnex\t3\n5\t7\nAll facilities remain available. We retain the original measurement basis and explain that lease commitments are payable under terms negotiated before the period end. No paragraph at the tail of this report should disappear.\nPART IV\nITEM 15. Exhibits and Financial Statement Schedules\nThe primary document exhibit list is retained; separately filed exhibit attachments are not acquired.\nSignatures\nSigned by the authorized officer. END OF ANNUAL REPORT.",
+      "expected_headings": ["Annual report", "PART I", "ITEM 1. Business", "ITEM 2. Properties", "PART IV", "ITEM 15. Exhibits and Financial Statement Schedules", "Signatures"],
+      "expected_items": [null, null, "1", "2", null, "15", null],
+      "expected_parts": [null, "I", "I", "I", "IV", "IV", "IV"]
+    },
+    {
+      "name": "annual_amendment_short_overlap",
+      "metadata": {"accession": "0000000001-25-000002", "form_type": "10-K/A", "source_url": "https://example.invalid/annual-a.htm", "amendment_of": "0000000001-25-000001", "bundle_id": "sample-annual"},
+      "source": "<html><body><p>Amendment changes the property payment only.</p><h2>ITEM 2. Properties</h2><table><tr><th>Facility</th><th>Current</th></tr><tr><td>North plant</td><td><ix:nonFraction name='Payment'>14</ix:nonFraction></td></tr></table><p>Other annual disclosures remain unchanged.</p><ix:hidden>non-rendered XBRL duplicate 999</ix:hidden></body></html>",
+      "expected_text": "Amendment changes the property payment only.\nITEM 2. Properties\nFacility\tCurrent\nNorth plant\t14\nOther annual disclosures remain unchanged.",
+      "expected_headings": ["Preamble", "ITEM 2. Properties"],
+      "expected_items": [null, "2"],
+      "expected_parts": [null, null]
+    },
+    {
+      "name": "quarterly_long_plain_text_tail",
+      "metadata": {"accession": "0000000002-26-000003", "form": "10-Q", "source_url": "https://example.invalid/quarter.txt"},
+      "source": "QUARTERLY REPORT\n\nPART I\nITEM 1. Financial Statements\nRevenue 120; expenses 80; income 40.\nOur quarterly accounts retain detail about the timing of revenue, the cash settlement of receivables, the timing of inventory purchases, the financing of working capital, and the measurement of expected credit losses.\nITEM 4. Controls and Procedures\nManagement completed the controls assessment and found no material change. This section must survive even though it is outside the selected business, risk and management discussion sections.\nPART II\nITEM 6. Exhibits\nExhibit register in primary document.\nSIGNATURES\nEND OF QUARTERLY REPORT.\n",
+      "expected_text": "QUARTERLY REPORT\nPART I\nITEM 1. Financial Statements\nRevenue 120; expenses 80; income 40.\nOur quarterly accounts retain detail about the timing of revenue, the cash settlement of receivables, the timing of inventory purchases, the financing of working capital, and the measurement of expected credit losses.\nITEM 4. Controls and Procedures\nManagement completed the controls assessment and found no material change. This section must survive even though it is outside the selected business, risk and management discussion sections.\nPART II\nITEM 6. Exhibits\nExhibit register in primary document.\nSIGNATURES\nEND OF QUARTERLY REPORT.",
+      "expected_headings": ["Preamble", "PART I", "ITEM 1. Financial Statements", "ITEM 4. Controls and Procedures", "PART II", "ITEM 6. Exhibits"],
+      "expected_items": [null, null, "1", "4", null, "6"],
+      "expected_parts": [null, "I", "I", "I", "II", "II"]
+    },
+    {
+      "name": "quarterly_amendment_short_inline_headings",
+      "metadata": {"accession": "0000000002-26-000004", "form_type": "10-Q/A", "source_url": "https://example.invalid/quarter-a.htm", "amendment_of": "0000000002-26-000003"},
+      "source": "<html><body><div><b>PART I</b></div><div><b>ITEM 4. Controls and Procedures</b></div><p>Corrected controls conclusion: a material weakness exists.</p><div>Supplemental &lt;review&gt; after &#49; quarter.</div><p>Amended signature.</p></body></html>",
+      "expected_text": "PART I\nITEM 4. Controls and Procedures\nCorrected controls conclusion: a material weakness exists.\nSupplemental <review> after 1 quarter.\nAmended signature.",
+      "expected_headings": ["PART I", "ITEM 4. Controls and Procedures"],
+      "expected_items": [null, "4"],
+      "expected_parts": ["I", "I"]
+    }
+  ]
+}

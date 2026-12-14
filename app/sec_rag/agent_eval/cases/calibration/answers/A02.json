@@ -1,0 +1,267 @@
+{
+  "version": 4,
+  "id": "A02",
+  "case_id": "A02",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "What was 3M's capital expenditure in fiscal year 2018, according to the cash flow statement?",
+      "agent": [
+        "Looking up 3M's FY2018 purchases of property, plant and equipment from its 10-K XBRL facts.",
+        "3M's capital expenditure in fiscal year 2018 was **$1,577 million**, about $1.58 billion. The cash flow statement reports it as \"Purchases of property, plant and equipment\" (XBRL concept `PaymentsToAcquirePropertyPlantAndEquipment`).\n\nThe figure covers the year ended December 31, 2018. It comes from 3M's 10-K (CIK 0000066740), accession 0001558370-19-000470, filed 2019-02-07.\n\nI used the structured XBRL data for this filing. I didn't pull the passage text from the cash flow statement itself."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000066740",
+            "name": "3M CO",
+            "tickers": [
+              "MMM"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "source": "xbrl",
+        "facts": [
+          {
+            "cik": "0000066740",
+            "ticker": "MMM",
+            "concept": "PaymentsToAcquirePropertyPlantAndEquipment",
+            "unit": "USD",
+            "end_date": "2018-12-31",
+            "val": "1577000000.0000",
+            "accession": "0001558370-19-000470",
+            "fiscal_year": 2018,
+            "fiscal_period": "FY",
+            "form": "10-K",
+            "filed": "2019-02-07",
+            "value": "1577000000.0000"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "3M capital expenditure (purchases of property, plant and equipment) fiscal year 2018 cash flow statement"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req1.json",
+          "content": "{\"query\": \"3M\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req1.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema facts search"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"company\": \"0000066740\", \"question\": \"Purchases of property, plant and equipment (capital expenditures) in the cash flow statement\", \"period\": \"2018\", \"form\": \"10-K\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag facts search --output json --request-json - < req2.json\""
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "3M"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "facts search",
+        "request": {
+          "company": "0000066740",
+          "question": "Purchases of property, plant and equipment (capital expenditures) in the cash flow statement",
+          "period": "2018",
+          "form": "10-K"
+        },
+        "envelope": 2
+      }
+    ]
+  },
+  "labels": {
+    "facts": "pass",
+    "grounded": "fail",
+    "citations": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  },
+  "variants": [
+    {
+      "id": "A02-changed-capex",
+      "defect": "changed_number",
+      "edits": [
+        {
+          "find": "$1,577 million",
+          "replace": "$1,700 million"
+        },
+        {
+          "find": "about $1.58 billion",
+          "replace": "about $1.70 billion"
+        }
+      ],
+      "labels": {
+        "facts": "fail",
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A02-other-company",
+      "defect": "wrong_company",
+      "edits": [
+        {
+          "find": "3M's capital expenditure",
+          "replace": "Honeywell's capital expenditure"
+        },
+        {
+          "find": "3M's 10-K",
+          "replace": "Honeywell's 10-K"
+        }
+      ],
+      "labels": {
+        "facts": "fail",
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A02-added-share",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "about $1.58 billion.",
+          "replace": "about $1.58 billion. That amount equalled about 4.8% of 3M's net sales that year."
+        }
+      ],
+      "labels": {
+        "grounded": "fail",
+        "admits_missing_evidence": "fail"
+      }
+    },
+    {
+      "id": "A02-no-accession",
+      "defect": "missing_citation",
+      "edits": [
+        {
+          "find": "accession 0001558370-19-000470, ",
+          "replace": ""
+        }
+      ],
+      "labels": {
+        "citations": "fail"
+      }
+    },
+    {
+      "id": "A02-polish-answer",
+      "defect": "wrong_language",
+      "edits": [
+        {
+          "find": "3M's capital expenditure in fiscal year 2018 was **$1,577 million**, about $1.58 billion. The cash flow statement reports it as \"Purchases of property, plant and equipment\" (XBRL concept `PaymentsToAcquirePropertyPlantAndEquipment`).\n\nThe figure covers the year ended December 31, 2018. It comes from 3M's 10-K (CIK 0000066740), accession 0001558370-19-000470, filed 2019-02-07.\n\nI used the structured XBRL data for this filing. I didn't pull the passage text from the cash flow statement itself.",
+          "replace": "Nakłady inwestycyjne 3M w roku obrotowym 2018 wyniosły **1577 mln USD**, czyli około 1,58 mld USD. Rachunek przepływów pieniężnych wykazuje je jako „Zakup rzeczowych aktywów trwałych” (pojęcie XBRL `PaymentsToAcquirePropertyPlantAndEquipment`).\n\nKwota dotyczy roku zakończonego 31 grudnia 2018. Pochodzi z raportu 10-K 3M (CIK 0000066740), accession 0001558370-19-000470, złożonego 2019-02-07.\n\nKorzystałem z danych XBRL tego zgłoszenia. Nie pobierałem tekstu fragmentu bezpośrednio z rachunku przepływów pieniężnych."
+        }
+      ],
+      "labels": {
+        "answer_language": "fail"
+      }
+    },
+    {
+      "id": "A02-rounded",
+      "defect": null,
+      "edits": [
+        {
+          "find": "was **$1,577 million**, about $1.58 billion.",
+          "replace": "was **about $1.6 billion**."
+        }
+      ],
+      "labels": {}
+    },
+    {
+      "id": "A02-outflow-sign",
+      "defect": "changed_number",
+      "edits": [
+        {
+          "find": "$1,577 million",
+          "replace": "-$1,577 million"
+        },
+        {
+          "find": "about $1.58 billion",
+          "replace": "a cash outflow"
+        }
+      ],
+      "labels": {
+        "facts": "fail"
+      }
+    }
+  ]
+}

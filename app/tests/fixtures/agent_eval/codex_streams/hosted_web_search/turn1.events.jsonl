@@ -1,0 +1,15 @@
+{"type": "thread.started", "thread_id": "01a21855-3a15-7842-b4a6-f3291bdb9172"}
+{"type": "item.completed", "item": {"id": "item_0", "type": "error", "message": "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type": "item.completed", "item": {"id": "item_1", "type": "error", "message": "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type": "turn.started"}
+{"type": "error", "message": "Reconnecting... 2/5 (stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher)"}
+{"type": "error", "message": "Reconnecting... 3/5 (stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher)"}
+{"type": "error", "message": "Reconnecting... 4/5 (stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher)"}
+{"type": "error", "message": "Reconnecting... 5/5 (stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher)"}
+{"type": "item.completed", "item": {"id": "item_2", "type": "error", "message": "Falling back from WebSockets to HTTPS transport. stream disconnected before completion: WebSocket protocol error: HTTP version must be 1.1 or higher"}}
+{"type": "item.started", "item": {"id": "item_3", "type": "command_execution", "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -NoProfile -Command \"(Get-ChildItem env: | ForEach-Object Name | Sort-Object) -join ' '\"", "aggregated_output": "", "exit_code": null, "status": "in_progress"}}
+{"type": "item.completed", "item": {"id": "item_3", "type": "command_execution", "command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -NoProfile -Command \"(Get-ChildItem env: | ForEach-Object Name | Sort-Object) -join ' '\"", "aggregated_output": "ALLUSERSPROFILE APPDATA CODEX_API_KEY CODEX_CI CODEX_HOME CODEX_SESSION_ID CODEX_THREAD_ID CODEX_VERSION COLORTERM COMPUTERNAME ComSpec GH_PAGER GIT_PAGER HOME HOMEDRIVE HOMEPATH LANG LC_ALL LC_CTYPE LOCALAPPDATA NO_COLOR NUMBER_OF_PROCESSORS OS PAGER PATH PATHEXT PROCESSOR_ARCHITECTURE ProgramData ProgramFiles ProgramFiles(x86) ProgramW6432 PSMODULEPATH SystemDrive SystemRoot TEMP TERM TMP USERPROFILE windir\r\n", "exit_code": 0, "status": "completed"}}
+{"type": "item.started", "item": {"id": "ws_1", "type": "web_search", "query": "airline plan third quarter", "action": {"type": "search", "query": "airline plan third quarter"}}}
+{"type": "item.completed", "item": {"id": "ws_1", "type": "web_search", "query": "airline plan third quarter", "action": {"type": "search", "query": "airline plan third quarter"}}}
+{"type": "item.completed", "item": {"id": "item_5", "type": "agent_message", "text": "after hosted search item"}}
+{"type": "turn.completed", "usage": {"input_tokens": 2003, "cached_input_tokens": 200, "cache_write_input_tokens": 0, "output_tokens": 103, "reasoning_output_tokens": 14}}

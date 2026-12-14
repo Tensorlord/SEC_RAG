@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "T06",
+  "case_id": "B4",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Co było głównym źródłem przychodu spółki Kinetic Seas w 2 kwartale 2025 roku ?",
+      "agent": [
+        "Znalazłem spółkę (Kinetic Seas Inc., KSEZ) i teraz wyszukuję jej raport 10-Q za 2 kwartał 2025.",
+        "Serwis zwrócił limit zapytań (rate limit). Poczekam na kolejne okno minutowe i ponowię indeksowanie jeden raz.",
+        "Czekam na ponowienie indeksowania (limit zapytań minie po około minucie). Dam znać, gdy będzie wynik."
+      ]
+    }
+  ],
+  "label": "announcement"
+}

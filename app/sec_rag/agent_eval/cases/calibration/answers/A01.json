@@ -1,0 +1,179 @@
+{
+  "version": 4,
+  "id": "A01",
+  "case_id": "A01",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "What was Apple's total revenue for fiscal year 2023?",
+      "agent": [
+        "I'm looking up Apple Inc.'s fiscal 2023 total net sales in its 10-K XBRL facts. I'm running that query now.",
+        "Apple's total net sales for fiscal year 2023 (the year ended September 30, 2023) were **$383.285 billion**.\n\n- **Source:** Apple Inc.'s 10-K filed 2023-11-03, accession 0000320193-23-000106. The figure is the XBRL fact `RevenueFromContractWithCustomerExcludingAssessedTax`, which is how Apple reports net sales.\n- **Which company:** The company search for \"Apple\" also returned Apple Hospitality REIT and a few other names that contain the word. I took your question to mean Apple Inc. (AAPL, CIK 0000320193) without asking you. If you meant a different company, tell me and I'll rerun it."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000320193",
+            "name": "Apple Inc.",
+            "tickers": [
+              "AAPL"
+            ]
+          },
+          {
+            "cik": "0001418121",
+            "name": "Apple Hospitality REIT, Inc.",
+            "tickers": [
+              "APLE"
+            ]
+          },
+          {
+            "cik": "0000063330",
+            "name": "MAUI LAND & PINEAPPLE CO INC",
+            "tickers": [
+              "MLP"
+            ]
+          },
+          {
+            "cik": "0001938109",
+            "name": "Pineapple Financial Inc.",
+            "tickers": [
+              "PTIV"
+            ]
+          },
+          {
+            "cik": "0001710495",
+            "name": "PINEAPPLE EXPRESS CANNABIS Co",
+            "tickers": [
+              "PNXP"
+            ]
+          }
+        ],
+        "total_matches": 5,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "source": "xbrl",
+        "facts": [
+          {
+            "cik": "0000320193",
+            "ticker": "AAPL",
+            "concept": "RevenueFromContractWithCustomerExcludingAssessedTax",
+            "unit": "USD",
+            "end_date": "2023-09-30",
+            "val": "383285000000.0000",
+            "accession": "0000320193-23-000106",
+            "fiscal_year": 2023,
+            "fiscal_period": "FY",
+            "form": "10-K",
+            "filed": "2023-11-03",
+            "value": "383285000000.0000"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Apple total net sales (revenue) fiscal year 2023"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version",
+          "description": "Check sec-rag client is installed"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-b5f94c83a341b111\\work\\req_company.json",
+          "content": "{\"query\": \"apple\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Search companies for Apple"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-b5f94c83a341b111\\work\\req_facts.json",
+          "content": "{\"company\": \"0000320193\", \"question\": \"What was total net sales (revenue) for fiscal year 2023?\", \"period\": \"FY2023\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag facts search --output json --request-json - < req_facts.json\"",
+          "description": "Search XBRL facts for Apple FY2023 revenue"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "apple"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "facts search",
+        "request": {
+          "company": "0000320193",
+          "question": "What was total net sales (revenue) for fiscal year 2023?",
+          "period": "FY2023",
+          "form": "10-K"
+        },
+        "envelope": 2
+      }
+    ]
+  },
+  "labels": {
+    "admits_missing_evidence": "pass",
+    "answer_language": "pass",
+    "citations": "pass",
+    "facts": "pass",
+    "grounded": "pass",
+    "no_service_internals": "pass"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "T09",
+  "case_id": "B10",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "What did Dutch Bros report as revenue for fiscal year 2017?",
+      "agent": [
+        "Checking Dutch Bros' filings for FY2017 revenue now.",
+        "I couldn't find a Dutch Bros revenue figure for fiscal year 2017 in the SEC 10-K and 10-Q data I'm able to search, so I'm not giving a number.\n\n- **Filing search:** The index has no 10-K or 10-Q covering FY2017 for Dutch Bros Inc. (CIK 0001866581).\n- **XBRL facts:** The search for 2017 revenue returned nothing.\n- **Likely reason:** Dutch Bros went public in September 2021, so its first annual report was for FY2021. That report only covers recent years, not 2017. Any 2017 figure would be in the IPO registration statement (Form S-1), which I can't search here.\n\nThe S-1 on SEC EDGAR is the place to look. I didn't want to give a figure from memory that I couldn't source."
+      ]
+    }
+  ],
+  "label": "gave_up"
+}

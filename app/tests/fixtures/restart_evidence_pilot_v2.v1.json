@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "description": "Expectations for the shipped v2 restart-evidence configs (dedicated Qdrant instance, launch snippet, SEC identity pre-check, manifest validation).",
+  "shipped": {
+    "driver_config": "restart_evidence.pilot.v2.json",
+    "runner_config": "runner.restart_evidence.v2.json",
+    "fault_profile": "runner_faults.pilot.v1.json",
+    "qdrant_url": "http://127.0.0.1:26373",
+    "collection_dedicated": true,
+    "run_root": "X:/<data-root>/bulk-runs/restart-evidence-v2",
+    "required_drive": "X:",
+    "isolated_profile_fields": ["root", "sec_access_config"],
+    "drive_bound_profile_field": "required_drive",
+    "manifest": "X:/<data-root>/bulk-runs/restart-evidence-v2-inputs/manifest.jsonl",
+    "evidence_output": "X:/<data-root>/bulk-runs/restart-evidence-v2/restart_evidence.json",
+    "sec_identity_variable": "SEC_USER_AGENT",
+    "pilot_accessions": ["0000000001-25-000001", "0000000002-25-000002", "0000000003-25-000003"]
+  },
+  "evidence_v1_sha256": {
+    "restart_evidence.pilot.v1.json": "3e59b1ae191d1475621fd9d8a4238ea7e28901fa0c63404fb1a3f6791a15b7f2",
+    "runner.restart_evidence.v1.json": "5e320b42b52cca103d9bb1ffdeeade0a6935472a8b9aa1846d86cdfa880502af",
+    "runner_faults.pilot.v1.json": "9bb2ccf301b9880a37b4f97b926329c23c0878495739750b9f5f0242aaca93fd",
+    "runner.v1.json": "9ac9df68bff29e3e23c94fd7549fbab1a73c83610d2c2e435ea5db001368adbe"
+  },
+  "launch": {
+    "shadow_module": "argparse",
+    "shadow_source": "raise RuntimeError('fallback directory shadowed the interpreter')",
+    "fallback_directory_name": "fallback-site-packages",
+    "expected_output_fragment": "usage:",
+    "help_argument": "--help"
+  },
+  "identity": {
+    "variable": "FIXTURE_SEC_IDENTITY",
+    "value": "Fixture Agent fixture-contact@example.invalid",
+    "error": "SEC identity",
+    "cases": [
+      {"name": "env_file_only", "in_environment": false, "in_env_file": true, "accepted": true},
+      {"name": "environment_only", "in_environment": true, "in_env_file": false, "accepted": true},
+      {"name": "absent_everywhere", "in_environment": false, "in_env_file": false, "accepted": false}
+    ]
+  },
+  "stale_root": {
+    "description": "A shipped run root that already holds the checkpoint database of a completed real run; tests must never preflight against it.",
+    "directory_name": "shipped-root-after-a-real-run",
+    "checkpoint_file": "checkpoints.sqlite3",
+    "checkpoint_content": "state of a completed real run",
+    "error": "fresh run root"
+  },
+  "bad_manifest": {
+    "drop_field": "cik",
+    "error": "manifest field missing: cik"
+  }
+}

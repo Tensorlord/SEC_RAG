@@ -1,0 +1,391 @@
+{
+  "schema_version": 1,
+  "description": "Hermetic scenario for the restart evidence driver over the real runner CLI with fake adapters.",
+  "runner_profile_additions": {
+    "resolved_config_filename": "run-config.json",
+    "sec_access_config": "sec_access.v1.json",
+    "retry_seconds": [
+      0,
+      0,
+      0
+    ],
+    "max_accessions": 2,
+    "embed_batch_size": 1,
+    "embedding_token_counter": null,
+    "telemetry": {
+      "schema_version": 1,
+      "max_reason_chars": 120,
+      "record_memory": true
+    }
+  },
+  "manifest_variant": "mixed_accessions",
+  "fault_profile": {
+    "schema_version": 1,
+    "marker_directory": "fault-markers",
+    "hold_poll_seconds": 0.2,
+    "hold_timeout_seconds": 120,
+    "faults": [
+      {
+        "name": "during_download_write",
+        "boundary": "raw_written",
+        "accession_ordinal": 0,
+        "occurrence": 1,
+        "action": "exit",
+        "exit_code": 77
+      },
+      {
+        "name": "after_download",
+        "boundary": "downloaded",
+        "accession_ordinal": 0,
+        "occurrence": 1,
+        "action": "hold",
+        "exit_code": 78
+      },
+      {
+        "name": "after_parse",
+        "boundary": "parsed",
+        "accession_ordinal": 0,
+        "occurrence": 1,
+        "action": "exit",
+        "exit_code": 77
+      },
+      {
+        "name": "during_embedding",
+        "boundary": "embed_batch",
+        "accession_ordinal": 0,
+        "occurrence": 1,
+        "action": "hold",
+        "exit_code": 78
+      },
+      {
+        "name": "after_partial_upsert",
+        "boundary": "upsert_batch",
+        "accession_ordinal": 0,
+        "occurrence": 1,
+        "action": "exit",
+        "exit_code": 77
+      },
+      {
+        "name": "after_upsert_before_readiness",
+        "boundary": "upserted",
+        "accession_ordinal": 0,
+        "occurrence": 1,
+        "action": "hold",
+        "exit_code": 78
+      },
+      {
+        "name": "before_ready_second_accession",
+        "boundary": "verified",
+        "accession_ordinal": 1,
+        "occurrence": 1,
+        "action": "exit",
+        "exit_code": 77
+      },
+      {
+        "name": "never_reached",
+        "boundary": "embed_batch",
+        "accession_ordinal": 0,
+        "occurrence": 99,
+        "action": "exit",
+        "exit_code": 77
+      }
+    ]
+  },
+  "driver": {
+    "schema_version": 1,
+    "name": "hermetic-restart-evidence-v1",
+    "commands": {
+      "runner": [
+        "{python}",
+        "{helper}",
+        "{case_file}",
+        "{action}",
+        "--config",
+        "{runner_config}",
+        "--manifest",
+        "{manifest}"
+      ],
+      "report": [
+        "{python}",
+        "{helper}",
+        "{case_file}",
+        "report",
+        "--config",
+        "{runner_config}",
+        "--output",
+        "{report_output}",
+        "--table-output",
+        "{table_output}"
+      ]
+    },
+    "fault_arguments": [
+      "--fault-profile",
+      "{fault_profile}",
+      "--fault",
+      "{fault}"
+    ],
+    "log_directory": "driver-logs",
+    "report_output": "report.json",
+    "table_output": "stage-table.json",
+    "fault_wait_timeout_seconds": 120,
+    "resume_timeout_seconds": 120,
+    "poll_seconds": 0.1,
+    "allow_existing_root": false,
+    "idempotent_rerun": true,
+    "expected": {
+      "all_ready": true
+    },
+    "qdrant": {
+      "url": null,
+      "timeout_seconds": 5,
+      "scroll_page_size": 1,
+      "collection_dedicated": true
+    },
+    "boundary_interrupts_stage": {
+      "raw_written": "pending",
+      "downloaded": null,
+      "parsed_written": "downloaded",
+      "parsed": null,
+      "embed_batch": "parsed",
+      "embedded_written": "parsed",
+      "embedded": null,
+      "upsert_batch": "embedded",
+      "upserted": null,
+      "verified": "upserted",
+      "ready": null
+    },
+    "sequence": [
+      {
+        "fault": "during_download_write",
+        "expect": {
+          "stage": [
+            "pending"
+          ],
+          "points": "none",
+          "readiness_unresolved": true
+        }
+      },
+      {
+        "fault": "after_download",
+        "expect": {
+          "stage": [
+            "downloaded"
+          ],
+          "points": "none",
+          "readiness_unresolved": true
+        }
+      },
+      {
+        "fault": "after_parse",
+        "expect": {
+          "stage": [
+            "parsed"
+          ],
+          "points": "none",
+          "readiness_unresolved": true
+        }
+      },
+      {
+        "fault": "during_embedding",
+        "expect": {
+          "stage": [
+            "parsed"
+          ],
+          "points": "none",
+          "readiness_unresolved": true
+        }
+      },
+      {
+        "fault": "after_partial_upsert",
+        "expect": {
+          "stage": [
+            "embedded"
+          ],
+          "points": "partial",
+          "readiness_unresolved": true
+        }
+      },
+      {
+        "fault": "after_upsert_before_readiness",
+        "expect": {
+          "stage": [
+            "upserted"
+          ],
+          "points": "all",
+          "readiness_unresolved": true
+        }
+      },
+      {
+        "fault": "before_ready_second_accession",
+        "expect": {
+          "stage": [
+            "upserted"
+          ],
+          "points": "all",
+          "readiness_unresolved": true
+        }
+      }
+    ],
+    "process_exit_wait_seconds": 10
+  },
+  "expected": {
+    "total_points": 4,
+    "launches": 10,
+    "interrupted_attempts": {
+      "0000000001-25-000001": {
+        "pending": 1,
+        "parsed": 1,
+        "embedded": 1
+      },
+      "0000000002-25-000002": {
+        "upserted": 1
+      }
+    },
+    "crashed_sessions": 7,
+    "downloads": 3,
+    "step_markers": [
+      "during_download_write",
+      "after_download",
+      "after_parse",
+      "during_embedding",
+      "after_partial_upsert",
+      "after_upsert_before_readiness",
+      "before_ready_second_accession"
+    ],
+    "externally_killed": [
+      "after_download",
+      "during_embedding",
+      "after_upsert_before_readiness"
+    ]
+  },
+  "negative_sequence": [
+    {
+      "fault": "after_download",
+      "expect": {
+        "stage": [
+          "downloaded"
+        ],
+        "points": "none",
+        "readiness_unresolved": true
+      }
+    },
+    {
+      "fault": "after_partial_upsert",
+      "expect": {
+        "stage": [
+          "embedded"
+        ],
+        "points": "partial",
+        "readiness_unresolved": true
+      }
+    }
+  ],
+  "unfired_sequence": [
+    {
+      "fault": "never_reached",
+      "expect": {
+        "stage": [
+          "parsed"
+        ],
+        "points": "none"
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "duplicate_live_point",
+      "mutation": "duplicate_first_id",
+      "failing_check_prefix": "qdrant_no_duplicate_ids"
+    },
+    {
+      "name": "missing_live_point",
+      "mutation": "drop_first_point",
+      "failing_check_prefix": "qdrant_exact_ids"
+    }
+  ],
+  "unfired_expected": {
+    "aborted_at_fault": "never_reached",
+    "failing_check": "fault_fired[never_reached]"
+  },
+  "existing_root": {
+    "expected_error": "fresh run root"
+  },
+  "attempt_budget": {
+    "sequence": [
+      {
+        "fault": "during_download_write",
+        "expect": {
+          "stage": [
+            "pending"
+          ],
+          "points": "none"
+        }
+      },
+      {
+        "fault": "after_download",
+        "expect": {
+          "stage": [
+            "downloaded"
+          ],
+          "points": "none"
+        }
+      }
+    ],
+    "profile_patch": {
+      "max_attempts": 1
+    },
+    "expected_error": "exhaust the attempt budget"
+  },
+  "reader_case": {
+    "collection": "evidence_reader_fixture",
+    "vector_size": 2,
+    "page_size": 1,
+    "points": [
+      {
+        "id": "00000000-0000-5000-8000-000000000001",
+        "accession": "0000000001-25-000001",
+        "chunk_id": "c1"
+      },
+      {
+        "id": "00000000-0000-5000-8000-000000000002",
+        "accession": "0000000001-25-000001",
+        "chunk_id": "c2"
+      },
+      {
+        "id": "00000000-0000-5000-8000-000000000003",
+        "accession": "0000000002-25-000002",
+        "chunk_id": "c3"
+      }
+    ],
+    "index_fingerprint": "reader-fixture-fingerprint",
+    "expected_ids": {
+      "0000000001-25-000001": [
+        "00000000-0000-5000-8000-000000000001",
+        "00000000-0000-5000-8000-000000000002"
+      ],
+      "0000000002-25-000002": [
+        "00000000-0000-5000-8000-000000000003"
+      ]
+    },
+    "expected_total": 3,
+    "missing_collection": "evidence_reader_missing"
+  },
+  "pilot_driver_config": "restart_evidence.pilot.v1.json",
+  "pilot_accessions": [
+    "0000000001-25-000001",
+    "0000000002-25-000002",
+    "0000000003-25-000003"
+  ],
+  "pilot_profile_expected": {
+    "embed_batch_size": "embedding_config",
+    "required_drive": "X:"
+  },
+  "process_tree": {
+    "idle_seconds": 120,
+    "gone_within_seconds": 15
+  },
+  "stale_marker": {
+    "fault": "after_download",
+    "expected_error": "stale fault marker"
+  }
+}

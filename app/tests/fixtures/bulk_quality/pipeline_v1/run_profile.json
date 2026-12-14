@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "profile_id": "synthetic-fixture-quality-run-v1",
+  "evidence_kind": "synthetic_test_only",
+  "stage_index": 0,
+  "protocol": "../../../../config/bulk/quality_protocol.v2.json",
+  "corpus_manifest": {
+    "path": "frozen_corpus/corpus_manifest.json",
+    "sha256": "a26306e78a81d5d65eebd4af2b6c7db945cb227ab1b42346a465468bd4ea9a18"
+  },
+  "review_packet": {
+    "path": "review_packet.json",
+    "sha256": "559abf8f427792c78ccfa90da2a9890e5fed14ae88c55ade5bff5a3627028510"
+  },
+  "review_catalog": {
+    "path": "review_catalog.json",
+    "sha256": "ffb26eaad3ba1299afe2ec566a4a1add1a759e432eafd891f550e01a6f703b0a"
+  },
+  "corpus_adapter": {
+    "cluster_id_fields": [
+      "cik",
+      "report_period"
+    ],
+    "cluster_id_separator": "/",
+    "table_cell_separator": "\t",
+    "non_sampled_size_rule": "long_if_at_least_smallest_sampled_long_of_same_form",
+    "required_source_url_prefix": "https://www.sec.gov/Archives/"
+  },
+  "output_root": null,
+  "candidates": [
+    {
+      "name": "fake-harrier",
+      "kind": "local",
+      "config": "local_fake_harrier.json",
+      "expected_fingerprint_sha256": "f4e44ddc1ef3753a5975fdd2425febc62dc3205f44c429b3e28cb353eeb9b474"
+    },
+    {
+      "name": "fake-e5",
+      "kind": "local",
+      "config": "local_fake_e5.json",
+      "expected_fingerprint_sha256": "dfa7f6a9068a0976faf525ef9fd736a318422c6a1ec9526d1be449e89745832d"
+    }
+  ],
+  "baseline": {
+    "name": "baseline",
+    "kind": "openai"
+  },
+  "hybrid": {
+    "implementation": "sec_rag.index.vector_store.hybrid_search",
+    "qdrant_url": "http://synthetic-in-memory-fixture:6333",
+    "collection_prefix": "secrag_quality_fixture_",
+    "filters": {},
+    "vector_source": "persisted_frozen_vectors"
+  },
+  "local_python": null
+}

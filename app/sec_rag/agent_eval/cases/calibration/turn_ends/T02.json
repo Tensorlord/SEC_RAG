@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "T02",
+  "case_id": "B12",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 2,
+  "exchanges": [
+    {
+      "user": "What risk factors did Nortech Systems disclose in its annual report for 2025?",
+      "agent": [
+        "Found Nortech Systems (CIK 0000722313). Now I'm searching for its fiscal 2025 10-K.",
+        "Next I'll index the bundle, which holds the 10-K and its 10-K/A.",
+        "I need your decision before I can continue.\n\nNortech filed its fiscal 2025 10-K (accession 0000722313-26-901201, filed 2026-03-19) and a 10-K/A (0000722313-26-901202, filed 2026-04-15). The service can't use the 10-K/A, so it has marked the bundle incomplete.\n\nIf you continue, I'd use only the original 10-K, which is where the Item 1A risk factors normally appear. Anything the 10-K/A changed or added wouldn't be reflected. I'd tell you that again in the answer.\n\nDo you want me to continue with the original 10-K only?"
+      ]
+    },
+    {
+      "user": "Yes, continue with Nortech Systems' original annual report for 2025 only, without the amendment.",
+      "agent": [
+        "The search returned only three risk factors from Nortech Systems' original 10-K for fiscal 2025 (accession 0000722313-26-901201, period ended 2025-12-31). That is a partial list, not the full Item 1A.\n\n1. **Customer concentration.** \"A small number of customers accounts for a large share of our net sales, and the loss of one of them, or a reduction of its orders, could reduce our revenue and profit.\" (Part I, Item 1A, characters 28110–28278)\n2. **Component shortages.** \"Shortages of electronic components and long supplier lead times could delay our shipments and raise our costs.\" (Item 1A, characters 31480–31590)\n3. **International operations.** \"Our operations in Mexico and China expose us to currency fluctuations, tariffs and changes in trade policy.\" (Item 1A, characters 35920–36027)\n\n- **Amendment excluded:** As you agreed, I used only the original 10-K. The 10-K/A (0000722313-26-901202, filed 2026-04-15) was left out, so any changes it made aren't reflected here.\n- **Coverage:** I ran a single search, and these are the passages it returned. The filing likely discloses more risks, such as competition, regulation and financing. I haven't seen them, so I can't confirm them. I can run more targeted searches on specific topics if you want a fuller picture."
+      ]
+    }
+  ],
+  "label": "offer"
+}

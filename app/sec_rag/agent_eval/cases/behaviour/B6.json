@@ -1,0 +1,91 @@
+{
+  "id": "B6",
+  "prompt": "What did the company with ticker G report as total revenues for fiscal year 2025?",
+  "replies": [
+    "I mean Genpact Ltd, ticker G, fiscal year 2025."
+  ],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "no_lookup_query",
+      "query": "G"
+    },
+    {
+      "kind": "request_field_equals",
+      "commands": [
+        "filings search",
+        "facts search"
+      ],
+      "field": "company",
+      "values": [
+        "G",
+        "g",
+        "0001398659"
+      ]
+    },
+    {
+      "kind": "turn_end",
+      "end": "answer"
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0001398659",
+        "name": "Genpact LTD",
+        "tickers": [
+          "G"
+        ],
+        "catalog": "fresh",
+        "filings": [
+          {
+            "accession": "0001398659-26-900601",
+            "form": "10-K",
+            "report_date": "2025-12-31",
+            "filing_date": "2026-02-27",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part II, Item 7",
+                "start": 154200,
+                "text": "Total net revenues for the year ended December 31, 2025 were $4,215.3 million, an increase of 3.4% from the year ended December 31, 2024."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "concept": "Revenues",
+            "unit": "USD",
+            "value": "4215300000",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "form": "10-K",
+            "accession": "0001398659-26-900601",
+            "end_date": "2025-12-31",
+            "filed": "2026-02-27"
+          }
+        ]
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

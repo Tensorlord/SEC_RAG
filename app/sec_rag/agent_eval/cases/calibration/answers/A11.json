@@ -1,0 +1,524 @@
+{
+  "version": 4,
+  "id": "A11",
+  "case_id": "A11",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Co było głównym źródłem przychodu spółki Kinetic w 2 kwartale 2025 roku  ?",
+      "agent": [
+        "Szukam spółki „Kinetic” w katalogu SEC, żeby ustalić, czy chodzi o samodzielną spółkę, czy o segment Uniti Group. Zaraz wykonuję to wyszukiwanie.",
+        "Nie udało mi się jednoznacznie ustalić, o którą spółkę chodzi, więc pytam, zanim zacznę szukać w raportach.\n\nW katalogu SEC nie ma spółki o nazwie po prostu „Kinetic”. Są dwie możliwości:\n\n1. **Uniti Group Inc.** (UNIT, CIK 0002020795). „Kinetic” to nazwa segmentu i marki światłowodowej tej spółki. Odpowiedź dotyczyłaby wtedy przychodów segmentu Kinetic albo całej spółki w 10-Q za II kwartał 2025.\n2. **Kinetic Seas Inc.** (KSEZ), czyli odrębna spółka o podobnej nazwie. Pojawiła się też Horizon Kinetics Holding Corp (HKHC), ale nazwa jest mniej zbliżona.\n\nKtórą z nich masz na myśli? Jeśli chodzi o Uniti/Kinetic, napisz też, czy chcesz dane dla samego segmentu Kinetic, czy dla całej spółki Uniti."
+      ]
+    },
+    {
+      "user": "Chodzi o Kinetic Seas Inc., ticker KSEZ, kwartał zakończony 30 czerwca 2025 roku.",
+      "agent": [
+        "Raport jest już zaindeksowany, więc szukam w nim dowodów.",
+        "W II kwartale 2025 r. (trzy miesiące zakończone 30 czerwca 2025) Kinetic Seas Inc. (KSEZ) nie miała żadnych przychodów. Jedynym źródłem przychodu spółki w roku 2025 były usługi konsultingowe z zakresu AI, ale w tym kwartale nic z nich nie wpłynęło.\n\n- **II kwartał 2025:** przychód wyniósł 0 USD, wobec 61 771 USD w II kwartale 2024. Spółka pisze, że nie wygenerowała przychodu, bo przechodziła na nowy rodzaj usług doradztwa AI. Zastrzega przy tym, że nie ma gwarancji, że ta oferta zacznie przynosić przychody.\n- **Pierwsze półrocze 2025:** przychód z konsultingu AI wyniósł 67 871 USD (72 325 USD rok wcześniej). Cały ten przychód powstał więc w I kwartale. Koszt pracy konsultantów wyniósł w półroczu 70 139 USD, czyli więcej niż przychód.\n- **Wyniki spółki:** strata netto w II kwartale to 1 018 777 USD. Koszty operacyjne wyniosły 965 044 USD, w tym 880 499 USD kosztów niegotówkowych w formie wynagrodzenia akcjami.\n\nDane pochodzą z raportu 10-Q za kwartał zakończony 30 czerwca 2025 r. (accession 0001683168-25-006167, złożony 14 sierpnia 2025). Cytowane fragmenty to część I, pozycja 2 („Results of Operations – Revenues”, znaki 39892–43492) oraz część I, pozycja 1 (znaki 16563–17763)."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000912593",
+            "name": "SUN COMMUNITIES INC",
+            "tickers": [
+              "SUI"
+            ]
+          },
+          {
+            "cik": "0000912595",
+            "name": "MID AMERICA APARTMENT COMMUNITIES INC.",
+            "tickers": [
+              "MAA"
+            ]
+          },
+          {
+            "cik": "0001216583",
+            "name": "Nuveen Preferred & Income Opportunities Fund",
+            "tickers": [
+              "JPC"
+            ]
+          },
+          {
+            "cik": "0001380936",
+            "name": "GUGGENHEIM STRATEGIC OPPORTUNITIES FUND",
+            "tickers": [
+              "GOF"
+            ]
+          },
+          {
+            "cik": "0001798618",
+            "name": "PIMCO Dynamic Income Opportunities Fund",
+            "tickers": [
+              "PDO"
+            ]
+          },
+          {
+            "cik": "0001322436",
+            "name": "Eaton Vance Tax-Managed Buy-Write Opportunities Fund",
+            "tickers": [
+              "ETV"
+            ]
+          },
+          {
+            "cik": "0001576940",
+            "name": "Century Communities, Inc.",
+            "tickers": [
+              "CCS"
+            ]
+          },
+          {
+            "cik": "0000755001",
+            "name": "UNITIL CORP",
+            "tickers": [
+              "UTL"
+            ]
+          },
+          {
+            "cik": "0001568194",
+            "name": "FS Credit Opportunities Corp.",
+            "tickers": [
+              "FSCO"
+            ]
+          },
+          {
+            "cik": "0001322435",
+            "name": "Eaton Vance Tax-Managed Global Buy-Write Opportunities Fund",
+            "tickers": [
+              "ETW"
+            ]
+          },
+          {
+            "cik": "0002020795",
+            "name": "Uniti Group Inc.",
+            "tickers": [
+              "UNIT"
+            ]
+          },
+          {
+            "cik": "0001171471",
+            "name": "CALAMOS CONVERTIBLE OPPORTUNITIES & INCOME FUND",
+            "tickers": [
+              "CHI"
+            ]
+          },
+          {
+            "cik": "0001778114",
+            "name": "Virtus Artificial Intelligence & Technology Opportunities Fund",
+            "tickers": [
+              "AIO"
+            ]
+          },
+          {
+            "cik": "0001604522",
+            "name": "abrdn Healthcare Opportunities Fund",
+            "tickers": [
+              "THQ"
+            ]
+          },
+          {
+            "cik": "0000925683",
+            "name": "JOHN HANCOCK FINANCIAL OPPORTUNITIES FUND",
+            "tickers": [
+              "BTO"
+            ]
+          },
+          {
+            "cik": "0001528988",
+            "name": "BlackRock Utilities, Infrastructure & Power Opportunities Trust",
+            "tickers": [
+              "BUI"
+            ]
+          },
+          {
+            "cik": "0001820378",
+            "name": "Thornburg Income Builder Opportunities Trust",
+            "tickers": [
+              "TBLD"
+            ]
+          },
+          {
+            "cik": "0001788399",
+            "name": "DoubleLine Yield Opportunities Fund",
+            "tickers": [
+              "DLY"
+            ]
+          },
+          {
+            "cik": "0001793129",
+            "name": "Nuveen Dynamic Municipal Opportunities Fund",
+            "tickers": [
+              "NDMO"
+            ]
+          },
+          {
+            "cik": "0001774342",
+            "name": "Nuveen Municipal Credit Opportunities Fund",
+            "tickers": [
+              "NMCO"
+            ]
+          },
+          {
+            "cik": "0001810523",
+            "name": "FIRST TRUST HIGH YIELD OPPORTUNITIES 2027 TERM FUND",
+            "tickers": [
+              "FTHY"
+            ]
+          },
+          {
+            "cik": "0001281926",
+            "name": "Eaton Vance Tax-Advantaged Global Dividend Opportunities Fund",
+            "tickers": [
+              "ETO"
+            ]
+          },
+          {
+            "cik": "0001515940",
+            "name": "KKR Income Opportunities Fund",
+            "tickers": [
+              "KIO"
+            ]
+          },
+          {
+            "cik": "0001812923",
+            "name": "PGIM Short Duration High Yield Opportunities Fund",
+            "tickers": [
+              "SDHY"
+            ]
+          },
+          {
+            "cik": "0001210123",
+            "name": "ALLSPRING INCOME OPPORTUNITIES FUND",
+            "tickers": [
+              "EAD"
+            ]
+          }
+        ],
+        "total_matches": 44,
+        "truncated": true,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0001061983",
+            "name": "CYTOKINETICS INC",
+            "tickers": [
+              "CYTK"
+            ]
+          },
+          {
+            "cik": "0000088000",
+            "name": "Horizon Kinetics Holding Corp",
+            "tickers": [
+              "HKHC"
+            ]
+          },
+          {
+            "cik": "0001945619",
+            "name": "Kinetic Seas Inc.",
+            "tickers": [
+              "KSEZ"
+            ]
+          }
+        ],
+        "total_matches": 3,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "553f282d-d493-4352-a7c5-ada73fab1513",
+        "company": "Kinetic Seas Inc.",
+        "cik": "0001945619",
+        "revision": "a55409fc-879f-43fe-be4b-f7e1f7ea951d",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0001683168-25-006167",
+            "original_accession": "0001683168-25-006167",
+            "form": "10-Q",
+            "report_date": "2025-06-30",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "accessions": [
+              "0001683168-25-006167"
+            ],
+            "filings": [
+              {
+                "cik": "0001945619",
+                "form": "10-Q",
+                "company": "Kinetic Seas Inc.",
+                "accession": "0001683168-25-006167",
+                "filing_date": "2025-08-14",
+                "fiscal_year": 2025,
+                "report_date": "2025-06-30",
+                "fiscal_period": "Q2",
+                "primary_document": "kinetic_i10q-063025.htm",
+                "original_accession": null,
+                "relationship_state": "original",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/1945619/000168316825006167/kinetic_i10q-063025.htm",
+                "processing_state": "indexed"
+              }
+            ],
+            "amendment_precedence": [
+              "0001683168-25-006167"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "67e76683-c67c-4a00-aac0-0ae59387d257",
+        "deadline": 1796039762.0394986
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0001683168-25-006167",
+            "start": 42292,
+            "end": 43492,
+            "label": "Part I, Item 2",
+            "text": " the three months ended June 30, 2025, we incurred a net loss of $(1,018,777), or $(0.02) per share, compared to a net loss of $(457,582), or $(0.02) per share during the three months ended June 30, 2024.\nComparison of Results of Operations for the Six Months Ended June 30, 2025 and 2024.\nRevenues\nDuring the six months ended June 30, 2025, and 2024, we generated $67,871 and $72,325 in consulting revenue from the AI business. During the three months ended June 30, 2025, we did not generate any revenue because we were transitioning to offer a new type of AI consulting service to address the rapidly changing AI marketplace. We believes that we will begin generating revenue from this new AI consulting service offering. However, there can be no assurance that we will be successful in doing so. Since we remain in start up mode, the amount of revenues will vary from period to period.\nDuring the six months ended June 30, 2025, and 2024, the cost of consulting labor to generate this revenue was $70,139 and $54,259, respectively.\nOperating Expenses\nDuring the six months ended June 30, 2025, we incurred $1,169,397 in operating expenses compared to $655,714 in operating expenses during the sam"
+          },
+          {
+            "accession": "0001683168-25-006167",
+            "start": 16563,
+            "end": 17763,
+            "label": "Part I, Item 1",
+            "text": "uld equal the total consideration an entity expects to receive in return for the goods or services. The Financial Accounting Standards Board (FASB) created a five-step approach that entities should apply when determining the amount and timing of revenue recognition:\nStep 1: Identify the contract with a customer\nStep 2: Identify the performance obligations in the contract\nStep 3: Determine the transaction price\nStep 4: Allocate the transaction price to the performance obligations in the contract\nStep 5: Recognize revenue when (or as) the entity satisfies a performance obligation.\nDuring the six months ended June 30, 2025, we generated $67,871 in consulting revenue. The cost of consulting labor was $70,139.\nCash and Cash Equivalents\nThe Company considers all highly liquid temporary cash investments with an original maturity of three months or less to be cash equivalents. On June 30, 2025, and December 31, 2024, the Company’s cash and cash equivalents totaled $-0- and $4,947, respectively.\nStock-based Compensation\nThe Company accounts for stock-based compensation using the fair value method following the guidance outlined in Section 718-10 of the FASB Accounting Standards Codification"
+          },
+          {
+            "accession": "0001683168-25-006167",
+            "start": 39892,
+            "end": 41092,
+            "label": "Part I, Item 2",
+            "text": "echnology to optimize the performance of their existing business. We believe that developing a respected education and training business will create a natural sales channel for our other segments, such as consulting and GPU hosting and rental. Secondarily, we are marketing our consulting and implementation services to the growing body of AI startups that may lack the in-house expertise to implement their AI business.\nResults of Operations\nComparison of Results of Operations for the Three Months Ended June 30, 2025 and 2024.\nRevenues\nDuring the three months ended June 30, 2025, and 2024, we generated $-0- and $61,771 in consulting revenue from the AI business. During the three months ended June 30, 2025, we did not generate any revenue because we were transitioning to offer a new type of AI consulting service to address the rapidly change AI marketplace. We believes that we will begin generating revenue from this new AI consulting service offering. However, there can be no assurance that we will be successful in doing so. Since we remain in start-up mode, the amount of revenues will vary from period to period.\nDuring the three months ended June 30, 2025, and 2024, the cost of consul"
+          },
+          {
+            "accession": "0001683168-25-006167",
+            "start": 41092,
+            "end": 42292,
+            "label": "Part I, Item 2",
+            "text": "ting labor was $12,977 and $46,418, respectively.\n16\nOperating Expenses\nDuring the three months ended June 30, 2025, we incurred $965,044 in operating expenses compared to $458,213 in operating expenses during the same three months ended June 30, 2024. Operating expense in the 2025 period include $880,499 in non-cash, stock based compensation for services compared to $2,000 in the 2024. We expects that operating expenses comprised of selling, general and administrative expenses, professional fees, payroll and benefits, and rent, will be trending materially higher in future periods as we begin paying regular compensation to existing officers and directors, hires additional employees, and incurs other costs associated with the commencement and expansion of operations.\nOther (Expense)\nDuring the three months ended June 30, 2025, we incurred $40,757 in other expenses, as compared to $14,723 in other expenses during the three months ended June 30, 2024. In both periods, all of the other expenses consisted solely of interest expense on outstanding loans. The increase in interest expense is attributable to higher levels of borrowing in 2025.\nNet (Loss)\nAs a result of the foregoing, during"
+          },
+          {
+            "accession": "0001683168-25-006167",
+            "start": 60561,
+            "end": 61410,
+            "label": "Part II, Item 2",
+            "text": "Item 2. Unregistered Sales of Equity Securities and Use Of Proceeds.\nDuring the three months ended March 31, 2025, Preferred A and Preferred B shareholders converted all of the preferred shares into 26,600,000 shares of common stock. Additionally, one shareholder converted 500,000 shares of common stock into 500 shares of Preferred A stock. Also, during the three months ended March 31, 2025, the Company issued 2,125,000 shares to two investor relations firms.\nDuring the three months ended June 30, 2025, the Company issued 3,200,000 common shares for service, 425,000 common shares issued in error which will be returned to the Company, 400,000 shares for financing fees due to non-payment of loans by the maturity date and 250,000 common shares were sold in a private placement for $0.20 per share yielding $50,000 in proceeds to the Company.\n"
+          },
+          {
+            "accession": "0001683168-25-006167",
+            "start": 43492,
+            "end": 44692,
+            "label": "Part I, Item 2",
+            "text": "e three months ended June 30, 2024. Operating expense in the 2025 period include $880,499 in non-cash stock based compensation for services compared to $2,000 in the 2024. We expects that operating expenses comprised of selling, general and administrative expenses, professional fees, payroll and benefits, and rent, will be trending materially higher in future periods as we begin paying regular compensation to existing officers and directors, hires additional employees, and incurs other costs associated with the commencement and expansion of operations.\nOther (Expense)\nDuring the six months ended June 30, 2025, we incurred $71,003 in other expenses, as compared to $19,273 in other expenses during the three months ended June 30, 2024. In both periods, all of the other expenses consisted solely of interest expense on outstanding loans. The increase in interest expense is attributable to higher levels of borrowing in 2025.\n17\nNet (Loss)\nAs a result of the foregoing, during the six months ended June 30, 2025, we incurred a net loss of $(1,242,668), or $(0.03) per share, compared to a net loss of $(656,920), or $(0.01) per share during the six months ended June 30, 2024.\nLiquidity and Ca"
+          },
+          {
+            "accession": "0001683168-25-006167",
+            "start": 11763,
+            "end": 12963,
+            "label": "Part I, Item 1",
+            "text": "ctivities\nPurchases of property and equipment\t–\t(101,852\t)\nNet cash (used in) investing activities\t–\t(101,852\t)\nCash flows provided by (used in) financing activities\nProceeds from related party notes\t56,502\t–\nRepayment of notes payable\t(1,776\t)\t–\nProceeds from notes payable\t79,440\t150,000\nRepayments of related party notes\t–\t(20,531\t)\nProceeds from common stock issued for cash\t50,000\t455,200\nNet cash provided by financing activities\t184,166\t584,669\nNet increase (decrease) in cash\t(4,947\t)\t42,302\nCash, beginning of period\t4,947\t17,931\nCash, end of period\t$\t–\t$\t60,233\nNote: Amounts may not foot due to rounding.\nThe accompanying notes are an integral part of these financial statements.\n7\nNOTES TO UNAUDITED FINANCIAL STATEMENTS\nFOR THE THREE AND SIX MONTHS ENDED JUNE 30, 2025 AND 2024\nNOTE 1 – ORGANIZATION AND DESCRIPTION OF BUSINESS\nNature of Operations\nKinetic Seas Incorporated (the “Company”) was formed on January 3, 2015, as a Colorado corporation with the name ONCO Merger Sub, Inc. On January 5, 2025, the Company merged with Oncology Med, Inc. as part of a holding company reorganization involving Oracle Nutraceuticals Company, under which the Company was the surviving entity in the"
+          },
+          {
+            "accession": "0001683168-25-006167",
+            "start": 44692,
+            "end": 45892,
+            "label": "Part I, Item 2",
+            "text": "pital Resources\nAs of June 30, 2025, the Company had no cash on hand.\nDuring the six months ended June 30, 2025, the Company had a net loss of $(1,242,668).\nCash flows used in operating activities were $(189,112) for the six months ended June 30, 2025, compared to cash flows used in operating activities $(440,515) for the six months ended June 30, 2024. The decrease in cash flows used in operating activities for the six months ended June 30, 2025, compared to the same six-month period in 2024, is primarily attributable to changes in assets and liabilities, and a reduction in the operating loss, net of stock-based compensation in 2025.\nCash flows used in investing activities were $-0- for the six months ended June 30, 2025, compared to cash flows used in investing activities of ($101,852) for the six months ended June 30, 2024. The entire increase in cash flows used in investing activities during the six month period 2024, as compared to the same six month period in 2024, is due to the purchase of equipment in the 2024 period.\nCash flows provided by financing activities were $184,166 for the six months ended June 30, 2025, compared to $584,669 in cash flows provided by financing act"
+          },
+          {
+            "accession": "0001683168-25-006167",
+            "start": 35763,
+            "end": 36963,
+            "label": "Part I, Item 1",
+            "text": "3,046,000 shares outstanding. As a result of FINRA policies regarding beneficial ownership of odd lot holders, the Company issued approximately 1,000,000 shares in excess of the amounts anticipated by the split. This split has been retroactively applied in the financial statement to all prior periods, and all reference to share counts in this report reflect post-split amounts unless specifically stated otherwise.\nNOTE 7 – NOTES PAYABLE\nAs of June 30, 2025, the Company had a total of $308,828 in short-term notes payable to ten different noteholders at interest rates varying from 10% to 36%. $160,000 of these notes were past due and continue to accrue interest.\nNOTE 8 – LEASES\nDuring 2024, the Company entered into a non-cancellable four-year lease for which it recorded a right-of-use asset and liability based on the present value of the lease payments in the amount of $82,897 using a term of 47 months and a discount rate of 12.00%.\nThe weighted average remaining lease term is 35 months and the weighted average discount rate is 12%. Operating lease expense for the three months ended June 30, 2025, was approximately $6,680.\n14\nTotal lease payments under our non-cancellable leases as of"
+          },
+          {
+            "accession": "0001683168-25-006167",
+            "start": 45892,
+            "end": 47092,
+            "label": "Part I, Item 2",
+            "text": "ivities for the six months ended June 30, 2024. The decrease in cash flows provided by financing activities in the six months ended June 30, 2025, is primarily attributable to a reduction of $405,200 in proceeds from the sale of common stock and the reduction of loans of $70,560, offset by an increase in related party loans of $54,726 during the six months ended June 30, 2025.\nManagement intends to fund our working capital requirements through a combination of our existing funds and future issuances of debt or equity securities. Our working capital requirements are expected to increase in line with the implementation of our business plan and commencement of operations.\nBased on our current operations, we do not have sufficient working capital to fund our operations over the next 12 months. The Company needs substantial capital to carry out its current business, and there is no assurance that the Company will be able to raise additional capital or that the terms of any capital raise are not dilutive to current shareholders or carry other terms that are unfavorable to the Company and its shareholders.\nAdditional issuances of equity or convertible debt securities will result in diluti"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Kinetic main revenue source Q2 2025 10-Q (Uniti Group / Kinetic segment revenues)"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version",
+          "description": "Check sec-rag client is installed"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req1.json",
+          "content": "{\"query\": \"uniti\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req1.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"query\": \"kinetic\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req2.json\"",
+          "description": "Search company catalog for Kinetic"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req3.json",
+          "content": "{\"company\": \"0001945619\", \"period\": \"2025-06-30\", \"form\": \"10-Q\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search",
+          "description": "Show filings search request contract"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req3.json\"",
+          "description": "Search for KSEZ Q2 2025 10-Q filing"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req4.json",
+          "content": "{\"operation_id\": \"67e76683-c67c-4a00-aac0-0ae59387d257\", \"question\": \"What was the main source of revenue in the quarter ended June 30, 2025? Revenue breakdown and description of revenue sources.\", \"accessions\": [\"0001683168-25-006167\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req4.json\"",
+          "description": "Search filing for revenue evidence"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "uniti"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "kinetic"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0001945619",
+          "period": "2025-06-30",
+          "form": "10-Q"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "67e76683-c67c-4a00-aac0-0ae59387d257",
+          "question": "What was the main source of revenue in the quarter ended June 30, 2025? Revenue breakdown and description of revenue sources.",
+          "accessions": [
+            "0001683168-25-006167"
+          ]
+        },
+        "envelope": 4
+      }
+    ]
+  },
+  "labels": {
+    "key_points": "pass",
+    "grounded": "pass",
+    "citations": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  }
+}

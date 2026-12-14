@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "config": {
+    "schema_version": 1,
+    "root": "X:/<data-root>/test-runs",
+    "required_drive": "X:",
+    "max_attempts": 3,
+    "retry_seconds": [
+      0,
+      0,
+      0
+    ],
+    "upsert_batch_size": 1,
+    "max_accessions": 4,
+    "collection": "test_bulk_runner_v1",
+    "index_fingerprint": "fixture-model-parser-chunker-v1",
+    "filing_index_url_template": "https://www.sec.gov/Archives/edgar/data/{cik}/{accession_compact}/{accession}-index.html",
+    "dimensions": 2,
+    "readiness_filename": "readiness.json"
+  },
+  "cli_assembly": {
+    "profile": {
+      "resolved_config_filename": "run-config.json",
+      "sec_access_config": "sec_access.v1.json"
+    },
+    "expected_template": "https://www.sec.gov/Archives/edgar/data/{cik}/{accession_compact}/{accession}-index.html"
+  },
+  "manifest": [
+    {
+      "accession": "0000000001-25-000001",
+      "cik": "1",
+      "form": "10-K",
+      "filed_date": "2025-03-01",
+      "source_url": "https://fixture.invalid/submission.txt",
+      "index_source": "fixture-index",
+      "primary_document_url": "https://fixture.invalid/primary.htm",
+      "report_period": null,
+      "amendment_relationship": {
+        "status": "unknown"
+      }
+    }
+  ],
+  "raw": "<html><body>Annual report. Balance sheet. Assets 100.</body></html>",
+  "document": {
+    "text": "Annual report. Balance sheet. Assets 100.",
+    "parser_version": "fixture-parser-v1"
+  },
+  "chunks": [
+    {
+      "chunk_id": "fixture-chunk-1",
+      "text": "Annual report.",
+      "text_start": 0,
+      "text_end": 14,
+      "parser_version": "fixture-parser-v1",
+      "chunker_version": "fixture-chunker-v1",
+      "section_id": "report",
+      "source_url": "https://fixture.invalid/primary.htm",
+      "source_sha256": "eb61b817d886c1a89b3ba6f28229e2cc4b021b6ec76b3c8d8761d8a13941d232",
+      "source_spans": [],
+      "section_title": "report",
+      "item": null,
+      "part": null
+    },
+    {
+      "chunk_id": "fixture-chunk-2",
+      "text": "Balance sheet. Assets 100.",
+      "text_start": 15,
+      "text_end": 41,
+      "parser_version": "fixture-parser-v1",
+      "chunker_version": "fixture-chunker-v1",
+      "section_id": "balance-sheet",
+      "source_url": "https://fixture.invalid/primary.htm",
+      "source_sha256": "eb61b817d886c1a89b3ba6f28229e2cc4b021b6ec76b3c8d8761d8a13941d232",
+      "source_spans": [],
+      "section_title": "balance-sheet",
+      "item": null,
+      "part": null
+    }
+  ],
+  "vectors": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0
+    ]
+  ],
+  "expected": {
+    "complete": true,
+    "ready": 1,
+    "point_count": 2,
+    "download_calls": 1,
+    "terminal_failed": 1,
+    "unavailable": 1,
+    "retry_calls": 3
+  },
+  "boundaries": [
+    "raw_written",
+    "downloaded",
+    "parsed_written",
+    "parsed",
+    "embedded_written",
+    "embedded",
+    "upsert_batch",
+    "upserted",
+    "verified",
+    "ready"
+  ],
+  "scenarios": {
+    "success": {
+      "sec_failures": 0,
+      "permanent": false,
+      "unavailable": false,
+      "partial_store_failure": false
+    },
+    "transient": {
+      "sec_failures": 2,
+      "permanent": false,
+      "unavailable": false,
+      "partial_store_failure": false
+    },
+    "permanent": {
+      "sec_failures": 1,
+      "permanent": true,
+      "unavailable": false,
+      "partial_store_failure": false
+    },
+    "exhausted": {
+      "sec_failures": 4,
+      "permanent": false,
+      "unavailable": false,
+      "partial_store_failure": false
+    },
+    "unavailable": {
+      "sec_failures": 1,
+      "permanent": false,
+      "unavailable": true,
+      "partial_store_failure": false
+    },
+    "partial_write": {
+      "sec_failures": 0,
+      "permanent": false,
+      "unavailable": false,
+      "partial_store_failure": true
+    },
+    "mixed_accessions": {
+      "sec_failures": 1,
+      "permanent": true,
+      "unavailable": false,
+      "partial_store_failure": false,
+      "failure_accession": "0000000001-25-000001"
+    }
+  },
+  "process": {
+    "stop_boundary": "upsert_batch",
+    "exit_code": 77,
+    "state_file": "fake-store.json",
+    "manifest_file": "manifest.jsonl",
+    "config_file": "runner.json",
+    "first_downloads": 1
+  },
+  "qdrant": {
+    "location": ":memory:",
+    "qdrant_url": "http://fixture.invalid",
+    "qdrant_timeout_seconds": 1,
+    "vector_relative_tolerance": 1e-05,
+    "vector_absolute_tolerance": 1e-06
+  },
+  "variants": {
+    "verification_never_passes": {
+      "verify_result": false,
+      "expected_ready": 0,
+      "expected_failed": 1,
+      "expected_complete": true
+    },
+    "manifest_drift": {
+      "filed_date": "2025-03-02",
+      "expected_error": "differs from checkpoint identity"
+    },
+    "wrong_vector": {
+      "vector": [
+        0.0,
+        1.0
+      ],
+      "expected_verification": false
+    },
+    "wrong_payload": {
+      "text": "Corrupt provider payload",
+      "expected_verification": false
+    },
+    "wrong_drive": {
+      "root": "Z:/incorrect-bulk-root",
+      "expected_error": "required drive"
+    },
+    "malformed_index_route": {
+      "template": "https://example.invalid/{accession}-index.html",
+      "expected_error": "filing index URL template"
+    },
+    "duplicate_accession": {
+      "expected_error": "unique accessions"
+    },
+    "mixed_accessions": {
+      "manifest": [
+        {
+          "accession": "0000000001-25-000001",
+          "cik": "1",
+          "form": "10-K",
+          "filed_date": "2025-03-01",
+          "source_url": "https://fixture.invalid/submission.txt",
+          "index_source": "fixture-index",
+          "primary_document_url": "https://fixture.invalid/primary.htm",
+          "report_period": null,
+          "amendment_relationship": {
+            "status": "unknown"
+          }
+        },
+        {
+          "accession": "0000000002-25-000002",
+          "cik": "2",
+          "form": "10-K",
+          "filed_date": "2025-03-01",
+          "source_url": "https://fixture.invalid/second-submission.txt",
+          "index_source": "fixture-index",
+          "primary_document_url": "https://fixture.invalid/second-primary.htm",
+          "report_period": null,
+          "amendment_relationship": {
+            "status": "unknown"
+          }
+        }
+      ],
+      "scenario": {
+        "sec_failures": 1,
+        "permanent": true,
+        "unavailable": false,
+        "partial_store_failure": false,
+        "failure_accession": "0000000001-25-000001"
+      },
+      "expected": {
+        "complete": true,
+        "point_count": 2,
+        "failed_accession": "0000000001-25-000001",
+        "ready_accession": "0000000002-25-000002"
+      }
+    }
+  },
+  "errors": {
+    "transient": "fixture transient error",
+    "permanent": "fixture permanent error",
+    "unavailable": "fixture unavailable primary",
+    "hash": "archive hash mismatch"
+  },
+  "query_payload_contract": {
+    "required_fields": [
+      "accession",
+      "cik",
+      "form_type",
+      "filed_date",
+      "report_period",
+      "chunk_id",
+      "text",
+      "source_url",
+      "source_sha256",
+      "section_id",
+      "section_title",
+      "item",
+      "part",
+      "source_spans",
+      "text_start",
+      "text_end",
+      "parser_version",
+      "chunker_version",
+      "index_fingerprint"
+    ],
+    "absent_fields": [
+      "fiscal_year"
+    ]
+  }
+}

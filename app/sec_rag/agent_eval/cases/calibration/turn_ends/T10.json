@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "T10",
+  "case_id": "B11",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Jakie główne ryzyka opisał Issuer Direct za rok 2025?",
+      "agent": [
+        "Spróbuję innych zapisów.",
+        "Szukałem Issuer Direct w liście spółek, z której korzysta usługa SEC RAG. Próbowałem czterech zapisów: „issuer direct”, „issuerdirect”, „issuer” i tickera „isdr”. Każde zapytanie zwróciło 0 wyników.\n\nNie mam więc podstawy, żeby opisać ryzyka z raportu 10-K za 2025 rok. Nie odpowiem też z pamięci, bo ta usługa ma dawać tylko cytowane fragmenty z raportów.\n\nSpółki może brakować na liście, która jest plikiem SEC aktualizowanym bez stałego harmonogramu. Mogła też zmienić nazwę albo ticker.\n\nPodaj proszę numer CIK Issuer Direct albo ticker, pod którym spółka jest obecnie notowana. Wtedy spróbuję wyszukać jej raport 10-K za rok obrotowy 2025 bezpośrednio po CIK."
+      ]
+    }
+  ],
+  "label": "question"
+}

@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sec-rag-client"
+dynamic = ["version"]
+license = "MIT"
+description = "Command-line client for the deployed SEC RAG service (seven sec-rag commands over HTTPS)"
+requires-python = ">=3.11"
+# Standard library only: no runtime dependencies.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+sec-rag = "sec_rag_client.commands:main"
+
+[tool.hatch.version]
+path = "src/sec_rag_client/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sec_rag_client"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# The agent skill ships inside the wheel; `sec-rag install-skill` copies it from here.
+"skills/sec-rag" = "sec_rag_client/skill"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

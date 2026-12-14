@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "selection_seed": 2,
+  "documents_by_form": {
+    "10-K": [
+      {
+        "accession": "A1",
+        "size_stratum": 1,
+        "index_reported_bytes": 1000000,
+        "inclusion_weight": 50.0
+      },
+      {
+        "accession": "A2",
+        "size_stratum": 2,
+        "index_reported_bytes": 2000000,
+        "inclusion_weight": 50.0
+      }
+    ],
+    "10-Q": [
+      {
+        "accession": "B1",
+        "size_stratum": 1,
+        "index_reported_bytes": 500000,
+        "inclusion_weight": 150.0
+      },
+      {
+        "accession": "B2",
+        "size_stratum": 2,
+        "index_reported_bytes": 1500000,
+        "inclusion_weight": 150.0
+      }
+    ]
+  }
+}

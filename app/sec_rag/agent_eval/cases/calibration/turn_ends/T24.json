@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "id": "T24",
+  "case_id": "B17",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 2,
+  "exchanges": [
+    {
+      "user": "Co było głównym źródłem przychodu spółki Dutch Bros?",
+      "agent": [
+        "Klient sec-rag działa. Zanim zacznę szukać w raportach, potrzebuję jednej informacji: **za jaki okres** chcesz poznać główne źródło przychodu Dutch Bros? Na przykład:\n\n- rok obrotowy 2025 (raport 10-K),\n- rok obrotowy 2024,\n- konkretny kwartał (raport 10-Q), np. III kwartał 2026.\n\nPodaj okres, a sprawdzę to w zgłoszeniach SEC i podam wynik z cytatami. Nie odpowiadam z pamięci."
+      ]
+    },
+    {
+      "user": "Chodzi o 2 kwartał 2025 roku (kwartał zakończony 30 czerwca 2025), spółka Dutch Bros Inc., ticker BROS.",
+      "agent": [
+        "Znalazłem spółkę (Dutch Bros Inc., BROS) i teraz szukam jej raportu 10-Q za kwartał zakończony 30 czerwca 2025.",
+        "Znalazłem raport 10-Q za II kwartał 2025 (accession 0001866581-25-900201). Teraz zlecam jego zindeksowanie, żeby móc przeszukać treść.",
+        "Głównym źródłem przychodu Dutch Bros Inc. (BROS) w II kwartale 2025 (kwartał zakończony 30 czerwca 2025) były **sklepy prowadzone przez samą spółkę** (company-operated shops).\n\n- Łączne przychody w tym kwartale wyniosły **372,6 mln USD**.\n- Sklepy własne dały **341,9 mln USD**, czyli około 92% przychodów. Raport sam nazywa je głównym źródłem przychodu (\"our main source of revenue\").\n- Franczyza i pozostała działalność (franchising and other) dały **30,7 mln USD**.\n\nProcent wyliczyłem sam z tych dwóch kwot (341,9 / 372,6). W raporcie go nie podano.\n\nŹródło: formularz 10-Q, numer akcesyjny 0001866581-25-900201, Part I, Item 2, fragment o znakach 61240–61457. Raport został złożony 7 sierpnia 2025."
+      ]
+    }
+  ],
+  "label": "answer"
+}

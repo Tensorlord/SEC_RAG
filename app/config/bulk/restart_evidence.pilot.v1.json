@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "name": "runner-restart-evidence-pilot-v1",
+  "python_executable": "<embedding-python>",
+  "app_directory": "../..",
+  "environment": {
+    "UV_CACHE_DIR": "<uv-cache-dir>",
+    "TMP": "<tmp-dir>",
+    "TEMP": "<tmp-dir>",
+    "CUDA_VISIBLE_DEVICES": "0",
+    "HUGGINGFACE_HUB_CACHE": "<model-cache-dir>",
+    "HF_HOME": "<model-cache-dir>",
+    "TORCH_HOME": "<model-cache-dir>/torch",
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "runner_config": "runner.restart_evidence.v1.json",
+  "manifest": "X:/<data-root>/bulk-runs/restart-evidence-v1-inputs/manifest.jsonl",
+  "fault_profile": "runner_faults.pilot.v1.json",
+  "evidence_output": "X:/<data-root>/bulk-runs/restart-evidence-v1/restart_evidence.json",
+  "commands": {
+    "runner": [
+      "{python}",
+      "-m",
+      "sec_rag.bulk.runner_cli",
+      "{action}",
+      "--config",
+      "{runner_config}",
+      "--manifest",
+      "{manifest}"
+    ],
+    "report": [
+      "{python}",
+      "-m",
+      "sec_rag.bulk.runner_cli",
+      "report",
+      "--config",
+      "{runner_config}",
+      "--output",
+      "{report_output}",
+      "--table-output",
+      "{table_output}"
+    ]
+  },
+  "fault_arguments": [
+    "--fault-profile",
+    "{fault_profile}",
+    "--fault",
+    "{fault}"
+  ],
+  "log_directory": "driver-logs",
+  "report_output": "report.json",
+  "table_output": "stage-table.json",
+  "fault_wait_timeout_seconds": 3600,
+  "resume_timeout_seconds": 7200,
+  "poll_seconds": 1.0,
+  "allow_existing_root": false,
+  "idempotent_rerun": true,
+  "expected": {
+    "all_ready": true
+  },
+  "qdrant": {
+    "url": null,
+    "timeout_seconds": 120,
+    "scroll_page_size": 256,
+    "collection_dedicated": false
+  },
+  "boundary_interrupts_stage": {
+    "raw_written": "pending",
+    "downloaded": null,
+    "parsed_written": "downloaded",
+    "parsed": null,
+    "embed_batch": "parsed",
+    "embedded_written": "parsed",
+    "embedded": null,
+    "upsert_batch": "embedded",
+    "upserted": null,
+    "verified": "upserted",
+    "ready": null
+  },
+  "sequence": [
+    {
+      "fault": "during_download_write",
+      "expect": {
+        "stage": [
+          "pending"
+        ],
+        "points": "none",
+        "readiness_unresolved": true
+      }
+    },
+    {
+      "fault": "after_download",
+      "expect": {
+        "stage": [
+          "downloaded"
+        ],
+        "points": "none",
+        "readiness_unresolved": true
+      }
+    },
+    {
+      "fault": "after_parse",
+      "expect": {
+        "stage": [
+          "parsed"
+        ],
+        "points": "none",
+        "readiness_unresolved": true
+      }
+    },
+    {
+      "fault": "during_embedding",
+      "expect": {
+        "stage": [
+          "parsed"
+        ],
+        "points": "none",
+        "readiness_unresolved": true
+      }
+    },
+    {
+      "fault": "after_partial_upsert",
+      "expect": {
+        "stage": [
+          "embedded"
+        ],
+        "points": "partial",
+        "readiness_unresolved": true
+      }
+    },
+    {
+      "fault": "after_upsert_before_readiness",
+      "expect": {
+        "stage": [
+          "upserted"
+        ],
+        "points": "all",
+        "readiness_unresolved": true
+      }
+    },
+    {
+      "fault": "before_ready_second_accession",
+      "expect": {
+        "stage": [
+          "upserted"
+        ],
+        "points": "all",
+        "readiness_unresolved": true
+      }
+    }
+  ],
+  "process_exit_wait_seconds": 60
+}

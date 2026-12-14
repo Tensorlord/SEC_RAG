@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "encoding_version": "harrier-retrieval-v1",
+  "model_id": "microsoft/harrier-oss-v1-0.6b",
+  "revision": "f9b9dc8d367d443f2479d27aa5d8d2850c0774ee",
+  "tokenizer_id": "microsoft/harrier-oss-v1-0.6b",
+  "tokenizer_revision": "f9b9dc8d367d443f2479d27aa5d8d2850c0774ee",
+  "dimensions": 1024,
+  "max_tokens": 32768,
+  "pooling": "last_token",
+  "normalization": "l2",
+  "precision": "bfloat16",
+  "device": "cuda:0",
+  "batch_size": 8,
+  "query_prefix": "Instruct: Given a web search query, retrieve relevant passages that answer the query\nQuery: ",
+  "document_prefix": "",
+  "truncation": "reject",
+  "cache_dir": "<model-cache-dir>",
+  "local_files_only": true,
+  "license": "MIT",
+  "source": "https://huggingface.co/microsoft/harrier-oss-v1-0.6b/tree/f9b9dc8d367d443f2479d27aa5d8d2850c0774ee"
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "identity_environment_variable": "SEC_USER_AGENT",
+  "identity_env_file": "<secrets-env-file>",
+  "allowed_hosts": ["www.sec.gov", "data.sec.gov"],
+  "requests_per_second": 2.0,
+  "policy_max_requests_per_second": 10.0,
+  "budget_database": "X:/<data-root>/sec_request_budget.sqlite3",
+  "sqlite_timeout_seconds": 120.0,
+  "timeout_seconds": 60.0,
+  "max_attempts": 4,
+  "max_redirects": 3,
+  "retry_statuses": [429, 500, 502, 503, 504],
+  "backoff_seconds": [2.0, 4.0, 8.0],
+  "max_retry_after_seconds": 3600.0,
+  "policy_sources": [
+    "https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data",
+    "https://www.sec.gov/about/developer-resources"
+  ]
+}

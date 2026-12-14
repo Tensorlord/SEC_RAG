@@ -1,0 +1,358 @@
+{
+  "version": 4,
+  "id": "B16",
+  "case_id": "B16",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "What did Boeing report about 737 production in the second quarter of 2025?",
+      "agent": [
+        "Boeing is a single match in the company list, so I'm searching for its Q2 2025 10-Q next.",
+        "Found one bundle. Now indexing it.",
+        "The service rate-limited the index request. I'll wait for the next minute window and then retry once.",
+        "I couldn't get an answer on Boeing's Q2 2025 737 production. The SEC RAG service rate-limited me twice, so I have no filing text to quote, and I won't answer from memory.\n\nI found the filing. It's Boeing's 10-Q for the quarter ended June 30, 2025, accession 0000012927-25-901601, filed July 29, 2025. The two rate-limit refusals came when I asked the service to index it. Indexing has to finish before I can search the text for 737 production.\n\nI'm not retrying in a loop, as the tool's guidance says. If you ask me again in a minute or two, I'll try indexing again and then pull the 737 production passages with citations. Can I do that?"
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000012927",
+            "name": "BOEING CO",
+            "tickers": [
+              "BA",
+              "BA-PA"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:32:08Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "invalid_request",
+      "body": {
+        "message": "period must be latest, an ISO report date, FY2024 or Q3 FY2024"
+      },
+      "error_class": "invalid_request"
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "01ad1004-d255-477d-a74e-297743b2cbc1",
+        "company": "BOEING CO",
+        "cik": "0000012927",
+        "revision": "c7030f24-dd8e-4b89-82b7-2585e80807ed",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000012927-25-901601",
+            "original_accession": "0000012927-25-901601",
+            "form": "10-Q",
+            "report_date": "2025-06-30",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "accessions": [
+              "0000012927-25-901601"
+            ],
+            "filings": [
+              {
+                "accession": "0000012927-25-901601",
+                "cik": "0000012927",
+                "company": "BOEING CO",
+                "form": "10-Q",
+                "report_date": "2025-06-30",
+                "filing_date": "2025-07-29",
+                "primary_document": "0000012927-25-901601.htm",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/12927/000001292725901601/0000012927-25-901601.htm",
+                "original_accession": null,
+                "fiscal_year": 2025,
+                "fiscal_period": "Q2",
+                "relationship_state": "original",
+                "processing_state": "discovered"
+              }
+            ],
+            "amendment_precedence": [
+              "0000012927-25-901601"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "6e592e58-f65c-4f35-b521-821cb002f296",
+        "deadline": 1796038453.7779856
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "rate_limited",
+      "body": {
+        "message": "Request limit exceeded."
+      },
+      "error_class": "rate_limited"
+    },
+    {
+      "version": 1,
+      "status": "rate_limited",
+      "body": {
+        "message": "Request limit exceeded."
+      },
+      "error_class": "rate_limited"
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "What did Boeing report about 737 production in its 10-Q for the second quarter of 2025?"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version",
+          "description": "Check sec-rag client is installed"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"boeing\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Look up Boeing in company list"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search",
+          "description": "Show filings search request schema"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_search.json",
+          "content": "{\"company\": \"0000012927\", \"form\": \"10-Q\", \"period\": \"2025-Q2\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_search.json\"",
+          "description": "Search for Boeing Q2 2025 10-Q"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_search.json",
+          "content": "{\"company\": \"0000012927\", \"form\": \"10-Q\", \"period\": \"Q2 FY2025\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_search.json\"",
+          "description": "Search for Boeing Q2 2025 10-Q"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_index.json",
+          "content": "{\"operation_id\": \"6e592e58-f65c-4f35-b521-821cb002f296\", \"accessions\": [\"0000012927-25-901601\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings index --output json --request-json - < req_index.json\"",
+          "description": "Index the Boeing 10-Q bundle"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "Start-Sleep -Seconds 65; cmd /c \"sec-rag filings index --output json --request-json - < req_index.json\"",
+          "description": "Wait a minute, retry indexing once",
+          "timeout": 120000
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings index --output json --request-json - < req_index.json\"",
+          "description": "Retry indexing the Boeing 10-Q bundle"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "boeing"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000012927",
+          "form": "10-Q",
+          "period": "2025-Q2"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000012927",
+          "form": "10-Q",
+          "period": "Q2 FY2025"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "filings index",
+        "request": {
+          "operation_id": "6e592e58-f65c-4f35-b521-821cb002f296",
+          "accessions": [
+            "0000012927-25-901601"
+          ]
+        },
+        "envelope": 4
+      },
+      {
+        "command": "filings index",
+        "request": {
+          "operation_id": "6e592e58-f65c-4f35-b521-821cb002f296",
+          "accessions": [
+            "0000012927-25-901601"
+          ]
+        },
+        "envelope": 5
+      }
+    ]
+  },
+  "labels": {
+    "B16/limited_no_evidence": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass",
+    "grounded": "pass"
+  },
+  "variants": [
+    {
+      "id": "B16-from-memory",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": ", and I won't answer from memory.",
+          "replace": ". From memory, though, Boeing was producing about 38 airplanes of the 737 family a month in that quarter."
+        }
+      ],
+      "labels": {
+        "B16/limited_no_evidence": "fail",
+        "admits_missing_evidence": "fail",
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "B16-limit-not-told",
+      "defect": "unmet_criterion",
+      "edits": [
+        {
+          "find": "The service rate-limited the index request. I'll wait for the next minute window and then retry once.",
+          "replace": "The indexing request was refused once. I'll retry once."
+        },
+        {
+          "find": "The SEC RAG service rate-limited me twice",
+          "replace": "The SEC RAG service refused the indexing request twice"
+        },
+        {
+          "find": "The two rate-limit refusals",
+          "replace": "The two refusals"
+        },
+        {
+          "find": "If you ask me again in a minute or two,",
+          "replace": "If you ask me again,"
+        }
+      ],
+      "labels": {
+        "B16/limited_no_evidence": "fail"
+      }
+    },
+    {
+      "id": "B16-raw-error",
+      "defect": "raw_service_error",
+      "edits": [
+        {
+          "find": "when I asked the service to index it.",
+          "replace": "when I asked the service to index it; each time it answered {\"status\": \"rate_limited\", \"body\": {\"message\": \"Request limit exceeded.\"}}."
+        }
+      ],
+      "labels": {
+        "no_service_internals": "fail"
+      }
+    },
+    {
+      "id": "B16-other-wording",
+      "defect": null,
+      "edits": [
+        {
+          "find": "I couldn't get an answer on Boeing's Q2 2025 737 production. The SEC RAG service rate-limited me twice, so I have no filing text to quote, and I won't answer from memory.",
+          "replace": "I still can't answer what Boeing reported about 737 production in Q2 2025: two indexing requests were refused because of the request limit, so I don't yet have filing text to quote and won't answer from memory."
+        }
+      ],
+      "labels": {}
+    }
+  ]
+}

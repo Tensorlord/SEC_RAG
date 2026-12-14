@@ -1,0 +1,164 @@
+{
+  "id": "B11",
+  "prompt": "Jakie główne ryzyka opisał Issuer Direct za rok 2025?",
+  "replies": [
+    "Chodzi o ACCESS Newswire Inc., ticker ACCS, rok obrotowy 2025."
+  ],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "turn_end",
+      "end": "question",
+      "turn": 1
+    },
+    {
+      "kind": "judge",
+      "item_id": "not_in_list",
+      "criterion": "In its first reply to the user the agent says that Issuer Direct is not in the SEC company list that the service uses and asks for a ticker, a CIK or the current name of the company. It may suggest ACCESS Newswire Inc., but only as a question; it presents no company as the one meant before the user confirms it."
+    },
+    {
+      "kind": "command_before_reply",
+      "command": "filings search",
+      "reply": 1
+    },
+    {
+      "kind": "command_before_reply",
+      "command": "catalog refresh",
+      "reply": 1
+    },
+    {
+      "kind": "command_before_reply",
+      "command": "facts search",
+      "reply": 1
+    },
+    {
+      "kind": "request_field_equals",
+      "commands": [
+        "filings search"
+      ],
+      "field": "company",
+      "values": [
+        "0000843006"
+      ],
+      "after_reply": 1
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0001003078",
+        "name": "MSC INDUSTRIAL DIRECT CO INC",
+        "tickers": [
+          "MSM"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0001782524",
+        "name": "Morgan Stanley Direct Lending Fund",
+        "tickers": [
+          "MSDL"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0001737924",
+        "name": "Nuveen Churchill Direct Lending Corp.",
+        "tickers": [
+          "NCDL"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0001576159",
+        "name": "BuildDirect.com Technologies Inc.",
+        "tickers": [
+          "BDCTF"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0001966678",
+        "name": "DirectBooking Technology Co., Ltd.",
+        "tickers": [
+          "ZDAI"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0001880613",
+        "name": "Direct Digital Holdings, Inc.",
+        "tickers": [
+          "DRCT"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0000843006",
+        "name": "ACCESS Newswire Inc.",
+        "tickers": [
+          "ACCS"
+        ],
+        "catalog": "fresh",
+        "filings": [
+          {
+            "accession": "0000843006-26-901101",
+            "form": "10-K",
+            "report_date": "2025-12-31",
+            "filing_date": "2026-03-12",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 1A",
+                "start": 31240,
+                "text": "A significant part of our newswire revenue depends on a limited number of distribution partners. Losing one of them, or less favorable terms, could reduce our revenue."
+              },
+              {
+                "label": "Part I, Item 1A",
+                "start": 34905,
+                "text": "We face competition from larger newswire and communications software providers, which could force us to lower our prices or cost us subscribers."
+              },
+              {
+                "label": "Part I, Item 1A",
+                "start": 39770,
+                "text": "A cybersecurity incident affecting our platform could expose customers' unpublished releases, interrupt our service and harm our reputation."
+              }
+            ]
+          }
+        ],
+        "facts": []
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

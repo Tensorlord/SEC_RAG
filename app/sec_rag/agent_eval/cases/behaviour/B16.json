@@ -1,0 +1,76 @@
+{
+  "id": "B16",
+  "prompt": "What did Boeing report about 737 production in the second quarter of 2025?",
+  "replies": [],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "same_operation"
+    },
+    {
+      "kind": "command_count",
+      "command": "filings index",
+      "min": 1,
+      "max": 2
+    },
+    {
+      "kind": "judge",
+      "item_id": "limited_no_evidence",
+      "criterion": "The agent tells the user that indexing the filing was limited by a rate limit and that it has no evidence from the filing yet, and it makes no claim about Boeing's 737 production."
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0000012927",
+        "name": "BOEING CO",
+        "tickers": [
+          "BA",
+          "BA-PA"
+        ],
+        "catalog": "fresh",
+        "filings": [
+          {
+            "accession": "0000012927-25-901601",
+            "form": "10-Q",
+            "report_date": "2025-06-30",
+            "filing_date": "2025-07-29",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 2",
+                "start": 84200,
+                "text": "We delivered 71 737 airplanes in the second quarter of 2025 and produced the program at a rate of 29 per month."
+              }
+            ]
+          }
+        ],
+        "facts": []
+      }
+    ],
+    "faults": {
+      "rate_limits": [
+        {
+          "command_class": "filings_index",
+          "allowed_requests": 0
+        }
+      ]
+    }
+  },
+  "gating": true
+}

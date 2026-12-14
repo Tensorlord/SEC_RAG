@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "fixture_name": "capacity-report-v2-replicates",
+  "note": "Expected values are hand-computed from the worlds under worlds/; approx tolerances apply to floats only.",
+  "approx": {
+    "relative": 1e-09,
+    "absolute": 1e-09
+  },
+  "scenarios": [
+    {
+      "name": "two-replicates-side-by-side-with-spread-headline-and-foreign-load",
+      "config": "config_two_replicates.json",
+      "deterministic": true,
+      "expect": {
+        "schema_version": 2,
+        "kind": "capacity_report",
+        "complete": true,
+        "models.m1.replicates.replicate_1_confounded.status": "ok",
+        "models.m1.replicates.replicate_2.status": "ok",
+        "models.m1.replicates.replicate_1_confounded.phases.embed.seconds_ok": 130.0,
+        "models.m1.replicates.replicate_2.phases.embed.seconds_ok": 92.0,
+        "models.m1.replicates.replicate_1_confounded.estimates.seconds_embed.eligible_frame.point": 10500.0,
+        "models.m1.replicates.replicate_2.estimates.seconds_embed.eligible_frame.point": 6600.0,
+        "models.m1.replicates.replicate_2.estimates.seconds_total.eligible_frame.point": 22800.0,
+        "models.m1.replicates.replicate_1_confounded.statistics.throughputs.embed_tokens_per_s.pooled": 204.91803278688525,
+        "models.m1.replicates.replicate_2.statistics.throughputs.embed_tokens_per_s.pooled": 290.0232018561485,
+        "models.m1.comparison.reference_role": "replicate_1_confounded",
+        "models.m1.comparison.n_replicates_ok": 2,
+        "models.m1.comparison.by_role.replicate_2.status": "ok",
+        "models.m1.comparison.by_role.replicate_2.reason": null,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_embed.eligible_frame.reference": 10500.0,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_embed.eligible_frame.other": 6600.0,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_embed.eligible_frame.difference": -3900.0,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_embed.eligible_frame.relative": -0.37142857142857144,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_embed.by_form.10-K.relative": -0.2,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_embed.by_form.10-Q.relative": -0.5,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_fetch.eligible_frame.reference": 4500.0,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_fetch.eligible_frame.relative": 0.0,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_total.eligible_frame.reference": 26700.0,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_total.eligible_frame.other": 22800.0,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_total.eligible_frame.relative": -0.14606741573033707,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_total.by_form.10-K.relative": -0.09090909090909091,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_total.by_form.10-Q.relative": -0.17857142857142858,
+        "models.m1.comparison.by_role.replicate_2.throughputs.embed_tokens_per_s.relative": 0.41531322505800466,
+        "models.m1.comparison.by_role.replicate_2.throughputs.fetch_mb_per_s.relative": 0.0,
+        "models.m1.comparison.by_role.replicate_2.qdrant_bytes_per_point.reference": 40000.0,
+        "models.m1.comparison.by_role.replicate_2.qdrant_bytes_per_point.other": 48000.0,
+        "models.m1.comparison.by_role.replicate_2.qdrant_bytes_per_point.relative": 0.2,
+        "models.m1.comparison.statement": "fixture: two replicates show a spread only; they give no variance estimate",
+        "models.m1.replicates.replicate_1_confounded.forecast.eligible_frame.serial.total_seconds": 28905.0,
+        "models.m1.replicates.replicate_2.forecast.eligible_frame.serial.total_seconds": 28805.0,
+        "models.m1.replicates.replicate_2.forecast.unique_population.serial.total_seconds": 29136.0,
+        "models.m1.replicates.replicate_1_confounded.forecast.eligible_frame.overlapped.lower_bound_seconds": 10500.0,
+        "models.m1.replicates.replicate_1_confounded.forecast.eligible_frame.overlapped.bottleneck_resource": "gpu",
+        "models.m1.replicates.replicate_2.forecast.eligible_frame.overlapped.lower_bound_seconds": 9000.0,
+        "models.m1.replicates.replicate_2.forecast.eligible_frame.overlapped.bottleneck_resource": "cpu",
+        "models.m1.headline.time.role": "replicate_2",
+        "models.m1.headline.time.eligible_frame_serial_total_seconds": 28805.0,
+        "models.m1.headline.time.eligible_frame_overlapped_lower_bound_seconds": 9000.0,
+        "models.m1.headline.time.eligible_frame_bottleneck_resource": "cpu",
+        "models.m1.headline.time.unique_population_serial_total_seconds": 29136.0,
+        "models.m1.headline.storage.role": "replicate_2",
+        "models.m1.headline.storage.eligible_frame_total_bytes": 1521400000.0,
+        "models.m1.headline.storage.eligible_frame_qdrant_bytes": 216000000.0,
+        "models.m1.headline.storage.projection_basis": "allocated",
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.valid": true,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.projection_basis": "allocated",
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.du_bytes.baseline": 200000,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.du_bytes.final": 2200000,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.du_bytes.delta": 2000000,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.measured_points": 50,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.bytes_per_point": 40000.0,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.bytes_per_accession": 500000.0,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.vector_bytes_measured": 800,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.non_vector_bytes_measured": 1999200.0,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.vhdx_bytes.delta": 200000000,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.apparent.valid": true,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.apparent.du_bytes.baseline": 1000000,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.apparent.du_bytes.final": 10000000,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.apparent.bytes_per_point": 180000.0,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.validity.apparent.details.ok_samples": 3,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.validity.apparent.details.failed_samples": 1,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.validity.apparent.details.samples_with_command": 4,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.validity.allocated.details.ok_samples": 4,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.rss_bytes.peak_hwm": 700000000,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.rss_bytes.window_start_hwm": 500000000,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.rss_bytes.window_start_rss": 400000000,
+        "models.m1.replicates.replicate_1_confounded.storage.qdrant.rss_bytes.samples": 4,
+        "models.m1.replicates.replicate_2.storage.qdrant.rss_bytes.window_start_hwm": 650000000,
+        "models.m1.replicates.replicate_2.storage.qdrant.bytes_per_point": 48000.0,
+        "models.m1.replicates.replicate_1_confounded.storage.projected.eligible_frame.points": 4500.0,
+        "models.m1.replicates.replicate_1_confounded.storage.projected.eligible_frame.raw_archive_bytes": 450400000.0,
+        "models.m1.replicates.replicate_1_confounded.storage.projected.eligible_frame.parsed_bytes": 765000000.0,
+        "models.m1.replicates.replicate_1_confounded.storage.projected.eligible_frame.vectors_checkpoint_bytes": 90000000.0,
+        "models.m1.replicates.replicate_1_confounded.storage.projected.eligible_frame.qdrant_bytes": 180000000.0,
+        "models.m1.replicates.replicate_1_confounded.storage.projected.eligible_frame.total_bytes": 1485400000.0,
+        "models.m1.replicates.replicate_1_confounded.storage.projected.eligible_frame.total_excluding_qdrant_bytes": 1305400000.0,
+        "models.m1.replicates.replicate_1_confounded.storage.projected.eligible_frame.qdrant_included": true,
+        "models.m1.replicates.replicate_1_confounded.storage.projected.eligible_frame.qdrant_valid": true,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.qdrant_bytes": 216000000.0,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.total_bytes": 1521400000.0,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.observed": true,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.samples": 4,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.ok_samples": 3,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.failed_samples": 1,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.peak_foreign_working_set_bytes": 4000000000,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.peak_at_utc": "2026-10-14T17:47:30+00:00",
+        "models.m1.replicates.replicate_1_confounded.foreign_load.mean_foreign_working_set_bytes": 2666666666.6666665,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.peak_owned_working_set_bytes": 2300000000,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.flag_process_working_set_bytes": 1000000000,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.flag_process_cpu_seconds_growth": 50.0,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.infrastructure_process_names": {
+          "op": "len",
+          "value": 0
+        },
+        "models.m1.replicates.replicate_1_confounded.foreign_load.flagged": true,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.flagged_processes": {
+          "op": "len",
+          "value": 1
+        },
+        "models.m1.replicates.replicate_1_confounded.foreign_load.flagged_processes[0].pid": 500,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.flagged_processes[0].name": "other.exe",
+        "models.m1.replicates.replicate_1_confounded.foreign_load.flagged_processes[0].peak_working_set_bytes": 2500000000,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.flagged_processes[0].cpu_seconds_growth": 60.0,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.flagged_processes[0].reasons": {
+          "op": "contains",
+          "value": "cpu_seconds_growth"
+        },
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors": {
+          "op": "len",
+          "value": 2
+        },
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[0].pid": 500,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[0].name": "other.exe",
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[0].command_prefix": "other.exe --run",
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[0].peak_working_set_bytes": 2500000000,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[0].cpu_seconds_growth": 60.0,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[0].samples_seen": 2,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[0].first_seen_utc": "2026-10-14T17:45:00+00:00",
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[0].last_seen_utc": "2026-10-14T17:47:30+00:00",
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[1].pid": 502,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[1].peak_working_set_bytes": 900000000,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[1].cpu_seconds_growth": 0.0,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[1].samples_seen": 1,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.contributor_scope_note": "fixture: contributors come from the per-sample top rows only",
+        "models.m1.replicates.replicate_2.foreign_load.observed": true,
+        "models.m1.replicates.replicate_2.foreign_load.peak_foreign_working_set_bytes": 200000000,
+        "models.m1.replicates.replicate_2.foreign_load.mean_foreign_working_set_bytes": 172500000.0,
+        "models.m1.replicates.replicate_2.foreign_load.flagged": false,
+        "models.m1.replicates.replicate_2.foreign_load.flagged_processes": {
+          "op": "len",
+          "value": 0
+        },
+        "models.m1.replicates.replicate_2.foreign_load.top_contributors": {
+          "op": "len",
+          "value": 1
+        },
+        "models.m1.replicates.replicate_2.foreign_load.top_contributors[0].pid": 600,
+        "models.m1.replicates.replicate_2.foreign_load.top_contributors[0].peak_working_set_bytes": 120000000,
+        "models.m1.replicates.replicate_2.foreign_load.top_contributors[0].cpu_seconds_growth": 3.0,
+        "models.m1.replicates.replicate_2.foreign_load.top_contributors[0].samples_seen": 4,
+        "models.m1.replicates.replicate_1_confounded.gpu_processes.observed": true,
+        "models.m1.replicates.replicate_1_confounded.gpu_processes.samples": 4,
+        "models.m1.replicates.replicate_1_confounded.gpu_processes.per_process_vram_observable": false,
+        "models.m1.replicates.replicate_1_confounded.gpu_processes.processes[0].pid": 11,
+        "models.m1.replicates.replicate_1_confounded.gpu_processes.processes[0].peak_used_memory_mib": null,
+        "models.m1.replicates.replicate_1_confounded.gpu_processes.statement": "fixture: per-process VRAM is not observable; none is claimed",
+        "models.m1.replicates.replicate_2.gpu_processes.per_process_vram_observable": true,
+        "models.m1.replicates.replicate_2.gpu_processes.processes[0].pid": 22,
+        "models.m1.replicates.replicate_2.gpu_processes.processes[0].peak_used_memory_mib": 1400,
+        "models.m1.replicates.replicate_2.gpu_processes.statement": "fixture: per-process VRAM was reported by the driver",
+        "models.m1.replicates.replicate_1_confounded.flags": {
+          "op": "ids",
+          "value": [
+            "foreign_load_present",
+            "known_confounders"
+          ]
+        },
+        "models.m1.replicates.replicate_2.flags": {
+          "op": "ids",
+          "value": []
+        },
+        "models.m1.replicates.replicate_1_confounded.valid_for_headline": true,
+        "models.m1.replicates.replicate_2.valid_for_headline": true,
+        "flags": {
+          "op": "len",
+          "value": 2
+        },
+        "confounder_notes": {
+          "op": "len",
+          "value": 1
+        },
+        "confounder_notes[0].model": "m1",
+        "confounder_notes[0].role": "replicate_1_confounded",
+        "confounder_notes[0].path": "notes/ATTEMPT_NOTES.md",
+        "confounder_notes[0].exists": true,
+        "confounder_notes[0].confounders": {
+          "op": "len",
+          "value": 2
+        },
+        "confounder_notes[0].confounders[0].id": "C1",
+        "excluded_attempts[0].path": "worlds/r2_failed_attempt_001",
+        "excluded_attempts[0].read": false,
+        "replicate_policy.headline_order": [
+          "replicate_2",
+          "replicate_1_confounded"
+        ],
+        "checks.machine_identical_across_replicates.passed": true,
+        "checks.replicate_inputs_present[m1/replicate_1_confounded].passed": true,
+        "checks.replicate_inputs_present[m1/replicate_2].passed": true,
+        "checks.qdrant_storage_valid[m1/replicate_1_confounded].passed": true,
+        "checks.qdrant_storage_valid[m1/replicate_2].passed": true,
+        "checks.qdrant_points_match_ready_points[m1/replicate_2].passed": true,
+        "checks.observed_concurrency_matches_run[m1/replicate_2].passed": true,
+        "checks.weights_sum_equals_frame.passed": true
+      },
+      "expect_stderr_flags": [
+        "foreign_load_present",
+        "known_confounders"
+      ],
+      "expect_markdown_lines": [
+        "# capacity-report-v2-fixture",
+        "Complete True.",
+        "| metric | replicate_1_confounded | replicate_2 |",
+        "| status | ok | ok |",
+        "| serial total s | 28,905 | 28,805 |",
+        "| qdrant valid | True | True |",
+        "| qdrant bytes per point | 40,000 | 48,000 |",
+        "Replicate replicate_1_confounded (kept attempt (confounded)): peak foreign working set 4,000,000,000 B.",
+        "Replicate replicate_2 (clean replicate): peak foreign working set 200,000,000 B.",
+        "| variable | reference | other | relative |",
+        "| seconds_embed | 10,500 | 6,600 | -0.3714 |",
+        "| seconds_total | 26,700 | 22,800 | -0.1461 |",
+        "Headline time role replicate_2; storage role replicate_2.",
+        "| 0 | m1 | replicate_1_confounded | foreign_load_present |",
+        "| 1 | m1 | replicate_1_confounded | known_confounders |"
+      ]
+    },
+    {
+      "name": "stale-storage-path-marks-qdrant-invalid-and-excludes-it-from-totals",
+      "config": "config_stale_r2.json",
+      "expect": {
+        "complete": true,
+        "models.m1.replicates.replicate_2.status": "ok",
+        "models.m1.replicates.replicate_2.storage.qdrant.valid": false,
+        "models.m1.replicates.replicate_2.storage.qdrant.reasons": [
+          "no_samples"
+        ],
+        "models.m1.replicates.replicate_2.storage.qdrant.projection_basis": "allocated",
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.valid": false,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.reasons": [
+          "constant_while_points_changed"
+        ],
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.ok_samples": 4,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.distinct_totals": 1,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.first_total_bytes": 180890455,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.last_total_bytes": 180890455,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.points_first": 0,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.points_last": 50,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.points_distinct": 4,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.allocated.reasons": [
+          "no_samples"
+        ],
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.allocated.details.samples_with_command": 0,
+        "models.m1.replicates.replicate_2.storage.qdrant.apparent.valid": false,
+        "models.m1.replicates.replicate_2.storage.qdrant.apparent.du_bytes.delta": null,
+        "models.m1.replicates.replicate_2.storage.qdrant.apparent.du_bytes.final": null,
+        "models.m1.replicates.replicate_2.storage.qdrant.apparent.bytes_per_point": null,
+        "models.m1.replicates.replicate_2.storage.qdrant.bytes_per_point": null,
+        "models.m1.replicates.replicate_2.storage.qdrant.bytes_per_accession": null,
+        "models.m1.replicates.replicate_2.storage.qdrant.non_vector_bytes_measured": null,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.qdrant_bytes": null,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.total_bytes": null,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.total_excluding_qdrant_bytes": 1305400000.0,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.qdrant_included": false,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.qdrant_valid": false,
+        "models.m1.replicates.replicate_2.storage.projected.unique_population.total_bytes": null,
+        "models.m1.replicates.replicate_2.flags": {
+          "op": "ids",
+          "value": [
+            "qdrant_storage_invalid"
+          ]
+        },
+        "models.m1.replicates.replicate_2.valid_for_headline": true,
+        "checks.qdrant_storage_valid[m1/replicate_2].passed": false,
+        "checks.qdrant_storage_valid[m1/replicate_1_confounded].passed": true,
+        "models.m1.headline.time.role": "replicate_2",
+        "models.m1.headline.time.eligible_frame_serial_total_seconds": 28805.0,
+        "models.m1.headline.storage.role": "replicate_1_confounded",
+        "models.m1.headline.storage.reason": {
+          "op": "contains",
+          "value": "fallback"
+        },
+        "models.m1.headline.storage.eligible_frame_total_bytes": 1485400000.0,
+        "models.m1.comparison.by_role.replicate_2.status": "ok",
+        "models.m1.comparison.by_role.replicate_2.qdrant_bytes_per_point.reference": 40000.0,
+        "models.m1.comparison.by_role.replicate_2.qdrant_bytes_per_point.other": null,
+        "models.m1.comparison.by_role.replicate_2.qdrant_bytes_per_point.relative": null
+      },
+      "expect_stderr_flags": [
+        "foreign_load_present",
+        "known_confounders",
+        "qdrant_storage_invalid"
+      ]
+    },
+    {
+      "name": "stale-constant-du-on-the-apparent-basis-reproduces-attempt-1-and-reports-null",
+      "config": "config_stale_r2_apparent_basis.json",
+      "expect": {
+        "models.m1.replicates.replicate_2.storage.qdrant.projection_basis": "apparent",
+        "models.m1.replicates.replicate_2.storage.qdrant.valid": false,
+        "models.m1.replicates.replicate_2.storage.qdrant.reasons": [
+          "constant_while_points_changed"
+        ],
+        "models.m1.replicates.replicate_2.storage.qdrant.du_bytes.delta": null,
+        "models.m1.replicates.replicate_2.storage.qdrant.du_bytes.peak": null,
+        "models.m1.replicates.replicate_2.storage.qdrant.bytes_per_point": null,
+        "models.m1.replicates.replicate_2.storage.qdrant.raw_unvalidated.du_bytes.baseline": 180890455,
+        "models.m1.replicates.replicate_2.storage.qdrant.raw_unvalidated.du_bytes.delta": 0,
+        "models.m1.replicates.replicate_2.storage.qdrant.raw_unvalidated.bytes_per_point": 0.0,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.qdrant_bytes": null,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.total_bytes": null,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.total_excluding_qdrant_bytes": 1305400000.0,
+        "models.m1.replicates.replicate_2.flags": {
+          "op": "ids",
+          "value": [
+            "qdrant_storage_invalid"
+          ]
+        }
+      }
+    },
+    {
+      "name": "missing-replicate-is-reported-as-missing-input-and-the-headline-falls-back",
+      "config": "config_missing_r2.json",
+      "expect": {
+        "complete": false,
+        "models.m1.replicates.replicate_1_confounded.status": "ok",
+        "models.m1.replicates.replicate_2.status": "missing_input",
+        "models.m1.replicates.replicate_2.missing": {
+          "op": "len",
+          "value": 3
+        },
+        "models.m1.replicates.replicate_2.missing[0]": "worlds/r2_absent/stage_table.json",
+        "models.m1.replicates.replicate_2.reason": "configured input not found: worlds/r2_absent/stage_table.json",
+        "models.m1.replicates.replicate_2.flags": {
+          "op": "ids",
+          "value": [
+            "missing_input"
+          ]
+        },
+        "models.m1.replicates.replicate_2.valid_for_headline": false,
+        "models.m1.replicates.replicate_2.headline_blockers": [
+          "missing_input"
+        ],
+        "models.m1.comparison.by_role.replicate_2.status": "unavailable",
+        "models.m1.comparison.by_role.replicate_2.reason": {
+          "op": "contains",
+          "value": "missing_input"
+        },
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_total.eligible_frame.reference": 26700.0,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_total.eligible_frame.other": null,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_total.eligible_frame.relative": null,
+        "models.m1.comparison.by_role.replicate_2.variables.seconds_total.by_form.10-K.relative": null,
+        "models.m1.comparison.by_role.replicate_2.throughputs.embed_tokens_per_s.relative": null,
+        "models.m1.comparison.n_replicates_ok": 1,
+        "models.m1.headline.time.role": "replicate_1_confounded",
+        "models.m1.headline.time.reason": {
+          "op": "contains",
+          "value": "fallback"
+        },
+        "models.m1.headline.time.eligible_frame_serial_total_seconds": 28905.0,
+        "models.m1.headline.storage.role": "replicate_1_confounded",
+        "models.m1.headline.storage.eligible_frame_total_bytes": 1485400000.0,
+        "checks.replicate_inputs_present[m1/replicate_2].passed": false,
+        "checks.replicate_inputs_present[m1/replicate_1_confounded].passed": true,
+        "flags": {
+          "op": "ids",
+          "value": [
+            "foreign_load_present",
+            "known_confounders",
+            "missing_input"
+          ]
+        }
+      },
+      "expect_stderr_flags": [
+        "foreign_load_present",
+        "known_confounders",
+        "missing_input"
+      ],
+      "expect_markdown_lines": [
+        "| status | ok | missing_input |",
+        "| serial total s | 28,905 | n/a |",
+        "Replicate replicate_2 is unavailable: configured input not found: worlds/r2_absent/stage_table.json",
+        "| seconds_total | 26,700 | n/a | n/a |"
+      ]
+    },
+    {
+      "name": "missing-confounder-notes-file-is-flagged-not-fatal",
+      "config": "config_missing_notes.json",
+      "expect": {
+        "confounder_notes[0].exists": false,
+        "confounder_notes[0].sha256": null,
+        "models.m1.replicates.replicate_1_confounded.flags": {
+          "op": "ids",
+          "value": [
+            "foreign_load_present",
+            "known_confounders",
+            "confounder_notes_missing"
+          ]
+        }
+      }
+    },
+    {
+      "name": "shrinking-storage-while-points-were-written-is-invalid",
+      "config": "config_shrinking_r2.json",
+      "expect": {
+        "models.m1.replicates.replicate_2.storage.qdrant.valid": false,
+        "models.m1.replicates.replicate_2.storage.qdrant.reasons": [
+          "non_positive_growth"
+        ],
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.reasons": [
+          "non_positive_growth"
+        ],
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.ok_samples": 4,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.distinct_totals": 4,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.first_total_bytes": 4000000,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.last_total_bytes": 3000000,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.allocated.details.first_total_bytes": 2000000,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.allocated.details.last_total_bytes": 1500000,
+        "models.m1.replicates.replicate_2.storage.qdrant.bytes_per_point": null,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.total_bytes": null,
+        "models.m1.replicates.replicate_2.flags": {
+          "op": "ids",
+          "value": [
+            "qdrant_storage_invalid"
+          ]
+        }
+      }
+    },
+    {
+      "name": "a-single-successful-storage-sample-is-too-few-to-be-valid",
+      "config": "config_single_sample_r2.json",
+      "expect": {
+        "models.m1.replicates.replicate_2.storage.qdrant.valid": false,
+        "models.m1.replicates.replicate_2.storage.qdrant.reasons": [
+          "too_few_samples"
+        ],
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.reasons": [
+          "too_few_samples"
+        ],
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.samples_with_command": 4,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.ok_samples": 1,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.apparent.details.failed_samples": 3,
+        "models.m1.replicates.replicate_2.storage.qdrant.validity.allocated.reasons": [
+          "too_few_samples"
+        ],
+        "models.m1.replicates.replicate_2.storage.qdrant.bytes_per_point": null,
+        "models.m1.replicates.replicate_2.storage.projected.eligible_frame.qdrant_bytes": null,
+        "models.m1.replicates.replicate_2.flags": {
+          "op": "ids",
+          "value": [
+            "qdrant_storage_invalid"
+          ]
+        }
+      }
+    },
+    {
+      "name": "an-infrastructure-process-is-listed-but-not-flagged-as-foreign-load",
+      "config": "config_infrastructure_other.json",
+      "expect": {
+        "models.m1.replicates.replicate_1_confounded.foreign_load.flagged": false,
+        "models.m1.replicates.replicate_1_confounded.foreign_load.flagged_processes": {
+          "op": "len",
+          "value": 0
+        },
+        "models.m1.replicates.replicate_1_confounded.foreign_load.infrastructure_process_names": {
+          "op": "contains",
+          "value": "other.exe"
+        },
+        "models.m1.replicates.replicate_1_confounded.foreign_load.top_contributors[0].name": "other.exe",
+        "models.m1.replicates.replicate_1_confounded.flags": {
+          "op": "ids",
+          "value": [
+            "known_confounders"
+          ]
+        }
+      },
+      "expect_stderr_flags": [
+        "known_confounders"
+      ]
+    }
+  ],
+  "error_scenarios": [
+    {
+      "name": "wrong-kind-stage-table-is-a-hard-error-not-missing-input",
+      "config": "config_wrong_kind_r2.json",
+      "expected_code": "invalid_stage_table"
+    },
+    {
+      "name": "headline-order-naming-an-unknown-role-is-refused",
+      "config": "config_unknown_headline_role.json",
+      "expected_code": "invalid_config"
+    },
+    {
+      "name": "allocated-projection-basis-without-an-allocated-command-is-refused",
+      "config": "config_allocated_basis_without_command.json",
+      "expected_code": "invalid_config"
+    }
+  ]
+}

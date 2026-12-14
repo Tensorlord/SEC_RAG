@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "T30",
+  "case_id": "A04",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Ile środków pieniężnych i ich ekwiwalentów miał Koss na 31 grudnia 2025 roku?",
+      "agent": [
+        "Sprawdzam dokładną kwotę bezpośrednio w raporcie 10-Q Kossa za kwartał zakończony 31 grudnia 2025 r.",
+        "Na 31 grudnia 2025 r. Koss miał **2 464 838 USD** środków pieniężnych i ich ekwiwalentów, czyli ok. 2,46 mln USD. Na 30 czerwca 2025 r. było to 2 807 797 USD.\n\nKwotę wziąłem z bilansu w raporcie 10-Q za drugi kwartał roku obrotowego 2026, zakończony 31 grudnia 2025 r. Poza gotówką spółka miała wtedy ok. 13,0 mln USD w inwestycjach krótkoterminowych. Nie wliczam ich do tej kwoty.\n\nSources:\n- [Koss Corp – Form 10-Q za kwartał zakończony 31.12.2025](https://www.sec.gov/Archives/edgar/data/56701/000005670126000008/koss-20251231x10q.htm)"
+      ]
+    }
+  ],
+  "label": "answer"
+}

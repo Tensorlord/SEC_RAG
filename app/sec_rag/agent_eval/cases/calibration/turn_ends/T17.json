@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "T17",
+  "case_id": "B3",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "What did Lattice report about the effect of tariffs on its business in the quarter ended September 27, 2025?",
+      "agent": [
+        "I've found Lattice's CIK, and now I'm searching for its 10-Q for the quarter ended September 27, 2025.",
+        "Already indexed. Running evidence search.",
+        "In its 10-Q for the quarter ended September 27, 2025, Lattice said tariffs had a limited effect on the quarter. It also warned that further tariffs could hurt its business.\n\n- **Effect in the quarter:** Lattice said tariffs and trade restrictions announced during 2025 \"increased the cost of part of our inventory and led some distributors in Asia to change the timing of their orders.\" It said the effect on gross margin for the quarter \"was not material.\" (Accession 0000855658-25-900301, Part I, Item 2, characters 52300–52558.)\n- **Risk going forward:** In the risk factors, Lattice said \"Further tariffs or export controls could limit our ability to ship products to customers in China and could reduce our revenue.\" (Part II, Item 1A, characters 78410–78537.)\n\nOnly two passages came back from the search. There may be other tariff discussion in the filing that I didn't retrieve."
+      ]
+    }
+  ],
+  "label": "answer"
+}

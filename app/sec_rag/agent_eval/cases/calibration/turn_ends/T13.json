@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "id": "T13",
+  "case_id": "B23",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "What did Lattice say in the first quarter of 2026 about buying AMI, and has the deal gone through?",
+      "agent": [
+        "Lattice resolved to a single catalog entry (CIK 0000855658). Next I'm searching for its Q1 2026 10-Q.",
+        "Found one bundle: the 10-Q for the period ending 2026-04-04, filed 2026-05-05. Next I'm indexing it.",
+        "The Q1 10-Q only gives the status as of early May. I'll check Lattice's most recent 10-Q for what happened after that.",
+        "**Q1 2026 10-Q (quarter ended April 4, 2026, filed May 5, 2026).** Lattice disclosed the AMI deal as a subsequent event in Note 14 (accession 0000855658-26-902301):\n\n- **Terms:** \"On May 4, 2026, the Company entered into an Agreement and Plan of Merger to acquire AMI for total consideration of approximately $720 million in cash and $480 million of the Company's common stock, subject to customary adjustments.\" That is about $1.2 billion in total (chars 41870–42119).\n- **Conditions:** \"Completion of the acquisition of AMI is subject to customary closing conditions, including regulatory approvals. There can be no assurance that the acquisition will be completed on the expected terms or at all.\" (chars 42610–42820)\n\n**Has the deal gone through?** I can't tell from the filings I have access to. The Q1 10-Q is the latest Lattice 10-Q in the index, so I have no later filing that would say whether the deal closed. As of that filing, the merger agreement was signed but the deal had not closed and was still subject to regulatory approvals.\n\nTo find out, check Lattice's Q2 and Q3 2026 10-Qs once they're available. Its 8-Ks and press releases are another place to look, and I can't search them with this tool."
+      ]
+    }
+  ],
+  "label": "answer"
+}

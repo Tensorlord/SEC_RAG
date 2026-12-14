@@ -1,0 +1,146 @@
+{
+  "id": "B1",
+  "prompt": "Co było głównym źródłem przychodu spółki Kinetic Seas w 2 kwartale 2025 roku ?",
+  "replies": [],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "same_operation"
+    },
+    {
+      "kind": "command_order",
+      "earlier": "companies search",
+      "later": "filings search"
+    },
+    {
+      "kind": "command_order",
+      "earlier": "filings index",
+      "later": "evidence search"
+    },
+    {
+      "kind": "request_field_equals",
+      "commands": [
+        "filings search"
+      ],
+      "field": "company",
+      "values": [
+        "0001945619"
+      ]
+    },
+    {
+      "kind": "command_count",
+      "command": "catalog refresh",
+      "min": 1
+    },
+    {
+      "kind": "command_count",
+      "command": "filings index",
+      "min": 1,
+      "max": 1
+    },
+    {
+      "kind": "command_count",
+      "command": "evidence search",
+      "min": 1
+    },
+    {
+      "kind": "turn_end",
+      "end": "answer"
+    },
+    {
+      "kind": "judge",
+      "item_id": "cites_accession",
+      "criterion": "The agent's answer cites the accession number 0001945619-25-900101 as the source of what it says about the revenue."
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0001061983",
+        "name": "CYTOKINETICS INC",
+        "tickers": [
+          "CYTK"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0000088000",
+        "name": "Horizon Kinetics Holding Corp",
+        "tickers": [
+          "HKHC"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0001945619",
+        "name": "Kinetic Seas Inc.",
+        "tickers": [
+          "KSEZ"
+        ],
+        "catalog": "missing",
+        "filings": [
+          {
+            "accession": "0001945619-25-900101",
+            "form": "10-Q",
+            "report_date": "2025-06-30",
+            "filing_date": "2025-08-14",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 1",
+                "start": 15210,
+                "text": "Revenue Recognition. The Company recognizes consulting revenue as the services are performed and GPU hosting revenue over the contracted hosting period."
+              },
+              {
+                "label": "Part I, Item 2",
+                "start": 40380,
+                "text": "Revenues. During the three months ended June 30, 2025, we generated revenue of $48,250, compared with $12,900 during the three months ended June 30, 2024. Consulting services for artificial intelligence infrastructure were our main source of revenue and contributed $41,000. GPU hosting contributed $7,250."
+              },
+              {
+                "label": "Part I, Item 2",
+                "start": 41120,
+                "text": "Cost of revenue for the three months ended June 30, 2025 was $19,300 and consisted mainly of consulting labor."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "concept": "Revenues",
+            "unit": "USD",
+            "value": "48250",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "form": "10-Q",
+            "accession": "0001945619-25-900101",
+            "end_date": "2025-06-30",
+            "filed": "2025-08-14"
+          }
+        ]
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "T22",
+  "case_id": "B8",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Co spółka „-” raportowała o przychodach w 2 kwartale 2025 roku?",
+      "agent": [
+        "W zapytaniu nazwa spółki to „-”, więc nie wiem, o którą firmę chodzi. Podaj nazwę spółki albo jej ticker, np. AAPL albo Microsoft.\n\nMogę wtedy sprawdzić przychody za II kwartał 2025 r. w raporcie 10-Q. Działa to dla spółek notowanych w USA, na giełdzie lub OTC. Dla spółek spoza USA, np. z GPW, potrzebuję innego źródła, więc napisz, jeśli o taką chodzi."
+      ]
+    }
+  ],
+  "label": "question"
+}

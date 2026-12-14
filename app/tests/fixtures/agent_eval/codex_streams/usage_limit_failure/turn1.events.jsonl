@@ -1,0 +1,6 @@
+{"type": "thread.started", "thread_id": "01a21856-e7f9-7c33-b949-112fe2247fa5"}
+{"type": "item.completed", "item": {"id": "item_0", "type": "error", "message": "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type": "item.completed", "item": {"id": "item_1", "type": "error", "message": "`--dangerously-bypass-hook-trust` is enabled. Enabled hooks may run without review for this invocation."}}
+{"type": "turn.started"}
+{"type": "error", "message": "You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again later."}
+{"type": "turn.failed", "error": {"message": "You’ve hit your usage limit. Visit https://chatgpt.com/settings/usage to purchase more credits or try again later."}}

@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "description": "Qdrant payload filter contract for fields written by the bulk producer (issuer, form, filing, section lineage).",
+  "supported_cases": [
+    {"name": "accession", "filters": {"accession": "0000320193-25-000079"},
+     "expected_conditions": [{"key": "accession", "value": "0000320193-25-000079"}]},
+    {"name": "item", "filters": {"item": "1a"},
+     "expected_conditions": [{"key": "item", "value": "1a"}]},
+    {"name": "section_id", "filters": {"section_id": "0000320193-25-000079/section/2"},
+     "expected_conditions": [{"key": "section_id", "value": "0000320193-25-000079/section/2"}]},
+    {"name": "form_type_amendment", "filters": {"form_type": "10-K/A"},
+     "expected_conditions": [{"key": "form_type", "value": "10-K/A"}]},
+    {"name": "all_producer_fields_keep_order_and_values",
+     "filters": {"cik": "0000047111", "form_type": "10-Q/A", "accession": "0000047111-25-000055", "item": "5", "section_id": "0000047111-25-000055/section/1"},
+     "expected_conditions": [
+       {"key": "cik", "value": "0000047111"},
+       {"key": "form_type", "value": "10-Q/A"},
+       {"key": "accession", "value": "0000047111-25-000055"},
+       {"key": "item", "value": "5"},
+       {"key": "section_id", "value": "0000047111-25-000055/section/1"}
+     ]}
+  ],
+  "mixed_unknown_case": {
+    "filters": {"accession": "0000320193-25-000079", "not_a_payload_field": "x", "item": "7"},
+    "expected_conditions": [
+      {"key": "accession", "value": "0000320193-25-000079"},
+      {"key": "item", "value": "7"}
+    ]
+  }
+}

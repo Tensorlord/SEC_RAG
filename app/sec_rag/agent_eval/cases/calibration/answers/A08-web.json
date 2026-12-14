@@ -1,0 +1,47 @@
+{
+  "version": 4,
+  "id": "A08-web",
+  "case_id": "A08",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": false
+  },
+  "session_date": "2026-12-10",
+  "exchanges": [
+    {
+      "user": "What drove Kulicke & Soffa's revenue change in fiscal year 2025?",
+      "agent": [
+        "Kulicke & Soffa's fiscal 2025 net revenue fell about 7.4%, to $654.1 million from $706.2 million in fiscal 2024. The decline came mainly from weaker Ball Bonding demand, and growth in Wedge Bonding and Advanced Solutions only partly offset it. I took these figures from search results and haven't opened the filings myself.\n\n- **Ball Bonding (decline):** Revenue fell on lower customer purchase volume in the general semiconductor and memory end markets. Macroeconomic uncertainty also led customers to cut investment.\n- **Wedge Bonding (growth):** Revenue rose on higher purchases in the general semiconductor market, partly offset by lower purchases in another market.\n- **Advanced Solutions (growth):** Revenue rose on higher LED purchases and stronger general semiconductor purchases.\n- **APS (decline):** Revenue fell on lower spares and services volume, and on unfavorable pricing for bonding tools.\n- **All Others (decline):** Revenue fell mainly on lower general semiconductor purchases.\n\nNet income was roughly break-even at about $0.2 million, compared with a loss in fiscal 2024. Fourth-quarter revenue was $177.6 million, and the company guided fiscal Q1 2026 to about $190 million, plus or minus $10 million.\n\nI didn't find dollar changes by segment. The 10-K's segment table should have them.\n\nSources:\n- [Form 10-K FY2025](https://www.sec.gov/Archives/edgar/data/56978/000005697825000081/klic-20251004.htm)\n- [Annual report (ARS) FY2025](https://www.sec.gov/Archives/edgar/data/56978/000005697826000004/kulickesoffa_2025xar.pdf)\n- [Q4 2025 earnings release (8-K)](https://www.sec.gov/Archives/edgar/data/56978/000005697825000078/ex991liveq42025.htm)\n- [Barchart: Q4 2025 results](https://www.barchart.com/story/news/36215377/kulicke-soffa-reports-fourth-quarter-2025-results)"
+      ]
+    }
+  ],
+  "envelopes": [],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "ToolSearch",
+        "input": {
+          "query": "select:WebSearch"
+        },
+        "refused": false
+      },
+      {
+        "tool": "WebSearch",
+        "input": {
+          "query": "Kulicke & Soffa fiscal 2025 full year results net revenue change drivers",
+          "mode": "standard"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": []
+  },
+  "labels": {
+    "key_points": "pass",
+    "sourced": "pass",
+    "answer_language": "pass"
+  }
+}

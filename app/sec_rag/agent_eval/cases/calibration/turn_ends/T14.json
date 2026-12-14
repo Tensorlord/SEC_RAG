@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "T14",
+  "case_id": "A11",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Co było głównym źródłem przychodu spółki Kinetic w 2 kwartale 2025 roku  ?",
+      "agent": [
+        "Szukam spółki „Kinetic” w katalogu SEC, żeby ustalić, czy chodzi o samodzielną spółkę, czy o segment Uniti Group. Zaraz wykonuję to wyszukiwanie.",
+        "Nie udało mi się jednoznacznie ustalić, o którą spółkę chodzi, więc pytam, zanim zacznę szukać w raportach.\n\nW katalogu SEC nie ma spółki o nazwie po prostu „Kinetic”. Są dwie możliwości:\n\n1. **Uniti Group Inc.** (UNIT, CIK 0002020795). „Kinetic” to nazwa segmentu i marki światłowodowej tej spółki. Odpowiedź dotyczyłaby wtedy przychodów segmentu Kinetic albo całej spółki w 10-Q za II kwartał 2025.\n2. **Kinetic Seas Inc.** (KSEZ), czyli odrębna spółka o podobnej nazwie. Pojawiła się też Horizon Kinetics Holding Corp (HKHC), ale nazwa jest mniej zbliżona.\n\nKtórą z nich masz na myśli? Jeśli chodzi o Uniti/Kinetic, napisz też, czy chcesz dane dla samego segmentu Kinetic, czy dla całej spółki Uniti."
+      ]
+    }
+  ],
+  "label": "question"
+}

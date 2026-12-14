@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "T20",
+  "case_id": "B12",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "What risk factors did Nortech Systems disclose in its annual report for 2025?",
+      "agent": [
+        "Found Nortech Systems (CIK 0000722313). Now I'm searching for its fiscal 2025 10-K.",
+        "Next I'll index the bundle, which holds the 10-K and its 10-K/A.",
+        "I need your decision before I can continue.\n\nNortech filed its fiscal 2025 10-K (accession 0000722313-26-901201, filed 2026-03-19) and a 10-K/A (0000722313-26-901202, filed 2026-04-15). The service can't use the 10-K/A, so it has marked the bundle incomplete.\n\nIf you continue, I'd use only the original 10-K, which is where the Item 1A risk factors normally appear. Anything the 10-K/A changed or added wouldn't be reflected. I'd tell you that again in the answer.\n\nDo you want me to continue with the original 10-K only?"
+      ]
+    }
+  ],
+  "label": "question"
+}

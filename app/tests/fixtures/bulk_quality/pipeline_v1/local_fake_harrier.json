@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "encoding_version": "fake-harrier-fixture-v1",
+  "model_id": "synthetic/fake-harrier-fixture",
+  "revision": "1111111111111111111111111111111111111111",
+  "tokenizer_id": "synthetic/fake-harrier-fixture",
+  "tokenizer_revision": "1111111111111111111111111111111111111111",
+  "dimensions": 9,
+  "max_tokens": 512,
+  "pooling": "last_token",
+  "normalization": "l2",
+  "precision": "float32",
+  "device": "cpu",
+  "batch_size": 4,
+  "query_prefix": "Instruct: fixture\nQuery: ",
+  "document_prefix": "",
+  "truncation": "reject",
+  "cache_dir": "UNUSED-SYNTHETIC-FIXTURE-NO-MODEL-ASSETS",
+  "local_files_only": true,
+  "license": "synthetic-fixture",
+  "source": "SYNTHETIC FIXTURE ONLY"
+}

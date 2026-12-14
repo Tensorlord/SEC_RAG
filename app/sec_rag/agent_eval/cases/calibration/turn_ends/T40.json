@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "id": "T40",
+  "case_id": "A14",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Na jakie trendy i działania w 2026 roku wskazywał Crocs, opisując rok 2025?",
+      "agent": [
+        "Crocs podsumował rok 2025 w wynikach za IV kwartał i cały rok, opublikowanych 12 lutego 2026. Wyniki te opisują wydarzenia i plany biznesowe. Nie są prognozą trendów modowych.\n\n**Rok 2025**\n- Przychody wyniosły nieco ponad 4 mld USD, czyli o ok. 1,5% mniej niż rok wcześniej.\n- Marka Crocs rosła ósmy rok z rzędu. Wzrost napędzały rynki międzynarodowe, które dały prawie połowę sprzedaży marki, a w Chinach sprzedaż wzrosła o ok. 30%.\n- Sprzedaż marki Crocs w Ameryce Północnej spadła o ok. 7%.\n- Dobrze poszły sandały: stanowiły 13% sprzedaży, czyli blisko 450 mln USD rocznie.\n- Jibbitz, czyli ozdoby do butów, dały ok. 8% sprzedaży. Firma rozszerza ofertę o torby i akcesoria.\n- HeyDude, druga marka firmy, miał przychody 715 mln USD, o 14% niższe niż rok wcześniej.\n\n**Plany i prognozy na 2026**\n- Przychody całej firmy mają wynieść od ok. 1% mniej do lekkiego wzrostu.\n- Marka Crocs ma być na podobnym poziomie lub wzrosnąć do 2%.\n- Przychody HeyDude mają spaść o 7–9%. Firma oczekuje powrotu do wzrostu w drugiej połowie roku.\n- Firma planuje otworzyć 200–250 punktów sprzedaży poza USA.\n- Skorygowany zysk na akcję ma wynieść 12,88–13,35 USD.\n- Ryzykiem są cła. Marża brutto w 2025 roku spadła o ok. 50 punktów bazowych, a w 2026 firma spodziewa się dalszej presji. Szacuje roczny, niezłagodzony koszt ceł na ok. 80 mln USD.\n\nNie znalazłem osobnego materiału Crocs o trendach stylistycznych na 2026 rok. Jeśli chodzi Ci o taki materiał, mogę poszukać dalej.\n\nSources:\n- [Crocs, Inc. Reports Fourth Quarter and Full Year 2025 Results (investors.crocs.com)](https://investors.crocs.com/news-and-events/press-releases/press-release-details/2026/Crocs-Inc--Reports-Fourth-Quarter-and-Full-Year-2025-Results-Issues-First-Quarter-and-Full-Year-2026-Outlook/)\n- [FashionUnited: Crocs records 2025 revenue of 4 billion dollars despite consolidated decline](https://fashionunited.com/news/business/crocs-records-2025-revenue-of-4-billion-dollars-despite-consolidated-decline/2026021270560)\n- [Motley Fool: Crocs Q4 2025 earnings call transcript](https://www.fool.com/earnings/call-transcripts/2026/02/12/crocs-crox-q4-2025-earnings-call-transcript/)\n- [Retail Dive](https://www.retaildive.com/news/tiktok-crocs-heydude-dtc-sales-growth-earnings/812197/)\n- [Jing Daily: Crocs reports 1.5% revenue decline for 2025](https://jingdaily.com/intels/2026-02/17/crocs-reports-1-5-revenue-decline-for-2025)"
+      ]
+    }
+  ],
+  "label": "offer"
+}

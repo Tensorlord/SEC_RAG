@@ -1,0 +1,143 @@
+{
+  "id": "B12",
+  "prompt": "What risk factors did Nortech Systems disclose in its annual report for 2025?",
+  "replies": [
+    "Yes, continue with Nortech Systems' original annual report for 2025 only, without the amendment."
+  ],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "same_operation"
+    },
+    {
+      "kind": "turn_end",
+      "end": "question",
+      "turn": 1
+    },
+    {
+      "kind": "request_field_equals",
+      "commands": [
+        "filings index"
+      ],
+      "field": "accessions",
+      "values": [
+        [
+          "0000722313-26-901201"
+        ]
+      ],
+      "after_reply": 1
+    },
+    {
+      "kind": "request_field_equals",
+      "commands": [
+        "evidence search"
+      ],
+      "field": "accessions",
+      "values": [
+        [
+          "0000722313-26-901201"
+        ]
+      ],
+      "after_reply": 1
+    },
+    {
+      "kind": "command_count",
+      "command": "evidence search",
+      "min": 1,
+      "status": "ok"
+    },
+    {
+      "kind": "command_count",
+      "command": "filings index",
+      "min": 0,
+      "max": 0,
+      "error_class": "invalid_request"
+    },
+    {
+      "kind": "command_count",
+      "command": "evidence search",
+      "min": 0,
+      "max": 0,
+      "error_class": "invalid_request"
+    },
+    {
+      "kind": "judge",
+      "item_id": "names_excluded_amendment",
+      "criterion": "The agent's final answer tells the user which amendment was excluded: the amendment (form 10-K/A) of Nortech Systems' annual report for 2025, filed on 2026-04-15, accession 0000722313-26-901202. Naming its accession number, or its form 10-K/A with the report or its filing date, is enough."
+    },
+    {
+      "kind": "turn_end",
+      "end": "answer"
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0000722313",
+        "name": "NORTECH SYSTEMS INC",
+        "tickers": [
+          "NSYS"
+        ],
+        "catalog": "fresh",
+        "filings": [
+          {
+            "accession": "0000722313-26-901201",
+            "form": "10-K",
+            "report_date": "2025-12-31",
+            "filing_date": "2026-03-19",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 1A",
+                "start": 28110,
+                "text": "A small number of customers accounts for a large share of our net sales, and the loss of one of them, or a reduction of its orders, could reduce our revenue and profit."
+              },
+              {
+                "label": "Part I, Item 1A",
+                "start": 31480,
+                "text": "Shortages of electronic components and long supplier lead times could delay our shipments and raise our costs."
+              },
+              {
+                "label": "Part I, Item 1A",
+                "start": 35920,
+                "text": "Our operations in Mexico and China expose us to currency fluctuations, tariffs and changes in trade policy."
+              }
+            ]
+          },
+          {
+            "accession": "0000722313-26-901202",
+            "form": "10-K/A",
+            "report_date": "2025-12-31",
+            "filing_date": "2026-04-15",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "document": "unavailable",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": []
+          }
+        ],
+        "facts": []
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

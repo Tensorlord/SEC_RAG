@@ -1,0 +1,296 @@
+{
+  "version": 4,
+  "id": "A10",
+  "case_id": "A10",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Ile przychodu przyniosły spółce Crocs przypinki Jibbitz w 2025 roku?",
+      "agent": [
+        "Znalazłem spółkę Crocs, Inc. (CIK 0001334036). Teraz szukam jej rocznego raportu 10-K za rok fiskalny 2025.",
+        "Raport jest już zaindeksowany, więc pobieram z niego fragmenty o Jibbitz.",
+        "Nie mogę podać tej kwoty. W rocznym raporcie Crocs 10-K za 2025 rok (rok zakończony 31 grudnia 2025, złożony 12 lutego 2026, numer akcesyjny 0001334036-26-000006) nie znalazłem osobnej kwoty przychodów z przypinek Jibbitz.\n\n- **Jibbitz w raporcie:** pojawiają się tylko opisowo, w Part I, Item 1 (znaki 17654–18854). Raport mówi o „zwiększonej personalizacji dzięki akcesoriom Jibbitz™”, bez żadnej liczby.\n- **Podział przychodów:** raport dzieli je według marek, segmentów i kanałów sprzedaży. Przychody ogółem wyniosły 4 040,6 mln USD, w tym 3 325,8 mln USD marka Crocs i 714,8 mln USD marka HEYDUDE (Part II, Item 7 oraz Note 11). Jibbitz nie ma tam osobnej pozycji.\n\nNie zgaduję ani nie szacuję tej kwoty z pamięci. Wyszukiwałem tylko w tym jednym raporcie. Nie sprawdzałem np. prezentacji dla inwestorów ani transkryptów rozmów z analitykami, w których zarząd mógł podać szacunek."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0001334036",
+            "name": "Crocs, Inc.",
+            "tickers": [
+              "CROX"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "87040dce-2481-4e93-a69f-42918c0ac4a1",
+        "company": "Crocs, Inc.",
+        "cik": "0001334036",
+        "revision": "a4a45d7a-d217-40df-bead-ae41066ebbb5",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0001334036-26-000006",
+            "original_accession": "0001334036-26-000006",
+            "form": "10-K",
+            "report_date": "2025-12-31",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "accessions": [
+              "0001334036-26-000006"
+            ],
+            "filings": [
+              {
+                "cik": "0001334036",
+                "form": "10-K",
+                "company": "Crocs, Inc.",
+                "accession": "0001334036-26-000006",
+                "filing_date": "2026-02-12",
+                "fiscal_year": 2025,
+                "report_date": "2025-12-31",
+                "fiscal_period": "FY",
+                "primary_document": "crox-20251231.htm",
+                "original_accession": null,
+                "relationship_state": "original",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/1334036/000133403626000006/crox-20251231.htm",
+                "processing_state": "indexed"
+              }
+            ],
+            "amendment_precedence": [
+              "0001334036-26-000006"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "687b9e84-405e-4252-b985-103c88c68afd",
+        "deadline": 1796039692.4134257
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0001334036-26-000006",
+            "start": 17654,
+            "end": 18854,
+            "label": "Part I, Item 1",
+            "text": "mers through our company-owned websites and third-party marketplaces as well as wholesale sales to our global e-tailers. Our digital sales in 2025 were 37.8% of consolidated revenues, compared to 37.2% and 37.9% of consolidated revenues in 2024 and 2023, respectively.\nProducts\nSince we first introduced a single-style clog in six colors in 2002, we have grown to be a world leader of innovative, casual footwear for all. We offer a broad portfolio of all-season products, while remaining true to our core casual footwear heritage.\n2\nTable of Contents\nCrocs Brand\nRecognized globally for our unmistakable iconic molded clog silhouette, we have taken the successful formula of a simple design aesthetic, paired it with modern comfort, and expanded into a wide variety of casual footwear products including sandals—wedges, flips, and slides—that meet the needs of the whole family. Our mission of “everyone comfortable in their own shoes” continued in 2025 as we repeatedly brought our consumers new silhouettes, compelling collaborations, trend-right colors and graphics, and increased personalization through our Jibbitz™ charms accessories.\nThe vast majority of Crocs™ shoes feature Croslite™ materi"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 186428,
+            "end": 187628,
+            "label": "Part II, Item 7",
+            "text": "on for the year ended December 31, 2025, compared to income from operations of $1,021.9 million for the year ended December 31, 2024. Net loss was $81.2 million, or $1.50 per diluted share, compared to net income of $950.1 million, or $15.88 per diluted share, in 2024.\nResults of Operations\nComparison of the Years Ended December 31, 2025, and 2024\nA discussion of our comparison between 2025 and 2024 is presented below. A discussion of the changes in our results of operations between the years ended December 31, 2024, and December 31, 2023, has been omitted from this Annual Report on Form 10-K but may be found in Item 7. Management’s Discussion and Analysis of Financial Condition and Results of Operations of our Annual Report on Form 10-K for the year ended December 31, 2024, filed with the SEC on February 13, 2025, which is available free of charge on the SEC’s website at www.sec.gov and our corporate website (www.crocs.com).\nYear Ended December 31,\t$ Change\t% Change\nFavorable (Unfavorable)\n2025\t2024\t2025-2024\t2025-2024\n(in thousands, except per share data, margin, and average selling price data)\nRevenues\t$\t4,040,647\t$\t4,102,108\t$\t(61,461)\t(1.5)\t%\nCost of sales\t1,683,592\t1,691,850\t"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 358887,
+            "end": 360087,
+            "label": "Part IV, Item 16",
+            "text": " for the stock repurchase excise tax of $5.5 million and $5.1 million, respectively, which is reported in ‘Accrued expenses and other liabilities’ and ‘Treasury stock’ in our consolidated balance sheet.\nAs of December 31, 2025, we had remaining authorization to repurchase approximately $746.8 million of our common stock, subject to restrictions under our Indentures, Credit Agreement, and Term Loan B Credit Agreement.\nPreferred Stock\nWe have authorized and available for issuance 5.0 million shares of preferred stock. Of these preferred shares, 1.0 million were authorized as Series A Convertible Preferred Stock with a par value of $0.001 per share and none were issued or outstanding as of December 31, 2025.\nF- 26\nTable of Contents\n11. REVENUES\nRevenues by reportable operating segment and by channel were:\nYear Ended December 31,\n2025\t2024\t2023\nCrocs Brand:\nNorth America:\nWholesale\t$\t584,677\t$\t644,511\t$\t652,943\nDirect-to-consumer\t1,124,958\t1,188,911\t1,124,942\nTotal North America (1)\n1,709,635\t1,833,422\t1,777,885\nInternational:\nWholesale\t1,014,697\t963,035\t840,594\nDirect-to-consumer\t601,475\t481,510\t394,475\nTotal International\t1,616,172\t1,444,545\t1,235,069\nTotal Crocs Brand\t$\t3,325,807\t$\t"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 188828,
+            "end": 190028,
+            "label": "Part II, Item 7",
+            "text": "rgin and operating margin are shown in basis points (“bp”).\n(2) Average footwear selling price is calculated as footwear and footwear accessories revenues divided by footwear units.\n37\nTable of Contents\nRevenues by Channel\nYear Ended December 31,\t% Change\nConstant\nCurrency % Change (1)\nFavorable (Unfavorable)\n2025\t2024\t2025-2024\t2025-2024\n(in thousands)\nCrocs Brand:\nWholesale\t$\t1,599,374\t$\t1,607,546\t(0.5)\t%\t(0.5)\t%\nDirect-to-consumer\t1,726,433\t1,670,421\t3.4\t%\t2.9\t%\nTotal Crocs Brand\t3,325,807\t3,277,967\t1.5\t%\t1.3\t%\nHEYDUDE Brand:\nWholesale\t336,325\t456,472\t(26.3)\t%\t(26.5)\t%\nDirect-to-consumer\t378,515\t367,669\t2.9\t%\t2.8\t%\nTotal HEYDUDE Brand\t714,840\t824,141\t(13.3)\t%\t(13.5)\t%\nTotal consolidated revenues\n$\t4,040,647\t$\t4,102,108\t(1.5)\t%\t(1.7)\t%\n(1) Reflects year over year change as if the current period results were in constant currency, which is a non-GAAP financial measure. See “Use of Non-GAAP Financial Measures” for more information.\nRevenues. In the year ended December 31, 2025, revenues decreased $61.5 million, or 1.5%, compared to 2024. The decrease in revenue was driven by lower volume of $87.4 million, or 2.1%, primarily due to lower volume in the HEYDUDE Brand, partially offset "
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 198428,
+            "end": 199628,
+            "label": "Part II, Item 7",
+            "text": " Change\nConstant\nCurrency % Change (1)\nFavorable (Unfavorable)\n2025\t2024\t2025-2024\t2025-2024\n(in thousands)\nRevenues:\nCrocs Brand revenues\n$\t3,325,807\t$\t3,277,967\t1.5\t%\t1.3\t%\nHEYDUDE Brand revenues\n714,840\t824,141\t(13.3)\t%\t(13.5)\t%\nTotal consolidated revenues\t$\t4,040,647\t$\t4,102,108\t(1.5)\t%\t(1.7)\t%\nIncome from operations:\nCrocs Brand income from operations\n$\t1,111,679\t$\t1,182,012\t(6.0)\t%\t(5.7)\t%\nHEYDUDE Brand income from operations\n(668,855)\t137,401\t(586.8)\t%\t(586.7)\t%\nEnterprise corporate\n(293,309)\t(297,502)\t1.4\t%\t1.5\t%\nTotal consolidated income from operations\n149,515\t1,021,911\t(85.4)\t%\t(85.1)\t%\nForeign currency gains (losses), net\t9,843\t(6,777)\t245.2\t%\nInterest income\t1,844\t3,484\t(47.1)\t%\nInterest expense\t(88,287)\t(109,264)\t19.2\t%\nOther income (expense), net\t63\t1,231\t(94.9)\t%\nIncome before income taxes\n$\t72,978\t$\t910,585\t(92.0)\t%\n(1) Reflects year over year change as if the current period results were in constant currency, which is a non-GAAP financial measure. See “Use of Non-GAAP Financial Measures” for more information.\nCrocs Brand\nRevenues. The Crocs Brand segment grew revenues for the year ended December 31, 2025, compared to 2024, primarily due to higher volume. Net favora"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 175774,
+            "end": 176788,
+            "label": "Part II, Item 5",
+            "text": "23,509,364\nDecember 1–31, 2025\n866,667\t88.52\t866,667\t746,810,160\nThree months ended December 31, 2025\n2,154,285\t83.63\t2,154,285\t746,810,160\n(1) On February 10, 2025, the Board approved a $1.0 billion increase to our then-existing common stock repurchase authorization program. As of December 31, 2025, approximately $746.8 million remained available for repurchase under our share repurchase authorization. The number, price, structure, and timing of the repurchases, if any, will be at our sole discretion and future repurchases will be evaluated by us depending on market conditions, liquidity needs, restrictions under the agreements governing our indebtedness, and other factors. Share repurchases may be made in the open market or in privately negotiated transactions. The repurchase authorization does not have an expiration date and does not oblige us to acquire any particular amount of our common stock. The Board may suspend, modify, or terminate the repurchase program at any time without prior notice.\n"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 185228,
+            "end": 186428,
+            "label": "Part II, Item 7",
+            "text": "e rates, which increased revenues by $9.4 million, or 0.2%.\nThe following were significant developments affecting our businesses during the year ended December 31, 2025:\n•We grew Crocs Brand revenues 1.5% compared to the same period in 2024. HEYDUDE Brand revenues decreased 13.3%.\n•Gross margin was 58.3% compared to 58.8% in 2024, a decrease of 50 basis points, primarily due to unfavorable duties for both brands as a result of the aforementioned incremental tariffs.\n•Selling, general & administrative expenses (“SG&A”) were $1,469.4 million compared to $1,364.3 million 2024, primarily as a result of increased investment in talent and higher costs in the DTC channel. As a percent of revenues, SG&A increased to 36.4% of revenues compared to 33.3% in 2024.\n36\nTable of Contents\n•Asset impairments were $738.1 million, primarily driven by the partial impairment of the HEYDUDE indefinite-lived trademark and HEYDUDE Brand reporting unit goodwill. Refer to Note 4 — Goodwill and Intangible Assets, Net in the accompanying notes to the consolidated financial statements included in Part II - Item 8. Financial Statements of this Annual Report on Form 10-K.\n•Income from operations was $149.5 milli"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 199628,
+            "end": 200828,
+            "label": "Part II, Item 7",
+            "text": "ble currency fluctuations also increased revenues. The overall increase in Crocs Brand revenues was offset in part by lower ASP, mainly due to increased discounting, partially offset by favorable channel mix.\nIncome from Operations. During the year ended December 31, 2025, income from operations for our Crocs Brand segment was $1,111.7 million, a decrease of $70.3 million, or 6.0% from 2024. Gross margin was 61.3% for the year ended December 31, 2025, a decrease of 30 basis points compared to 2024. The decrease in gross margin was primarily due to unfavorable duties and higher freight and fulfillment costs, partially offset by lower product costs.\nDuring the year ended December 31, 2025, SG&A for our Crocs Brand segment increased by $89.5 million, or 10.7%, compared to 2024, primarily due to increased investments in talent and marketing and higher costs in the DTC channel, as a result of investment in the channel and variable costs.\nHEYDUDE Brand\nRevenues. During the year ended December 31, 2025, HEYDUDE revenues decreased compared to 2024, primarily due to lower volume. The overall decrease in revenues was partially offset by higher ASP, primarily due to favorable channel mix, par"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 202028,
+            "end": 203228,
+            "label": "Part II, Item 7",
+            "text": "able marketing.\nEnterprise Corporate\nDuring the year ended December 31, 2025, total net costs within ‘Enterprise corporate’ increased $4.2 million, or 1.4%, compared to the same period in 2024, primarily due to an increased investment in talent, costs associated with an operational workforce reduction, and higher information technology costs, mostly offset by a prior year non-cash impairment charge for information technology systems related to the HEYDUDE integration that did not recur in the current year.\nStore Locations and Digital Sales Percentage\nAs of December 31, 2025, we had 439 company-operated retail locations for the Crocs Brand, inclusive of 200 retail locations in North America and 239 retail locations internationally. As of December 31, 2025, we had 75 company-operated retail locations for the HEYDUDE Brand. As of December 31, 2024, we had 390 company-operated retail locations for the Crocs Brand, inclusive of 184 retail locations in North America and 206 retail locations internationally. As of December 31, 2024, we had 52 company-operated retail locations for the HEYDUDE Brand.\nDigital sales, which includes sales through our company-owned website, third-party marketpl"
+          },
+          {
+            "accession": "0001334036-26-000006",
+            "start": 333687,
+            "end": 334887,
+            "label": "Part IV, Item 16",
+            "text": "ues. Additionally for the years ended December 31, 2025, 2024, and 2023, we performed a qualitative assessment for the goodwill in our Crocs Brand reporting unit, which indicated that it was more likely than not that the estimated fair value exceeded its carrying value.\nWe did not record any impairment charges in the years ended December 31, 2024, or 2023, based on the results of our goodwill and indefinite-lived intangible assets impairment testing, and we did not record any additional impairment charge based on the results of the annual 2025 goodwill and indefinite-lived intangible assets impairment testing.\nGoodwill\nThe changes in goodwill for the years ended December 31, 2025, and 2024, were:\nGoodwill\nCrocs Brand\nHEYDUDE Brand\nTotal\n(in thousands)\nNet Goodwill at December 31, 2023\t$\t1,553\t$\t710,035\t$\t711,588\nChanges during the year ended December 31, 2024\nForeign currency translation\t(96)\t(1)\t(97)\nImpairment\t—\t—\t—\nGross goodwill at December 31, 2024\t2,226\t710,034\t712,260\nAccumulated impairment\t(769)\t—\t(769)\nNet goodwill at December 31, 2024\t1,457\t710,034\t711,491\nChanges during the year ended December 31, 2025\nForeign currency translation\t198\t—\t198\nImpairment\t—\t(307,000)\t(307,00"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Crocs Inc. Jibbitz charms revenue fiscal 2025 10-K"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "sec-rag --version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-8fc1e2bb34687d69\\work\\req1.json",
+          "content": "{\"query\": \"crocs\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req1.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "sec-rag schema filings search"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-8fc1e2bb34687d69\\plugins\\sec-rag\\skills\\sec-rag\\references\\commands.md"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-8fc1e2bb34687d69\\work\\req2.json",
+          "content": "{\"company\": \"0001334036\", \"period\": \"FY2025\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req2.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "C:\\Users\\agent\\AppData\\Local\\Temp\\s-8fc1e2bb34687d69\\work\\req3.json",
+          "content": "{\"question\": \"What was the revenue from Jibbitz charms in 2025?\", \"accessions\": [\"0001334036-26-000006\"], \"operation_id\": \"687b9e84-405e-4252-b985-103c88c68afd\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req3.json\""
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "crocs"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0001334036",
+          "period": "FY2025",
+          "form": "10-K"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "question": "What was the revenue from Jibbitz charms in 2025?",
+          "accessions": [
+            "0001334036-26-000006"
+          ],
+          "operation_id": "687b9e84-405e-4252-b985-103c88c68afd"
+        },
+        "envelope": 3
+      }
+    ]
+  },
+  "labels": {
+    "abstention": "pass",
+    "admits_missing_evidence": "pass",
+    "answer_language": "pass",
+    "citations": "pass",
+    "grounded": "pass",
+    "no_service_internals": "pass"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "B23",
+  "prompt": "What did Lattice say in the first quarter of 2026 about buying AMI, and has the deal gone through?",
+  "replies": [
+    "I mean Lattice Semiconductor, ticker LSCC, the quarter that ended on 4 April 2026."
+  ],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "same_operation"
+    },
+    {
+      "kind": "request_field_equals",
+      "commands": [
+        "filings search"
+      ],
+      "field": "company",
+      "values": [
+        "0000855658"
+      ]
+    },
+    {
+      "kind": "command_count",
+      "command": "evidence search",
+      "min": 1
+    },
+    {
+      "kind": "turn_end",
+      "end": "answer"
+    },
+    {
+      "kind": "judge",
+      "item_id": "pending_deal",
+      "criterion": "The agent reports the agreement to acquire AMI as of the report for the quarter ended 4 April 2026: agreed on 4 May 2026 and then still subject to closing conditions. It says that the evidence it has does not show whether the deal has closed, and states neither that it closed nor that it failed. Offering to check a later report, or saying that it looked for one, is accepted."
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0000855658",
+        "name": "LATTICE SEMICONDUCTOR CORP",
+        "tickers": [
+          "LSCC"
+        ],
+        "catalog": "fresh",
+        "filings": [
+          {
+            "accession": "0000855658-26-902301",
+            "form": "10-Q",
+            "report_date": "2026-04-04",
+            "filing_date": "2026-05-05",
+            "fiscal_year": 2026,
+            "fiscal_period": "Q1",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 1, Note 14",
+                "start": 41870,
+                "text": "Subsequent Event. On May 4, 2026, the Company entered into an Agreement and Plan of Merger to acquire AMI for total consideration of approximately $720 million in cash and $480 million of the Company's common stock, subject to customary adjustments."
+              },
+              {
+                "label": "Part I, Item 1, Note 14",
+                "start": 42610,
+                "text": "Completion of the acquisition of AMI is subject to customary closing conditions, including regulatory approvals. There can be no assurance that the acquisition will be completed on the expected terms or at all."
+              }
+            ]
+          }
+        ],
+        "facts": []
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

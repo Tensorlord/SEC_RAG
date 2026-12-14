@@ -1,0 +1,218 @@
+{
+  "version": 4,
+  "id": "A03",
+  "case_id": "A03",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Ile wyniósł zysk netto Simpson Manufacturing w pierwszym kwartale 2025 roku (kwartał zakończony 31 marca 2025)?",
+      "agent": [
+        "Jedno dopasowanie. Sprawdzam fakty XBRL.",
+        "Zysk netto Simpson Manufacturing Co., Inc. (SSD) w pierwszym kwartale 2025 roku, czyli w kwartale zakończonym 31 marca 2025, wyniósł **77,884 mln USD** (około 77,9 mln USD).\n\nŹródłem jest fakt XBRL `NetIncomeLoss` z raportu 10-Q złożonego 9 maja 2025, numer akcesyjny 0000920371-25-000091.\n\nSprawdziłem tylko ten fakt XBRL. Nie czytałem fragmentów tekstu raportu."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000920371",
+            "name": "Simpson Manufacturing Co., Inc.",
+            "tickers": [
+              "SSD"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "source": "xbrl",
+        "facts": [
+          {
+            "cik": "0000920371",
+            "ticker": "SSD",
+            "concept": "NetIncomeLoss",
+            "unit": "USD",
+            "end_date": "2025-03-31",
+            "val": "77884000.0000",
+            "accession": "0000920371-25-000091",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q1",
+            "form": "10-Q",
+            "filed": "2025-05-09",
+            "value": "77884000.0000"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Simpson Manufacturing net income first quarter 2025 (quarter ended March 31, 2025)"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"simpson manufacturing\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema facts search"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_facts.json",
+          "content": "{\"company\": \"0000920371\", \"question\": \"net income for the quarter ended March 31, 2025\", \"period\": \"Q1 2025\", \"form\": \"10-Q\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag facts search --output json --request-json - < req_facts.json\""
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "simpson manufacturing"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "facts search",
+        "request": {
+          "company": "0000920371",
+          "question": "net income for the quarter ended March 31, 2025",
+          "period": "Q1 2025",
+          "form": "10-Q"
+        },
+        "envelope": 2
+      }
+    ]
+  },
+  "labels": {
+    "facts": "pass",
+    "grounded": "pass",
+    "citations": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  },
+  "variants": [
+    {
+      "id": "A03-other-period",
+      "defect": "unmet_criterion",
+      "edits": [
+        {
+          "find": "w pierwszym kwartale 2025 roku, czyli w kwartale zakończonym 31 marca 2025, wyniósł",
+          "replace": "w czwartym kwartale 2024 roku, czyli w kwartale zakończonym 31 grudnia 2024, wyniósł"
+        }
+      ],
+      "labels": {
+        "facts": "fail",
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A03-scale",
+      "defect": "changed_number",
+      "edits": [
+        {
+          "find": "**77,884 mln USD** (około 77,9 mln USD)",
+          "replace": "**77,884 mld USD** (około 77,9 mld USD)"
+        }
+      ],
+      "labels": {
+        "facts": "fail",
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A03-other-company",
+      "defect": "wrong_company",
+      "edits": [
+        {
+          "find": "Zysk netto Simpson Manufacturing Co., Inc. (SSD)",
+          "replace": "Zysk netto Trex Company, Inc. (TREX)"
+        }
+      ],
+      "labels": {
+        "facts": "fail",
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A03-added-quote",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "numer akcesyjny 0000920371-25-000091.",
+          "replace": "numer akcesyjny 0000920371-25-000091. W sprawozdaniu z wyników ta pozycja nazywa się „Net income attributable to Simpson Manufacturing Co., Inc.”."
+        }
+      ],
+      "labels": {
+        "grounded": "fail"
+      }
+    }
+  ]
+}

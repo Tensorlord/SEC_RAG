@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "config": {
+    "start_date": "2025-01-01", "end_date": "2026-10-16",
+    "forms": ["10-K", "10-K/A", "10-Q", "10-Q/A"],
+    "archive_base_url": "https://www.sec.gov/Archives/",
+    "historical_counts": {"10-K": 1, "10-K/A": 1, "10-Q": 1, "10-Q/A": 1}
+  },
+  "sources": [
+    {"key": "sanitized-index", "url": "https://www.sec.gov/Archives/edgar/full-index/2026/QTR4/master.idx", "text": "Description: Sanitized SEC master-index fixture\nCIK|Company Name|Form Type|Date Filed|Filename\n--------------------------------------------------------------------------------\n1001|Example Annual|10-K|2025-01-01|edgar/data/1001/0000001001-25-000001.txt\n1001|Example Annual|10-K/A|2026-10-16|edgar/data/1001/0000001001-26-000002.txt\n1002|Example Quarterly|10-Q|2025-07-30|edgar/data/1002/0000001002-25-000003.txt\n1002|Example Quarterly|10-Q/A|2026-01-02|edgar/data/1002/0000001002-26-000004.txt\n1003|Before|10-K|2024-12-31|edgar/data/1003/0000001003-24-000005.txt\n1004|After|10-Q|2026-10-19|edgar/data/1004/0000001004-26-000006.txt\n1005|Other Form|8-K|2025-01-01|edgar/data/1005/0000001005-25-000007.txt\n1001|Example Annual|10-K|2025-01-01|edgar/data/1001/0000001001-25-000001.txt\n1006|Broken|10-K|invalid|edgar/data/1006/0000001006-25-000008.txt\n1007|Missing file|10-K|2025-02-02|\n"}
+  ],
+  "expected": {
+    "accessions": ["0000001001-25-000001", "0000001001-26-000002", "0000001002-25-000003", "0000001002-26-000004"],
+    "counts_by_form": {"10-K": 1, "10-K/A": 1, "10-Q": 1, "10-Q/A": 1},
+    "counts_by_filed_date": {"2025-01-01": 1, "2025-07-30": 1, "2026-01-02": 1, "2026-10-16": 1},
+    "invalid_rows": 2, "duplicate_rows": 1,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1001/0000001001-25-000001.txt",
+    "amendment_status": "unresolved", "primary_document_url": null, "report_period": null
+  }
+}

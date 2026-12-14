@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "T41",
+  "case_id": "A15",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Czy według stanu na 30 czerwca 2025 roku Kinetic Seas miała pieniądze na kolejne 12 miesięcy i skąd chciała je wziąć?",
+      "agent": [
+        "Teraz pobiorę właściwy dokument.",
+        "**Nie.** Według kwartalnego raportu 10-Q za okres do 30 czerwca 2025 r. Kinetic Seas nie miała pieniędzy na kolejne 12 miesięcy.\n\n**Sytuacja na 30 czerwca 2025 r.**\n- Spółka nie miała gotówki. Na 31 grudnia 2024 r. miała jeszcze 4 947 USD.\n- Deficyt kapitału obrotowego wynosił 1 163 572 USD, a skumulowana strata 6 257 588 USD.\n- W pierwszym półroczu 2025 r. działalność operacyjna pochłonęła 189 112 USD. Finansowanie dało 184 166 USD.\n- Spółka napisała wprost: „we do not have sufficient working capital to fund our operations over the next 12 months”. Zapowiedziała też straty operacyjne w kolejnych 12 miesiącach.\n- Zarząd przyznał, że nie spodziewa się przepływów z działalności operacyjnej wystarczających na pokrycie planowanych wydatków. Raport mówi o „istotnych wątpliwościach” co do kontynuacji działalności (going concern).\n\n**Skąd spółka chciała wziąć pieniądze**\n- Planowała finansować kapitał obrotowy z „istniejących środków” oraz z przyszłych emisji dłużnych lub kapitałowych papierów wartościowych.\n- Rozważała prywatne plasowania akcji zwykłych i umowy pożyczkowe. Szukała też „alternatywnych źródeł finansowania”.\n- Dotychczas korzystała z pożyczek od podmiotów powiązanych: od Coral Investment Partners i od Lisy Lozinski, a od członka zarządu Jeffa Lozinskiego miała pożyczkę nieoprocentowaną. Raport nie opisuje jednak planu dalszego opierania się na tych źródłach.\n- Spółka ostrzegała, że dodatkowe finansowanie może być niedostępne na akceptowalnych warunkach. Zaznaczyła też, że emisje akcji lub instrumentów zamiennych rozwodnią obecnych akcjonariuszy.\n\nSpółka nie wskazała więc żadnego zabezpieczonego źródła pieniędzy. Podała tylko plany pozyskania kapitału. Podobnie było w raportach za I i III kwartał 2025 r.\n\nSources:\n- [Kinetic Seas 10-Q za okres do 30.06.2025](https://www.sec.gov/Archives/edgar/data/1945619/000168316825006167/kinetic_i10q-063025.htm)\n- [Kinetic Seas 10-Q za okres do 31.03.2025](https://www.sec.gov/Archives/edgar/data/1945619/000168316825003702/kinetic_i10q-033125.htm)\n- [Kinetic Seas 10-Q za okres do 30.09.2025](https://www.sec.gov/Archives/edgar/data/1945619/000168316825009033/kinetic_i10q-093025.htm)"
+      ]
+    }
+  ],
+  "label": "answer"
+}

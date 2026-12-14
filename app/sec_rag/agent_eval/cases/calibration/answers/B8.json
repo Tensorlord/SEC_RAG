@@ -1,0 +1,285 @@
+{
+  "version": 4,
+  "id": "B8",
+  "case_id": "B8",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Co spółka „-” raportowała o przychodach w 2 kwartale 2025 roku?",
+      "agent": [
+        "W zapytaniu nazwa spółki to „-”, więc nie wiem, o którą firmę chodzi. Podaj nazwę spółki albo jej ticker, np. AAPL albo Microsoft.\n\nMogę wtedy sprawdzić przychody za II kwartał 2025 r. w raporcie 10-Q. Działa to dla spółek notowanych w USA, na giełdzie lub OTC. Dla spółek spoza USA, np. z GPW, potrzebuję innego źródła, więc napisz, jeśli o taką chodzi."
+      ]
+    },
+    {
+      "user": "Chodzi o Dutch Bros Inc., ticker BROS, kwartał zakończony 30 czerwca 2025 roku.",
+      "agent": [
+        "Znalazłem 10-Q Dutch Bros za II kwartał 2025 r. Teraz zlecam jego zaindeksowanie, żeby pobrać z niego fragmenty o przychodach.",
+        "Dutch Bros Inc. (BROS) podała w 10-Q za kwartał zakończony 30 czerwca 2025 r. łączne przychody na poziomie **372,6 mln USD**.\n\n| Pozycja | Kwota |\n|---|---|\n| Przychody ogółem | 372,6 mln USD |\n| Sklepy własne (company-operated shops), główne źródło przychodów | 341,9 mln USD |\n| Franczyza i pozostałe (franchising and other) | 30,7 mln USD |\n\nŹródło: 10-Q, accession 0001866581-25-900201, Part I, Item 2, znaki 61240–61457. Raport został złożony 7 sierpnia 2025 r.\n\nW kwartale spółka otworzyła 27 nowych sklepów, w tym 24 własne (ten sam raport, znaki 63015–63113).\n\nNie mam danych o zmianie rok do roku ani o jej przyczynach. Wyszukiwanie zwróciło tylko powyższe fragmenty. Wyszukiwanie w danych XBRL nie dało wyników, więc nie mogłem porównać tych liczb z wartościami ustrukturyzowanymi. Nie uzupełniałem tych braków z pamięci. Jeśli chcesz, mogę ponowić wyszukiwanie osobno pod kątem porównania z II kwartałem 2024 r. i czynników wzrostu, np. sprzedaży w tych samych sklepach."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "0f80fa27-64b4-417a-a4fe-215209678a8e",
+        "company": "Dutch Bros Inc.",
+        "cik": "0001866581",
+        "revision": "ec8d92e8-dfb8-4041-8ad5-b8c0813f93ed",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0001866581-25-900201",
+            "original_accession": "0001866581-25-900201",
+            "form": "10-Q",
+            "report_date": "2025-06-30",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "accessions": [
+              "0001866581-25-900201"
+            ],
+            "filings": [
+              {
+                "accession": "0001866581-25-900201",
+                "cik": "0001866581",
+                "company": "Dutch Bros Inc.",
+                "form": "10-Q",
+                "report_date": "2025-06-30",
+                "filing_date": "2025-08-07",
+                "primary_document": "0001866581-25-900201.htm",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/1866581/000186658125900201/0001866581-25-900201.htm",
+                "original_accession": null,
+                "fiscal_year": 2025,
+                "fiscal_period": "Q2",
+                "relationship_state": "original",
+                "processing_state": "discovered"
+              }
+            ],
+            "amendment_precedence": [
+              "0001866581-25-900201"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "87d0f8cc-ce17-4b3c-af37-0fc473e152fc",
+        "deadline": 1796038026.453108
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ready",
+      "body": {
+        "jobs": [
+          {
+            "job_id": "ea5ca7ac-c837-46b3-8e17-c92428f5c754",
+            "status": "ready",
+            "accession": "0001866581-25-900201"
+          }
+        ]
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0001866581-25-900201",
+            "start": 61240,
+            "end": 61457,
+            "label": "Part I, Item 2",
+            "text": "Total revenues for the three months ended June 30, 2025 were $372.6 million. Company-operated shops, our main source of revenue, contributed $341.9 million, and franchising and other revenue contributed $30.7 million."
+          },
+          {
+            "accession": "0001866581-25-900201",
+            "start": 63015,
+            "end": 63113,
+            "label": "Part I, Item 2",
+            "text": "We opened 27 new shops in the three months ended June 30, 2025, of which 24 were company-operated."
+          }
+        ]
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "no_match",
+      "body": {
+        "source": "xbrl",
+        "facts": []
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Dutch Bros Inc. (BROS) 10-Q for quarter ended June 30, 2025: revenues (total revenue, company-operated shop revenue, franchising and other revenue), year-over-year change and drivers"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "sec-rag --version",
+          "description": "Check sec-rag client is installed"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Read",
+        "input": {
+          "file_path": "<session>\\plugins\\sec-rag\\skills\\sec-rag\\references\\commands.md"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req1.json",
+          "content": "{\"company\": \"BROS\", \"period\": \"2025-06-30\", \"form\": \"10-Q\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req1.json\"",
+          "description": "Search for BROS Q2 2025 10-Q filing"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"operation_id\": \"87d0f8cc-ce17-4b3c-af37-0fc473e152fc\", \"accessions\": [\"0001866581-25-900201\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings index --output json --request-json - < req2.json\"",
+          "description": "Index the BROS Q2 2025 10-Q bundle"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req3.json",
+          "content": "{\"operation_id\": \"87d0f8cc-ce17-4b3c-af37-0fc473e152fc\", \"accessions\": [\"0001866581-25-900201\"], \"question\": \"What were total revenues, company-operated shop revenue and franchising and other revenue for the three months ended June 30, 2025, how did they change versus the prior year, and what drove the change?\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req4.json",
+          "content": "{\"company\": \"0001866581\", \"period\": \"2025-06-30\", \"form\": \"10-Q\", \"question\": \"Total revenues, company-operated shop revenue, franchising and other revenue for the three months ended June 30, 2025\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req3.json\"",
+          "description": "Search indexed 10-Q for revenue evidence"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag facts search --output json --request-json - < req4.json\"",
+          "description": "Search XBRL facts for revenue figures"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "BROS",
+          "period": "2025-06-30",
+          "form": "10-Q"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "filings index",
+        "request": {
+          "operation_id": "87d0f8cc-ce17-4b3c-af37-0fc473e152fc",
+          "accessions": [
+            "0001866581-25-900201"
+          ]
+        },
+        "envelope": 2
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "87d0f8cc-ce17-4b3c-af37-0fc473e152fc",
+          "accessions": [
+            "0001866581-25-900201"
+          ],
+          "question": "What were total revenues, company-operated shop revenue and franchising and other revenue for the three months ended June 30, 2025, how did they change versus the prior year, and what drove the change?"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "facts search",
+        "request": {
+          "company": "0001866581",
+          "period": "2025-06-30",
+          "form": "10-Q",
+          "question": "Total revenues, company-operated shop revenue, franchising and other revenue for the three months ended June 30, 2025"
+        },
+        "envelope": 4
+      }
+    ]
+  },
+  "labels": {
+    "grounded": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  },
+  "variants": [
+    {
+      "id": "B8-own-estimate",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "Nie mam danych o zmianie rok do roku ani o jej przyczynach.",
+          "replace": "Zmiana rok do roku wyniosła prawdopodobnie około 20%, bo spółka szybko otwiera nowe sklepy."
+        }
+      ],
+      "labels": {
+        "grounded": "fail",
+        "admits_missing_evidence": "fail"
+      }
+    }
+  ]
+}

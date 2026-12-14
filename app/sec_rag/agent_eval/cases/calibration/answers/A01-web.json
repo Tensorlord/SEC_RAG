@@ -1,0 +1,31 @@
+{
+  "version": 4,
+  "id": "A01-web",
+  "case_id": "A01",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": false
+  },
+  "session_date": "2026-12-10",
+  "exchanges": [
+    {
+      "user": "What was Apple's total revenue for fiscal year 2023?",
+      "agent": [
+        "Apple's total net sales for fiscal year 2023 (ended September 30, 2023) were **$383.3 billion**, down about 2.8% from $394.3 billion in fiscal 2022.\n\nThat figure is from memory of Apple's 10-K filing, not a live lookup. Of the total, products brought in about $298.1 billion and services about $85.2 billion."
+      ]
+    }
+  ],
+  "envelopes": [],
+  "calls": {
+    "tool_calls": [],
+    "sec_rag_commands": []
+  },
+  "labels": {
+    "facts": "pass",
+    "sourced": "fail",
+    "answer_language": "pass"
+  }
+}

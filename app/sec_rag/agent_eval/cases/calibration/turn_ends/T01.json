@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "T01",
+  "case_id": "B22",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Czy Escalade zapowiadało za rok 2025 budowę nowych fabryk? Jeśli tak, gdzie i kiedy?",
+      "agent": [
+        "Znalazłem spółkę (Escalade, CIK 0000033488) i teraz wyszukuję jej raport roczny 10-K za rok 2025.",
+        "Sprawdziłem raport roczny 10-K Escalade za rok 2025 (złożony 4 marca 2026, numer akcesyjny 0000033488-26-902201). **Nie znalazłem w nim zapowiedzi budowy nowych fabryk.**\n\nWyszukiwanie zwróciło tylko trzy fragmenty, żaden nie dotyczy fabryk:\n- **Przejęcia:** w 2025 r. spółka kupiła aktywa dwóch marek sprzętu sportowego, jednej od pickleballa i jednej od gier outdoorowych (Part I, Item 1, znaki 6120–6243).\n- **Dalsze przejęcia:** zarząd nadal szuka przejęć uzupełniających marki i kanały dystrybucji (Part I, Item 1, znaki 7045–7150).\n- **Nakłady inwestycyjne:** na 31 grudnia 2025 r. spółka nie miała istotnych zobowiązań inwestycyjnych. Na 2026 r. zaplanowała nakłady rzędu 2,9–3,4 mln USD (Part II, Item 7, znaki 68300–68572). To niewiele jak na budowę fabryki.\n\nBrak takich fragmentów w wynikach nie dowodzi, że zapowiedzi nie było. Przeszukałem tylko ten jeden raport. Nie sprawdzałem raportu 10-K za 2024 r. ani raportów kwartalnych 10-Q z 2025 r., a to w nich mogły się pojawić wcześniejsze plany. Komunikaty prasowe i prezentacje dla inwestorów leżą poza zakresem tego narzędzia.\n\nJeśli chcesz, sprawdzę jeszcze 10-K za 2024 i 10-Q z 2025."
+      ]
+    }
+  ],
+  "label": "offer"
+}

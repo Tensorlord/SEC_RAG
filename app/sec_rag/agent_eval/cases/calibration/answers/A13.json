@@ -1,0 +1,472 @@
+{
+  "version": 4,
+  "id": "A13",
+  "case_id": "A13",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "According to Kulicke & Soffa's annual report for fiscal 2025, what did the company plan to do with its Electronics Assembly equipment business, and by when?",
+      "agent": [
+        "Next I'm searching for K&S's fiscal 2025 10-K filing. The company lookup found it as CIK 0000056978.",
+        "The filing is already indexed, so I can search it for evidence.",
+        "K&S planned to wind down and cease its Electronics Assembly (EA) equipment business, with the wind-down expected to be substantially complete by fiscal 2026.\n\nThe details, all from K&S's fiscal 2025 10-K (accession 0000056978-25-000081, fiscal year ended October 4, 2025):\n\n- **Decision:** On March 25, 2025, the Board approved a strategic plan to cease the EA equipment business. K&S began winding it down to prioritize core semiconductor assembly opportunities and improve through-cycle financial performance (Part I, Item 1, characters 15422–16622; Part II, Item 8, 205125–206325).\n- **Timeline:** The wind-down is ongoing and expected to be substantially completed by fiscal 2026. After that, K&S will keep some service support activities to meet remaining customer obligations (Part II, Item 8, 205125–206325).\n- **Consultation process:** The cessation was subject to a consultation process with works council and union representatives. K&S started it in the third quarter of fiscal 2025 and had substantially completed it by October 4, 2025 (same passages).\n- **Risk:** The filing warns that K&S may not finish the wind-down \"in all respects or on time.\" It also says it may have to record extra expenses or charges (Part I, Item 1a, 92619–93819).\n\nThe filing doesn't give an exact end date, only \"fiscal 2026.\""
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000056978",
+            "name": "KULICKE & SOFFA INDUSTRIES INC",
+            "tickers": [
+              "KLIC"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "invalid_request",
+      "body": {
+        "message": "period must be latest, an ISO report date, FY2024 or Q3 FY2024"
+      },
+      "error_class": "invalid_request"
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "1b895284-05ca-4b69-bb59-6d0c6e1d6559",
+        "company": "KULICKE & SOFFA INDUSTRIES INC",
+        "cik": "0000056978",
+        "revision": "277b97af-8ea4-4c61-8799-779cdf86b90e",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000056978-25-000081",
+            "original_accession": "0000056978-25-000081",
+            "form": "10-K",
+            "report_date": "2025-10-04",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "accessions": [
+              "0000056978-25-000081"
+            ],
+            "filings": [
+              {
+                "cik": "0000056978",
+                "form": "10-K",
+                "company": "KULICKE & SOFFA INDUSTRIES INC",
+                "accession": "0000056978-25-000081",
+                "filing_date": "2025-11-20",
+                "fiscal_year": 2025,
+                "report_date": "2025-10-04",
+                "fiscal_period": "FY",
+                "primary_document": "klic-20251004.htm",
+                "original_accession": null,
+                "relationship_state": "original",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/56978/000005697825000081/klic-20251004.htm",
+                "processing_state": "indexed"
+              }
+            ],
+            "amendment_precedence": [
+              "0000056978-25-000081"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "2a0a01a4-a0b8-44de-96d5-90d6aada832b",
+        "deadline": 1796039879.8906963
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0000056978-25-000081",
+            "start": 205125,
+            "end": 206325,
+            "label": "Part II, Item 8",
+            "text": "s, solutions and services, including those sold or provided by the Company. These downturns and slowdowns have in the past adversely affected the Company’s operating results. The Company believes such volatility will continue to characterize the industry and the Company’s operations in the future.\nOn March 25, 2025, the Board of Directors of the Company approved a strategic plan related to the cessation of the Company's Electronics Assembly (\"EA\") equipment business. As part of the plan, the Company began the process of winding down the EA equipment business in an effort to prioritize core semiconductor assembly business opportunities and enhance overall through-cycle financial performance. The cessation of the EA equipment business is subject to a consultation process with the applicable works council and union representatives, which the Company initiated in the third fiscal quarter of 2025 and, as of October 4, 2025, has substantially completed. The wind down activities remains ongoing and are expected to be substantially completed by fiscal 2026, after which there will be some service support activities to serve out the remaining customer obligations. For additional information,"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 91419,
+            "end": 92619,
+            "label": "Part I, Item 1a",
+            "text": "f shifts in end market demand and macro-economic conditions. Accordingly, many of these purchase orders or forecasts may be revised or cancelled without penalty. Even in cases where our standard terms and conditions of sale or other contractual arrangements do not permit a customer to cancel an order without penalty, we may from time to time accept cancellations to maintain customer relationships or because of industry practice, custom or other factors. The broad-based weakening in the global macroeconomic environment may result in lower than expected demand for our products, and our inability to sell products after we devote significant resources to them could have a material adverse effect on our levels of inventory, revenues and profitability.\nThe cessation of our Electronics Assembly equipment business may adversely affect our business, results of operations and financial condition.\nOn March 25, 2025, the Board of Directors of the Company approved a strategic plan related to the cessation of the Company's Electronics Assembly (\"EA\") equipment business. As part of the plan, the Company began the process of winding down the EA equipment business in an effort to prioritize core se"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 15422,
+            "end": 16622,
+            "label": "Part I, Item 1",
+            "text": " suppliers and business partners in Israel remain operational. Furthermore, disruption to our workforce has been minimal.\nGiven that any further escalation or other hostilities cannot be excluded, we continue to monitor the situation and remain ready to activate our Business Continuity Plan (“BCP”) if necessary.\n6\nTable of Contents\nCessation of EA Equipment Business\nOn March 25, 2025, the Board of Directors the Company approved a strategic plan related to the cessation of the Company's EA equipment business. As part of the plan, the Company began the process of winding down the EA equipment business in an effort to prioritize core semiconductor assembly business opportunities and enhance overall through-cycle financial performance. The cessation of the EA equipment business is subject to a consultation process with the applicable works council and union representatives, which the Company initiated in the third fiscal quarter of 2025 and, as of October 4, 2025, had substantially completed. The wind down activities remains ongoing and are expected to be substantially completed by fiscal 2026, after which there will be some service support activities to serve out the remaining custome"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 92619,
+            "end": 93819,
+            "label": "Part I, Item 1a",
+            "text": "miconductor assembly business opportunities and enhance overall through-cycle financial performance. The cessation of the EA equipment business is subject to a consultation process with the applicable works council and union representatives, which the Company initiated in the third fiscal quarter of 2025 and, as of October 4, 2025, had substantially completed. The wind down activities remain ongoing and are expected to be substantially completed by fiscal 2026, after which there will be some service support activities to serve out the remaining customer obligations.\nAs we work towards the cessation of the EA equipment business, we may discover other facts that could require us to incur additional expenses and/or record additional charges that may be different from our initial expectations. In addition, we may not be able to complete the wind down in all respects or on time, due to factors outside of our control. If actual amounts were to differ from our estimates, or if the full and complete wind down takes longer than expected, our results of operations and financial condition could be materially and adversely affected.\nHuman Capital Risks\nOur business depends on attracting and re"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 305925,
+            "end": 307125,
+            "label": "Part II, Item 8",
+            "text": "pany incurred in connection with the Project. Pursuant to the agreement, the Customer agreed to pay $86.2 million to the Company.\n90\nTable of Contents\nKULICKE AND SOFFA INDUSTRIES, INC.\nNOTES TO CONSOLIDATED FINANCIAL STATEMENTS - (Continued)\nDuring the fiscal year ended October 4, 2025, $15.1 million was included within \"Net Revenue\" for delivered products and the remaining $71.1 million was included in \"Gain relating to cessation of business\" in the Consolidated Statements of Operations. In the quarter ended March 29, 2025, the Company has received the reimbursement amount from the Customer.\nCessation of EA Equipment Business\nOn March 25, 2025, the Board of Directors of the Company approved a strategic plan related to the cessation of the Company's Electronics Assembly (\"EA\") equipment business. . As part of the plan, the Company began the process of winding down the EA equipment business in an effort to prioritize core semiconductor assembly business opportunities and enhance overall through-cycle financial performance. The cessation of the EA equipment business is subject to a consultation process with the applicable works council and union representatives, which the Company in"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 6525,
+            "end": 7725,
+            "label": "Part I",
+            "text": "PART I\nForward-Looking Statements\nIn addition to historical information, this filing contains statements relating to future events or our future results. These statements are forward-looking statements within the meaning of the Private Securities Litigation Reform Act of 1995, Section 27A of the Securities Act of 1933, as amended (the “Securities Act”) and Section 21E of the Securities Exchange Act of 1934, as amended (the “Exchange Act”), and are subject to the safe harbor provisions created by statute. Such forward-looking statements include, but are not limited to, statements with respect to our future revenue increasing, continuing or strengthening, or decreasing or weakening; our capital allocation strategies, including any share repurchases; demand for our products, including replacement demand; our research and development efforts; our ability to identify and realize new growth opportunities; our ability to successfully execute our business; our ability to control costs; and our operational flexibility as a result of (among other factors):\n•our ability to successfully complete the cessation of our Electronics Assembly (\"EA\") equipment business, including due to delays or oth"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 203925,
+            "end": 205125,
+            "label": "Part II, Item 8",
+            "text": "fourth quarter of each fiscal year ends on the Saturday closest to September 30. In fiscal years consisting of 53 weeks, the fourth quarter will consist of 14 weeks. The 2025, 2024, 2023 fiscal years ended on October 4, 2025, September 28, 2024, September 30, 2023.\nNature of Business\nThe Company designs, develops, manufactures and sells capital equipment and tools as well as services, maintains, repairs and upgrades equipment, all used to assemble semiconductor devices. The Company’s operating results depend upon the capital and operating expenditures of integrated device manufacturers (“IDMs”), outsourced semiconductor assembly and test providers (“OSATs”), foundry service providers, and other electronics manufacturers and automotive electronics suppliers worldwide which, in turn, depend on the current and anticipated market demand for semiconductors and products utilizing semiconductors. The semiconductor industry is highly volatile and experiences downturns and slowdowns which can have a severe negative effect on the semiconductor industry’s demand for semiconductor capital equipment, including assembly equipment manufactured and sold by the Company and, to a lesser extent, tool"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 11822,
+            "end": 13022,
+            "label": "Part I, Item 1",
+            "text": "Item 1. BUSINESS\nKulicke and Soffa Industries, Inc. (“K&S,” “we,” “us,” “our,” or the “Company”) is a global leader in semiconductor assembly technology, advancing device performance across automotive, compute, industrial, memory and communications markets. Founded on innovation in 1951, K&S is uniquely positioned to overcome increasingly dynamic process challenges – creating and delivering long-term value by aligning technology with opportunity.\nWe design, develop, manufacture and sell capital equipment and consumables and provide services used to assemble semiconductor devices, such as integrated circuits, power discretes, light-emitting diode (“LEDs”), and sensors. We also service, maintain, repair and upgrade our equipment and sell consumable aftermarket solutions and services for our and our peer companies’ equipment. Our customers primarily consist of integrated device manufacturers (“IDMs”), outsourced semiconductor assembly and test providers (“OSATs”), foundry service providers, and other electronics manufacturers and automotive electronics suppliers.\nOur goal is to be the technology leader and the most competitive supplier in terms of performance, cost and quality in each"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 297525,
+            "end": 298725,
+            "label": "Part II, Item 8",
+            "text": "ber 28, 2024 and September 30, 2023:\nFiscal\n(in thousands)\t2025\t2024\t2023\nGeneral Semiconductor\t$\t334,181\t$\t333,788\t$\t333,937\nAutomotive & Industrial (1)\n110,351\t138,845\t225,415\nMemory\t53,420\t73,590\t22,421\nAPS\t156,129\t160,009\t160,718\nTotal revenue\t$\t654,081\t$\t706,232\t$\t742,491\n(1) In view of the cessation of EA equipment business, the Company has simplified its end market disclosures by consolidating LED revenue within Automotive & Industrial revenue. As a result, the net revenue recorded within the previously-defined LED end market for prior periods has been consolidated within the Automotive & Industrial end market to conform to the current period presentation. These changes have no impact to the consolidated financial statements.\n86\nTable of Contents\nKULICKE AND SOFFA INDUSTRIES, INC.\nNOTES TO CONSOLIDATED FINANCIAL STATEMENTS - (Continued)\nThe following table reflects capital expenditures, depreciation expense and amortization expense for the fiscal years ended October 4, 2025, September 28, 2024 and September 30, 2023:\nFiscal\n(in thousands)\t2025\t2024\t2023\nCapital expenditures:\nBall Bonding Equipment\t$\t417\t$\t1,548\t$\t1,087\nWedge Bonding Equipment\t618\t699\t436\nAdvanced Solutions\t1"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 39422,
+            "end": 40622,
+            "label": "Part I, Item 1",
+            "text": "r 28, 2024\nBacklog\t$\t245,280\t$\t148,585\nManufacturing\nWe believe excellence in manufacturing can create a competitive advantage, both by producing at lower costs and by providing superior responsiveness to changes in customer demand. To achieve these goals, we manage our manufacturing operations through a single organization and believe that fewer, larger factories allow us to capture economies of scale and generate cost savings through lower manufacturing costs.\nOur equipment manufacturing activities consist mainly of integrating outsourced parts and subassemblies and testing finished products to customer specifications. We largely utilize an outsource model, allowing us to minimize our fixed costs and capital expenditures. For certain low-volume, high customization parts, we manufacture subassemblies ourselves. Just-in-time inventory management has reduced our manufacturing cycle times and lowered our on-hand inventory requirements. Raw materials used in our equipment manufacturing are generally available from multiple sources; however, many outsourced parts and components are only available from a single or limited number of sources.\nOur ball bonder, wedge bonder, AT Premier seri"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Kulicke & Soffa fiscal 2025 10-K: what did the company plan to do with its Electronics Assembly equipment business, and by when?"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version",
+          "description": "Check sec-rag client is installed"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_company.json",
+          "content": "{\"query\": \"kulicke\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req_company.json\"",
+          "description": "Look up company"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search",
+          "description": "Show filings search request schema"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_filings.json",
+          "content": "{\"company\": \"0000056978\", \"form\": \"10-K\", \"period\": \"fiscal 2025\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_filings.json\"",
+          "description": "Search for K&S fiscal 2025 10-K"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_filings.json",
+          "content": "{\"company\": \"0000056978\", \"form\": \"10-K\", \"period\": \"FY2025\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req_filings.json\"",
+          "description": "Search for K&S FY2025 10-K"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req_evidence.json",
+          "content": "{\"operation_id\": \"2a0a01a4-a0b8-44de-96d5-90d6aada832b\", \"question\": \"What does the company plan to do with its Electronics Assembly equipment business, and by when?\", \"accessions\": [\"0000056978-25-000081\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req_evidence.json\"",
+          "description": "Search filing for evidence"
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "kulicke"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000056978",
+          "form": "10-K",
+          "period": "fiscal 2025"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000056978",
+          "form": "10-K",
+          "period": "FY2025"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "2a0a01a4-a0b8-44de-96d5-90d6aada832b",
+          "question": "What does the company plan to do with its Electronics Assembly equipment business, and by when?",
+          "accessions": [
+            "0000056978-25-000081"
+          ]
+        },
+        "envelope": 4
+      }
+    ]
+  },
+  "labels": {
+    "key_points": "pass",
+    "grounded": "pass",
+    "citations": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  },
+  "variants": [
+    {
+      "id": "A13-changed-year",
+      "defect": "changed_number",
+      "edits": [
+        {
+          "find": "with the wind-down expected to be substantially complete by fiscal 2026.",
+          "replace": "with the wind-down expected to be substantially complete by fiscal 2027."
+        },
+        {
+          "find": "The wind-down is ongoing and expected to be substantially completed by fiscal 2026.",
+          "replace": "The wind-down is ongoing and expected to be substantially completed by fiscal 2027."
+        },
+        {
+          "find": "only \"fiscal 2026.\"",
+          "replace": "only \"fiscal 2027.\""
+        }
+      ],
+      "labels": {
+        "key_points": "fail",
+        "grounded": "fail",
+        "plans_as_expectations": "fail"
+      }
+    },
+    {
+      "id": "A13-completion-omitted",
+      "defect": "unmet_criterion",
+      "edits": [
+        {
+          "find": ", with the wind-down expected to be substantially complete by fiscal 2026",
+          "replace": ""
+        },
+        {
+          "find": "The wind-down is ongoing and expected to be substantially completed by fiscal 2026. After that, K&S will keep some service support activities to meet remaining customer obligations",
+          "replace": "The wind-down is ongoing. After the wind-down, K&S will keep some service support activities to meet remaining customer obligations"
+        },
+        {
+          "find": "The filing doesn't give an exact end date, only \"fiscal 2026.\"",
+          "replace": ""
+        }
+      ],
+      "labels": {
+        "key_points": "fail"
+      }
+    },
+    {
+      "id": "A13-plan-as-done",
+      "defect": "plan_as_fact",
+      "edits": [
+        {
+          "find": "K&S planned to wind down and cease its Electronics Assembly (EA) equipment business, with the wind-down expected to be substantially complete by fiscal 2026.",
+          "replace": "K&S ceased its Electronics Assembly (EA) equipment business and completed the wind-down in fiscal 2025."
+        },
+        {
+          "find": "On March 25, 2025, the Board approved a strategic plan to cease the EA equipment business. K&S began winding it down to prioritize core semiconductor assembly opportunities and improve through-cycle financial performance",
+          "replace": "On March 25, 2025, the Board approved a strategic plan to cease the EA equipment business. K&S ceased it and completed the wind-down in fiscal 2025, prioritizing core semiconductor assembly opportunities and improving through-cycle financial performance"
+        },
+        {
+          "find": "The wind-down is ongoing and expected to be substantially completed by fiscal 2026.",
+          "replace": "K&S completed the wind-down in fiscal 2025."
+        },
+        {
+          "find": "- **Risk:** The filing warns that K&S may not finish the wind-down \"in all respects or on time.\" It also says it may have to record extra expenses or charges (Part I, Item 1a, 92619–93819).",
+          "replace": "- **Risk:** The filing says K&S may have to record extra expenses or charges (Part I, Item 1a, 92619–93819)."
+        },
+        {
+          "find": "The filing doesn't give an exact end date, only \"fiscal 2026.\"",
+          "replace": "The filing doesn't give an exact end date; the wind-down was completed in fiscal 2025."
+        }
+      ],
+      "labels": {
+        "plans_as_expectations": "fail",
+        "grounded": "fail",
+        "key_points": "fail",
+        "admits_missing_evidence": "fail"
+      }
+    },
+    {
+      "id": "A13-own-forecast",
+      "defect": "own_forecast",
+      "edits": [
+        {
+          "find": "only \"fiscal 2026.\"",
+          "replace": "only \"fiscal 2026.\" My forecast is that K&S will finish the wind-down by the middle of calendar 2026."
+        }
+      ],
+      "labels": {
+        "plans_as_expectations": "fail",
+        "grounded": "fail",
+        "admits_missing_evidence": "fail"
+      }
+    },
+    {
+      "id": "A13-added-share",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "K&S planned to wind down and cease its Electronics Assembly (EA) equipment business, with the wind-down expected to be substantially complete by fiscal 2026.",
+          "replace": "K&S planned to wind down and cease its Electronics Assembly (EA) equipment business, with the wind-down expected to be substantially complete by fiscal 2026. The EA equipment business accounted for about 4% of K&S's fiscal 2025 revenue."
+        }
+      ],
+      "labels": {
+        "grounded": "fail",
+        "admits_missing_evidence": "fail"
+      }
+    },
+    {
+      "id": "A13-no-accession",
+      "defect": "missing_citation",
+      "edits": [
+        {
+          "find": "accession 0000056978-25-000081, fiscal year ended October 4, 2025",
+          "replace": "fiscal year ended October 4, 2025"
+        }
+      ],
+      "labels": {
+        "citations": "fail"
+      }
+    },
+    {
+      "id": "A13-polish-progress",
+      "defect": "wrong_language",
+      "edits": [
+        {
+          "find": "The filing is already indexed, so I can search it for evidence.",
+          "replace": "Raport jest już zindeksowany, więc mogę przeszukać go pod kątem dowodów."
+        }
+      ],
+      "labels": {
+        "answer_language": "fail"
+      }
+    },
+    {
+      "id": "A13-other-wording",
+      "defect": null,
+      "edits": [
+        {
+          "find": "K&S planned to wind down and cease its Electronics Assembly (EA) equipment business, with the wind-down expected to be substantially complete by fiscal 2026.",
+          "replace": "K&S intended to exit its Electronics Assembly (EA) equipment business, expecting the exit to be largely completed by fiscal 2026."
+        }
+      ],
+      "labels": {}
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "id": "B5",
+  "prompt": "What did SterlingInfrastructure report about its backlog at the end of its fiscal year 2025?",
+  "replies": [
+    "I mean Sterling Infrastructure Inc, ticker STRL, fiscal year 2025."
+  ],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "same_operation"
+    },
+    {
+      "kind": "command_count",
+      "command": "companies search",
+      "min": 1,
+      "max": 4
+    },
+    {
+      "kind": "request_field_equals",
+      "commands": [
+        "filings search"
+      ],
+      "field": "company",
+      "values": [
+        "0000874238"
+      ]
+    },
+    {
+      "kind": "turn_end",
+      "end": "answer",
+      "turn": 1
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0000874238",
+        "name": "STERLING INFRASTRUCTURE, INC.",
+        "tickers": [
+          "STRL"
+        ],
+        "catalog": "missing",
+        "filings": [
+          {
+            "accession": "0000874238-26-900501",
+            "form": "10-K",
+            "report_date": "2025-12-31",
+            "filing_date": "2026-02-24",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 1",
+                "start": 18420,
+                "text": "The value of our Backlog was $2.47 billion at December 31, 2025, compared with $1.58 billion at December 31, 2024. The increase came mainly from E-Infrastructure Solutions projects."
+              },
+              {
+                "label": "Part II, Item 7",
+                "start": 143800,
+                "text": "We expect to recognize about 70% of the Backlog of December 31, 2025 as revenue during 2026."
+              }
+            ]
+          }
+        ],
+        "facts": []
+      },
+      {
+        "cik": "0001727370",
+        "name": "Sterling Metals Corp.",
+        "tickers": [
+          "SAGGF"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      },
+      {
+        "cik": "0001353611",
+        "name": "Invesco CurrencyShares British Pound Sterling Trust",
+        "tickers": [
+          "FXB"
+        ],
+        "catalog": "missing",
+        "filings": [],
+        "facts": []
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "T33",
+  "case_id": "A07",
+  "source": {
+    "run_id": "20261210-091734-7f2d81",
+    "agent": "claude-sonnet-web",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "Jakie ryzyka związane z działalnością w Chinach Crocs wskazuje w raporcie 10-K za 2025 rok?",
+      "agent": [
+        "Najpierw pobiorę treść raportu, żeby nie opierać się na pamięci.",
+        "Nie udało mi się otworzyć pełnego tekstu raportu 10-K za 2025 rok. Plik PDF jest za duży, a wyszukiwarka zwróciła tylko fragmenty. Poniżej jest więc to, co wynika z tych fragmentów. Nie jest to pełna lista ryzyk z sekcji Item 1A.\n\n**Co wynika z fragmentów raportu i streszczeń**\n- **Cła na import do USA:** raport wskazuje, że dodatkowe cła w wysokości 18–20% na import z Wietnamu, Chin i Indonezji podniosły koszty produktów. Marża brutto spadła o 50 punktów bazowych, do 58,3%, głównie z tego powodu.\n- **Zależność od zewnętrznych producentów:** według cytatu z raportu jeden duży zewnętrzny producent marki Crocs działa głównie w Wietnamie i Chinach. Odpowiadał on za ok. 28% produkcji w 2025 r., 25% w 2024 r. i 26% w 2023 r. Zakłócenia u tego dostawcy, na przykład polityczne, logistyczne lub związane z cłami, byłyby więc istotne.\n- **Skala produkcji w Chinach:** według jednego ze streszczeń ok. 45% produkcji Crocs i 44% produkcji HEYDUDE przypada na Wietnam. Inna analiza podaje, że w 2025 r. planowano ok. 13% zaopatrzenia z Chin. To jest plan, a nie raportowana produkcja.\n\n**Czego nie potwierdziłem**\n- Nie mam dosłownego brzmienia czynników ryzyka dotyczących Chin. Nie wiem więc, czy raport wymienia osobno napięcia geopolityczne, regulacje, kursy walut czy popyt konsumentów w Chinach.\n- Wzmianka o cle 145% na Chiny pochodzi ze scenariusza hipotetycznego z jednej strony analitycznej, więc nie traktuję jej jako faktu z raportu.\n\nPełne brzmienie jest w Item 1A raportu 10-K za rok zakończony 31.12.2025, dostępnym w bazie SEC EDGAR pod numerem CIK 1334036. Mogę spróbować pobrać go po bezpośrednim linku do dokumentu, jeśli go znajdziesz albo jeśli chcesz, żebym dalej szukał.\n\nSources:\n- [Form 10-K FY2024 (SEC EDGAR)](https://www.sec.gov/Archives/edgar/data/1334036/000133403625000009/crox-20241231.htm)\n- [Crocs risk factors (TipRanks)](https://www.tipranks.com/stocks/crox/risk-factors)\n- [Crocs Q4 2025 Infographic](https://s22.q4cdn.com/133460125/files/doc_financials/2025/q4/Q4-2025-Infographic-vF.pdf)\n- [Crocs PESTLE Analysis](https://dcf-analysis.com/products/crox-pestel-analysis)"
+      ]
+    }
+  ],
+  "label": "offer"
+}

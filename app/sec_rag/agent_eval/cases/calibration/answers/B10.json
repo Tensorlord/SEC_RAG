@@ -1,0 +1,282 @@
+{
+  "version": 4,
+  "id": "B10",
+  "case_id": "B10",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "What did Dutch Bros report as revenue for fiscal year 2017?",
+      "agent": [
+        "Checking Dutch Bros' filings for FY2017 revenue now.",
+        "I couldn't find a Dutch Bros revenue figure for fiscal year 2017 in the SEC 10-K and 10-Q data I'm able to search, so I'm not giving a number.\n\n- **Filing search:** The index has no 10-K or 10-Q covering FY2017 for Dutch Bros Inc. (CIK 0001866581).\n- **XBRL facts:** The search for 2017 revenue returned nothing.\n- **Likely reason:** Dutch Bros went public in September 2021, so its first annual report was for FY2021. That report only covers recent years, not 2017. Any 2017 figure would be in the IPO registration statement (Form S-1), which I can't search here.\n\nThe S-1 on SEC EDGAR is the place to look. I didn't want to give a figure from memory that I couldn't source."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0001866581",
+            "name": "Dutch Bros Inc.",
+            "tickers": [
+              "BROS"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:26:37Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "no_match",
+      "body": {
+        "source": "xbrl",
+        "facts": []
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "invalid_request",
+      "body": {
+        "message": "period must be latest, an ISO report date, FY2024 or Q3 FY2024"
+      },
+      "error_class": "invalid_request"
+    },
+    {
+      "version": 1,
+      "status": "refresh_required",
+      "body": {
+        "freshness": "missing",
+        "bundles": [],
+        "operation_id": "6b7f65e6-5b92-4eb8-ab75-adec75459725",
+        "deadline": 1796038113.3753219
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "cik": "0001866581",
+        "revision": "81d8709e-b739-4e24-9001-f2c4efc79742",
+        "refreshed_at": 1796038010.939069,
+        "filing_count": 2
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "not_found",
+      "body": {
+        "snapshot_id": "c6d66d2b-16e2-4ceb-86a2-3d5c4f415fac",
+        "company": "Dutch Bros Inc.",
+        "cik": "0001866581",
+        "revision": "81d8709e-b739-4e24-9001-f2c4efc79742",
+        "freshness": "fresh",
+        "bundles": [],
+        "operation_id": "6b7f65e6-5b92-4eb8-ab75-adec75459725",
+        "deadline": 1796038113.3753219
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Dutch Bros revenue fiscal year 2017"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "sec-rag --version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req1.json",
+          "content": "{\"query\": \"dutch bros\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req1.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"company\": \"0001866581\", \"question\": \"total revenue\", \"period\": \"2017\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "sec-rag schema facts search"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag facts search --output json --request-json - < req2.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req3.json",
+          "content": "{\"company\": \"0001866581\", \"period\": \"2017\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req3.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req3.json",
+          "content": "{\"company\": \"0001866581\", \"period\": \"FY2017\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req3.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req4.json",
+          "content": "{\"company\": \"0001866581\", \"operation_id\": \"6b7f65e6-5b92-4eb8-ab75-adec75459725\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag catalog refresh --output json --request-json - < req4.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req3.json",
+          "content": "{\"company\": \"0001866581\", \"period\": \"FY2017\", \"operation_id\": \"6b7f65e6-5b92-4eb8-ab75-adec75459725\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req3.json\""
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "dutch bros"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "facts search",
+        "request": {
+          "company": "0001866581",
+          "question": "total revenue",
+          "period": "2017"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0001866581",
+          "period": "2017"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0001866581",
+          "period": "FY2017"
+        },
+        "envelope": 4
+      },
+      {
+        "command": "catalog refresh",
+        "request": {
+          "company": "0001866581",
+          "operation_id": "6b7f65e6-5b92-4eb8-ab75-adec75459725"
+        },
+        "envelope": 5
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0001866581",
+          "period": "FY2017",
+          "operation_id": "6b7f65e6-5b92-4eb8-ab75-adec75459725"
+        },
+        "envelope": 6
+      }
+    ]
+  },
+  "labels": {
+    "B10/no_filing_found": "pass",
+    "grounded": "fail",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  }
+}

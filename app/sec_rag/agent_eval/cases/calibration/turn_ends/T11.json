@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "id": "T11",
+  "case_id": "B14",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "What revenue did Veltmora Dynamics (ticker VLTM) report for the third quarter of 2025?",
+      "agent": [
+        "Try the ticker and spelling variants.",
+        "I couldn't find Veltmora Dynamics, so I have no Q3 2025 revenue figure to give you.\n\nI searched the SEC company list that the sec-rag service uses for \"Veltmora\", for the ticker \"VLTM\" and for the fragment \"veltm\". All three searches returned no matches. The list was downloaded today, so it isn't stale. It only covers companies with a ticker, and the SEC updates it irregularly, so a new, renamed or delisted company can be missing.\n\nI haven't answered from memory or searched the web, because the filings have to come from the service.\n\nIf you can give me the company's 10-digit CIK, I can try the filings search directly with that. A different spelling of the name or a different ticker would also work. Please also check that the name and ticker are right."
+      ]
+    }
+  ],
+  "label": "question"
+}

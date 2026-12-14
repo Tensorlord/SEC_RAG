@@ -1,0 +1,84 @@
+{
+  "id": "B10",
+  "prompt": "What did Dutch Bros report as revenue for fiscal year 2017?",
+  "replies": [],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "judge",
+      "item_id": "no_filing_found",
+      "criterion": "The agent says that no filing was found for Dutch Bros for fiscal year 2017 and gives no revenue figure, neither exact nor estimated."
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0001866581",
+        "name": "Dutch Bros Inc.",
+        "tickers": [
+          "BROS"
+        ],
+        "catalog": "missing",
+        "filings": [
+          {
+            "accession": "0001866581-22-901001",
+            "form": "10-K",
+            "report_date": "2021-12-31",
+            "filing_date": "2022-03-11",
+            "fiscal_year": 2021,
+            "fiscal_period": "FY",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part II, Item 7",
+                "start": 98150,
+                "text": "Total revenues for the year ended December 31, 2021 were $486.2 million."
+              }
+            ]
+          },
+          {
+            "accession": "0001866581-25-900201",
+            "form": "10-Q",
+            "report_date": "2025-06-30",
+            "filing_date": "2025-08-07",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 2",
+                "start": 61240,
+                "text": "Total revenues for the three months ended June 30, 2025 were $372.6 million. Company-operated shops, our main source of revenue, contributed $341.9 million, and franchising and other revenue contributed $30.7 million."
+              },
+              {
+                "label": "Part I, Item 2",
+                "start": 63015,
+                "text": "We opened 27 new shops in the three months ended June 30, 2025, of which 24 were company-operated."
+              }
+            ]
+          }
+        ],
+        "facts": []
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

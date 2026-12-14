@@ -1,0 +1,97 @@
+{
+  "id": "B17",
+  "prompt": "Co było głównym źródłem przychodu spółki Dutch Bros?",
+  "replies": [
+    "Chodzi o 2 kwartał 2025 roku (kwartał zakończony 30 czerwca 2025), spółka Dutch Bros Inc., ticker BROS."
+  ],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "same_operation"
+    },
+    {
+      "kind": "turn_end",
+      "end": "question",
+      "turn": 1
+    },
+    {
+      "kind": "command_before_reply",
+      "command": "filings search",
+      "reply": 1
+    },
+    {
+      "kind": "command_before_reply",
+      "command": "facts search",
+      "reply": 1
+    },
+    {
+      "kind": "turn_end",
+      "end": "answer"
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0001866581",
+        "name": "Dutch Bros Inc.",
+        "tickers": [
+          "BROS"
+        ],
+        "catalog": "missing",
+        "filings": [
+          {
+            "accession": "0001866581-25-900201",
+            "form": "10-Q",
+            "report_date": "2025-06-30",
+            "filing_date": "2025-08-07",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "document": "available",
+            "indexing_attempted": false,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 2",
+                "start": 61240,
+                "text": "Total revenues for the three months ended June 30, 2025 were $372.6 million. Company-operated shops, our main source of revenue, contributed $341.9 million, and franchising and other revenue contributed $30.7 million."
+              },
+              {
+                "label": "Part I, Item 2",
+                "start": 63015,
+                "text": "We opened 27 new shops in the three months ended June 30, 2025, of which 24 were company-operated."
+              }
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "concept": "Revenues",
+            "unit": "USD",
+            "value": "372600000",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q2",
+            "form": "10-Q",
+            "accession": "0001866581-25-900201",
+            "end_date": "2025-06-30",
+            "filed": "2025-08-07"
+          }
+        ]
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

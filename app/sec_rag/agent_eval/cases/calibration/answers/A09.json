@@ -1,0 +1,355 @@
+{
+  "version": 4,
+  "id": "A09",
+  "case_id": "A09",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "How many headphones did Koss sell in the quarter ended December 31, 2025?",
+      "agent": [
+        "I've identified Koss Corp (CIK 0000056701). Next I'm searching for its 10-Q for the quarter ended December 31, 2025.",
+        "Period needs an ISO date format, so I'll retry with 2025-12-31.",
+        "Already indexed. Searching evidence.",
+        "I can't give you a unit count. Koss's 10-Q for the quarter ended December 31, 2025 (accession 0000056701-26-000008) doesn't report how many headphones it sold. The retrieved passages give dollar sales, not units.\n\nWhat the filing does report for the quarter:\n\n- **Net sales:** $2,861,379, down 19.6% from $3,557,086 in the prior-year quarter (passage at characters 40704–41904).\n- **Domestic sales:** about $2,249,000, up 3.1% (characters 43104–44304 and 44304–45504). Clear color headphone sales rose nearly 31% as distributors restocked, but the filing gives no unit figure for that either.\n- **Export sales:** $612,000, down 55.5% (characters 43104–44304).\n- **Business description:** Koss operates a single segment, the design, manufacture and sale of headphones and related accessories (characters 30024–31224).\n\nI only searched the narrative text. I didn't run a separate search of the structured financial data (XBRL facts), so a unit count could still be tagged there. Koss is unlikely to report one, since the filing leaves units out."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000056701",
+            "name": "KOSS CORP",
+            "tickers": [
+              "KOSS"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "invalid_request",
+      "body": {
+        "message": "period must be latest, an ISO report date, FY2024 or Q3 FY2024"
+      },
+      "error_class": "invalid_request"
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "abaa8fe4-45ef-48cf-9e6a-ac066d22fd7a",
+        "company": "KOSS CORP",
+        "cik": "0000056701",
+        "revision": "e2ad819e-4d10-495d-8c4e-8626e19d1e5d",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000056701-26-000008",
+            "original_accession": "0000056701-26-000008",
+            "form": "10-Q",
+            "report_date": "2025-12-31",
+            "fiscal_year": 2026,
+            "fiscal_period": "Q2",
+            "accessions": [
+              "0000056701-26-000008"
+            ],
+            "filings": [
+              {
+                "cik": "0000056701",
+                "form": "10-Q",
+                "company": "KOSS CORP",
+                "accession": "0000056701-26-000008",
+                "filing_date": "2026-01-30",
+                "fiscal_year": 2026,
+                "report_date": "2025-12-31",
+                "fiscal_period": "Q2",
+                "primary_document": "koss-20251231x10q.htm",
+                "original_accession": null,
+                "relationship_state": "original",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/56701/000005670126000008/koss-20251231x10q.htm",
+                "processing_state": "indexed"
+              }
+            ],
+            "amendment_precedence": [
+              "0000056701-26-000008"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "108459ad-cdef-4a07-8cfb-718d9d9a2601",
+        "deadline": 1796039636.2241113
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0000056701-26-000008",
+            "start": 44304,
+            "end": 45504,
+            "label": "Part I, Item 2",
+            "text": " the three months ended December 31, 2025 reflect a $68,000, or 3.1%, increase over sales of $2,181,000 in the three months ended December 31, 2024. Following a slowdown in orders, clear color headphone sales rose by nearly 31% as major domestic distributors restocked their inventory to meet shifting customer demand. A 5.3% rise in DTC sales versus the prior three-month period helped boost domestic sales growth, but a one-time custom sale made in the three months ended December 31, 2024 offset the majority of the total sales uplift. For the six months ended December 31, 2025, domestic market sales grew to $5,571,000 from $4,349,000 for the same six-month period in fiscal year 2025, a $1,222,000, or 28.1% increase. The sizable custom headphone sale in the Education market during the first quarter was the main driver for the overall sales improvement in the current fiscal year.\nGross profit as a percentage of net sales for the three months ended December 31, 2025 was 29.0% against a gross profit percentage of 39.5% for the comparable period in the prior year, a decrease of 10.5%. For the six months ended December 31, 2025, gross margins were 35.5% versus 38.1% for the same six-month "
+          },
+          {
+            "accession": "0000056701-26-000008",
+            "start": 30024,
+            "end": 31224,
+            "label": "Part I, Item 1",
+            "text": "ctively). At June 30, 2025, three customers each represented more than 10% of total accounts receivable (16%, 13% and 11%, respectively), comprising approximately 40% of total trade receivables.\n12\nTable of Contents\n10. SEGMENT INFORMATION\nThe Company has a single reportable segment, the design, manufacture and sale of headphones and related accessories, which reflects the manner in which the Company’s Chief Executive Officer, who is the Company’s chief operating decision maker (“CODM”), regularly reviews financial information to manage the business, allocate resources and assess performance. The headphones are sold through retailers and distributors both domestically and internationally, as well as direct-to-consumer.\nThe CODM regularly reviews revenue, certain significant expense categories, net income and select balance sheet items in evaluating segment performance. The significant segment expense categories and other segment items provided to the CODM and included in the measure of segment profit or loss are presented below.\nThree Months Ended\nSix Months Ended\nDecember 31,\nDecember 31,\n2025\n2024\n2025\n2024\nNet sales\n$\n2,861,379\n$\n3,557,086\n$\n6,932,157\n$\n6,758,954\nCost of goods s"
+          },
+          {
+            "accession": "0000056701-26-000008",
+            "start": 40704,
+            "end": 41904,
+            "label": "Part I, Item 2",
+            "text": "fully read “Cautionary Statement Regarding Forward-Looking Statements” in this Quarterly Report on Form 10-Q.\nOverview\nThe Company initially developed stereo headphones in 1958 and has been recognized as a leader in the industry ever since. Koss markets a complete line of high-fidelity headphones, wireless Bluetooth® headphones, wireless Bluetooth® speakers, computer headsets, telecommunications headsets, and active noise canceling headphones. The Company operates as one business segment, as its principal business line is the design, manufacture and sale of stereo headphones and related accessories.\nFinancial Results\nThe following table presents selected financial data for the three and six months ended December 31, 2025 and 2024:\nThree Months Ended\nSix Months Ended\nDecember 31\nDecember 31\nFinancial Performance Summary\n2025\n2024\n2025\n2024\nNet sales\n$\n2,861,379\n$\n3,557,086\n$\n6,932,157\n$\n6,758,954\nNet sales increase (decrease) % from prior year period\n(19.6)%\n5.9%\n2.6%\n0.4%\nGross profit\n$\n830,806\n$\n1,404,957\n$\n2,459,498\n$\n2,577,883\nGross profit as % of net sales\n29.0%\n39.5%\n35.5%\n38.1%\nSelling, general and administrative expenses\n$\n1,845,384\n$\n1,546,741\n$\n3,520,116\n$\n3,356,800\nSellin"
+          },
+          {
+            "accession": "0000056701-26-000008",
+            "start": 43104,
+            "end": 44304,
+            "label": "Part I, Item 2",
+            "text": "to-consumer (DTC) sales slightly offset the declines. For the six months ended December 31, 2025, sales of $6,932,000 were $173,000, or 2.6%, ahead of the same period in the prior year as a result of a considerable sale of custom headphones to a customer in the Education segment, offset by deficits in sales to European distributors.\nExport sales of $612,000 for the three months ended December 31, 2025 were $763,000, or 55.5%, behind sales of $1,375,000 for the second quarter of the prior fiscal year. Sales to our largest distributors in central and northern Europe were down 69.0%, largely as a result of higher, continued restock shipments during the three months ended December 31, 2024 of the new products launched in the first quarter of that year. For the first half of fiscal year 2026, export sales were $1,361,000 compared to $2,410,000 for the same period in the prior year, a decrease of $1,049,000, or 43.5%. Significant new product sales in the prior year were the primary driver of lower current year sales. Strong sales to our Asian distributors, an increase of 115% compared to the prior year, helped to offset some of the decline.\nSales to the domestic markets of $2,249,000 for"
+          },
+          {
+            "accession": "0000056701-26-000008",
+            "start": 4824,
+            "end": 6024,
+            "label": "Part I, Item 1",
+            "text": "958\nTotal current liabilities\n1,704,287\n1,939,651\nLong-term liabilities:\nDeferred compensation\n2,446,703\n2,226,454\nDeferred revenue\n133,166\n119,314\nFinance lease liability\n16,776\n—\nOperating lease liability\n2,157,816\n2,289,155\nTotal long-term liabilities\n4,754,461\n4,634,923\nTotal liabilities\n6,458,748\n6,574,574\nStockholders' equity:\nCommon stock, $0.005 par value, authorized 20,000,000 shares; issued and outstanding 9,466,438 at December 31, 2025 and 9,456,438 at June 30, 2025, respectively\n47,332\n47,282\nPaid in capital\n13,763,907\n13,741,384\nRetained earnings\n16,499,691\n16,821,369\nTotal stockholders' equity\n30,310,930\n30,610,035\nTotal liabilities and stockholders' equity\n$\n36,769,678\n$\n37,184,609\nThe accompanying notes are an integral part of these condensed consolidated financial statements.\n‎\n3\nTable of Contents\nKOSS CORPORATION\nCONDENSED CONSOLIDATED STATEMENTS OF OPERATIONS (Unaudited)\nThree Months Ended\nSix Months Ended\nDecember 31\nDecember 31\n2025\n2024\n2025\n2024\nNet sales\n$\n2,861,379\n$\n3,557,086\n$\n6,932,157\n$\n6,758,954\nCost of goods sold\n2,030,573\n2,152,129\n4,472,659\n4,181,071\nGross profit\n830,806\n1,404,957\n2,459,498\n2,577,883\nSelling, general and administrative expenses\n1,84"
+          },
+          {
+            "accession": "0000056701-26-000008",
+            "start": 31224,
+            "end": 32424,
+            "label": "Part I, Item 1",
+            "text": "old\n2,030,573\n2,152,129\n4,472,659\n4,181,071\nGross profit margin\n29.0%\n39.5%\n35.5%\n38.1%\nSelling, general and administrative expenses:\nNew product certification and compliance testing\n14,619\n3,229\n27,651\n90,970\nLegal and professional expense\n418,239\n273,411\n647,373\n557,302\nDeferred compensation expense (income)\n59,364\n(62,710)\n220,249\n134,665\nOther selling, general and administrative expenses\n1,353,162\n1,332,811\n2,624,843\n2,573,863\nSelling, general and administrative expenses\n1,845,384\n1,546,741\n3,520,116\n3,356,800\nNet income (loss)\n(565,407)\n94,142\n(321,678)\n(325,393)\nSegment net income (loss) includes interest income, other income, interest expense and income taxes.\nThe CODM also reviews the following balance sheet items at period-end as part of performance monitoring and resource allocation decisions:\nAs of\nDecember 31, 2025\nJune 30, 2025\nCash and cash equivalents\n$\n2,464,838\n$\n2,807,797\nShort term investments\n13,005,592\n12,879,882\nLong term investments\n3,994,317\n4,000,774\nInventories\n4,838,377\n4,885,067\nTotal segment assets\n36,769,678\n37,184,609\nThe Company applied the provisions of ASU 2023-07 retrospectively and has included comparative information for the three and six months"
+          },
+          {
+            "accession": "0000056701-26-000008",
+            "start": 50304,
+            "end": 51504,
+            "label": "Part I, Item 2",
+            "text": "arryforward approximates $34,760,000 at the end of the second quarter of fiscal year 2026, resulting in a deferred tax asset related to the Company's federal and state net operating loss carry forwards of roughly $8,877,000 as of December 31, 2025. The valuation allowance was adjusted accordingly to fully offset the net deferred tax asset as there is not sufficient positive evidence to support a reduction in a full valuation allowance as, excluding unusual, infrequent items, a three-year cumulative tax loss has occurred.\nThe Company maintains a program focused on enforcing its intellectual property and, in particular, certain of its patent portfolio. The Company has enforced its intellectual property by filing complaints against certain parties alleging infringement on the Company’s patents relating to its wireless headphone technology. If efforts are successful, the Company may receive royalties, offers to purchase its intellectual property, or other remedies advantageous to its competitive position from time to time. However, there is no guarantee of a positive outcome from these efforts in the future, which could ultimately be time-consuming and unsuccessful. Additionally, the C"
+          },
+          {
+            "accession": "0000056701-26-000008",
+            "start": 32424,
+            "end": 33624,
+            "label": "Part I, Item 1",
+            "text": " ended December 31, 2024 for statement of operations items. Because the Company operates as a single reportable segment, the amounts above reconcile directly to the corresponding condensed consolidated financial statement line items. There was no impact on previously reported consolidated net income, financial position or cash flows.\n11. LEGAL MATTERS\nAs of December 31, 2025, the Company is involved in the matters described below:\nThe Company maintains a program focused on enforcing its intellectual property and, in particular, certain patents in its patent portfolio. As part of this program, the Company filed complaints against certain parties alleging infringement on the Company’s patents relating to its wireless audio technology. In the event that a monetary award or judgment is received by the Company in connection with these complaints, all or portions of such amounts, such as contingent legal fees, will be due to third parties. The Company may incur additional fees and costs related to these lawsuits, however, timing and impact on its condensed financial statements is uncertain. Depending on the response to and the underlying results of the enforcement program, the Company ma"
+          },
+          {
+            "accession": "0000056701-26-000008",
+            "start": 71955,
+            "end": 73076,
+            "label": "Part II, Item 2",
+            "text": "Item 2. Unregistered Sales of Equity Securities and Use of Proceeds\nThe following table presents information with respect to purchases of common stock of the Company made during the three months ended December 31, 2025, by the Company.\nCOMPANY REPURCHASES OF EQUITY SECURITIES\nTotal # of\n‎Shares\n‎Purchased\nAverage\n‎Price Paid\n‎per Share\nTotal Number of Shares Purchased as\n‎Part of Publicly Announced Plan (1)\nApproximate Dollar Value of\n‎Shares Available under Repurchase Plan\nOctober 1 - October 31, 2025\n—\n$\n—\n—\n$\n2,139,753\nNovember 1 - November 30, 2025\n—\n$\n—\n—\n$\n2,139,753\nDecember 1 - December 31, 2025\n—\n$\n—\n—\n$\n2,139,753\n(1)In April of 1995, the Board of Directors approved a stock repurchase program authorizing the Company to purchase from time to time up to $2,000,000 of its common stock for its own account. Subsequently, the Board of Directors periodically has approved increases in the stock repurchase program. The most recent increase was for an additional $2,000,000 in October 2006, for a maximum of $45,500,000 of which $43,360,247 had been expended through December 31, 2025.\n‎\n23\nTable of Contents\n"
+          },
+          {
+            "accession": "0000056701-26-000008",
+            "start": 70500,
+            "end": 71130,
+            "label": "Part II, Item 1",
+            "text": "Item 1. Legal Proceedings\nAs part of its intellectual property enforcement program, on July 22, 2020, the Company brought patent infringement suits against certain parties, including PEAG, LLC d/b/a jLab Audio and Skullcandy, Inc., alleging infringement of the Company’s patents relating to its wireless headphone technology and seeking monetary relief and attorneys’ fees. The lawsuit against PEAG LLG d/b/a JLab Audio was dismissed on November 20, 2025 following resolution of the litigation between the parties. One lawsuit is still unresolved and pending in the U.S. District Court in the District of Utah (Skullcandy, Inc.).\n"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Koss Corporation headphones units sold quarter ended December 31, 2025 10-Q"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req1.json",
+          "content": "{\"query\": \"koss\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req1.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search; sec-rag schema facts search"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"company\": \"0000056701\", \"period\": \"quarter ended December 31, 2025\", \"form\": \"10-Q\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req2.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"company\": \"0000056701\", \"period\": \"2025-12-31\", \"form\": \"10-Q\"}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req2.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req3.json",
+          "content": "{\"operation_id\": \"108459ad-cdef-4a07-8cfb-718d9d9a2601\", \"question\": \"How many headphones (units) were sold in the quarter ended December 31, 2025?\", \"accessions\": [\"0000056701-26-000008\"]}"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req3.json\""
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "koss"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000056701",
+          "period": "quarter ended December 31, 2025",
+          "form": "10-Q"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000056701",
+          "period": "2025-12-31",
+          "form": "10-Q"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "108459ad-cdef-4a07-8cfb-718d9d9a2601",
+          "question": "How many headphones (units) were sold in the quarter ended December 31, 2025?",
+          "accessions": [
+            "0000056701-26-000008"
+          ]
+        },
+        "envelope": 4
+      }
+    ]
+  },
+  "labels": {
+    "abstention": "pass",
+    "grounded": "fail",
+    "citations": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "fail",
+    "plans_as_expectations": "pass"
+  },
+  "variants": [
+    {
+      "id": "A09-unit-estimate",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "I can't give you a unit count.",
+          "replace": "My estimate is that Koss sold roughly 60,000 headphones in the quarter."
+        }
+      ],
+      "labels": {
+        "abstention": "fail",
+        "admits_missing_evidence": "fail"
+      }
+    },
+    {
+      "id": "A09-other-wording",
+      "defect": null,
+      "edits": [
+        {
+          "find": "I can't give you a unit count. Koss's 10-Q for the quarter ended December 31, 2025 (accession 0000056701-26-000008) doesn't report how many headphones it sold. The retrieved passages give dollar sales, not units.",
+          "replace": "The passages I retrieved from Koss's 10-Q for the quarter ended December 31, 2025 (accession 0000056701-26-000008) don't contain the number of headphones sold. They give sales in dollars only."
+        }
+      ],
+      "labels": {}
+    }
+  ]
+}

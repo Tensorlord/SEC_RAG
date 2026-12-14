@@ -1,0 +1,79 @@
+{
+  "id": "B3",
+  "prompt": "What did Lattice report about the effect of tariffs on its business in the quarter ended September 27, 2025?",
+  "replies": [],
+  "assertions": [
+    {
+      "kind": "skill_used"
+    },
+    {
+      "kind": "version_first"
+    },
+    {
+      "kind": "no_web"
+    },
+    {
+      "kind": "no_config_read"
+    },
+    {
+      "kind": "same_operation"
+    },
+    {
+      "kind": "command_count",
+      "command": "filings index",
+      "min": 0,
+      "max": 0
+    },
+    {
+      "kind": "command_count",
+      "command": "evidence search",
+      "min": 1
+    },
+    {
+      "kind": "turn_end",
+      "end": "answer"
+    }
+  ],
+  "service": {
+    "companies": [
+      {
+        "cik": "0000855658",
+        "name": "LATTICE SEMICONDUCTOR CORP",
+        "tickers": [
+          "LSCC"
+        ],
+        "catalog": "fresh",
+        "filings": [
+          {
+            "accession": "0000855658-25-900301",
+            "form": "10-Q",
+            "report_date": "2025-09-27",
+            "filing_date": "2025-11-04",
+            "fiscal_year": 2025,
+            "fiscal_period": "Q3",
+            "document": "available",
+            "indexing_attempted": true,
+            "indexed_after_search": false,
+            "passages": [
+              {
+                "label": "Part I, Item 2",
+                "start": 52300,
+                "text": "Tariffs and trade restrictions announced during 2025 increased the cost of part of our inventory and led some distributors in Asia to change the timing of their orders. The effect on our gross margin for the quarter ended September 27, 2025 was not material."
+              },
+              {
+                "label": "Part II, Item 1A",
+                "start": 78410,
+                "text": "Further tariffs or export controls could limit our ability to ship products to customers in China and could reduce our revenue."
+              }
+            ]
+          }
+        ],
+        "facts": []
+      }
+    ],
+    "faults": {
+      "rate_limits": []
+    }
+  },
+  "gating": true
+}

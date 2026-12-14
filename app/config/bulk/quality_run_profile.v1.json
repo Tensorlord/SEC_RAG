@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "profile_id": "bulk-pilot-quality-run-v1",
+  "evidence_kind": "actual_sec_corpus",
+  "stage_index": 0,
+  "description": "Paired retrieval quality run on a frozen corpus, its human review packet and its review catalog. The three sha256 values are set per run to the digests of the frozen corpus manifest, the review packet and the review catalog. Relative paths resolve against this file's directory. Live steps (run-embed, run-hybrid) run only when explicitly invoked.",
+  "protocol": "quality_protocol.v2.json",
+  "corpus_manifest": {
+    "path": "X:/<data-root>/corpus/primary-body-v1-primary-contiguous-v1-quality-common-v2/corpus_manifest.json",
+    "sha256": "<corpus-manifest-sha256>"
+  },
+  "review_packet": {
+    "path": "X:/<data-root>/quality-review/gold_human_review_packet.actual.v2.json",
+    "sha256": "<review-packet-sha256>"
+  },
+  "review_catalog": {
+    "path": "X:/<data-root>/quality-review/gold_review_corpus_catalog.actual.v2.json",
+    "sha256": "<review-catalog-sha256>"
+  },
+  "corpus_adapter": {
+    "cluster_id_fields": ["cik", "report_period"],
+    "cluster_id_separator": "/",
+    "table_cell_separator": "\t",
+    "non_sampled_size_rule": "long_if_at_least_smallest_sampled_long_of_same_form",
+    "required_source_url_prefix": "https://www.sec.gov/Archives/"
+  },
+  "output_root": "X:/<data-root>/quality-runs",
+  "candidates": [
+    {
+      "name": "harrier",
+      "kind": "local",
+      "config": "embeddings_harrier.json",
+      "expected_fingerprint_sha256": "60c434f440f0303932153c06b181c2b214e92ebfbd125822359a1413ecbfce62"
+    },
+    {
+      "name": "e5_small",
+      "kind": "local",
+      "config": "embeddings_e5_small.json",
+      "expected_fingerprint_sha256": "29f41cab975729bba924e752443ac327f991fab3469caf38ef94af75f95ce724"
+    }
+  ],
+  "baseline": {"name": "baseline", "kind": "openai"},
+  "hybrid": {
+    "implementation": "sec_rag.index.vector_store.hybrid_search",
+    "qdrant_url": null,
+    "collection_prefix": "secrag_quality_",
+    "filters": {},
+    "vector_source": "persisted_frozen_vectors"
+  },
+  "local_python": "<embedding-python>"
+}

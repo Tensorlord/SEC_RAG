@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "template": "https://www.sec.gov/Archives/edgar/data/{cik}/{accession_compact}/{accession}-index.html",
+  "cases": [
+    {
+      "filing": {
+        "accession": "0001437749-19-004069",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/909494/0001437749-19-004069.txt"
+      },
+      "expected_url": "https://www.sec.gov/Archives/edgar/data/909494/000143774919004069/0001437749-19-004069-index.html",
+      "basis": "The SEC Webmaster FAQ's official component-document example uses path CIK 909494 with accession prefix 0001437749, and constructs the root filing-detail URL from the component path."
+    },
+    {
+      "filing": {
+        "accession": "0001002910-25-000055",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/18654/0001002910-25-000055.txt"
+      },
+      "expected_url": "https://www.sec.gov/Archives/edgar/data/18654/000100291025000055/0001002910-25-000055-index.html",
+      "basis": "The frozen official 2025 Q1 master index has this accession under the co-registrant path CIK 18654 while the accession prefix is 0001002910. The template retains the recorded source path CIK, so the URL keeps CIK 18654 rather than the accession prefix."
+    }
+  ]
+}

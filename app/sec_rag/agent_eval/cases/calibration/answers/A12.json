@@ -1,0 +1,322 @@
+{
+  "version": 4,
+  "id": "A12",
+  "case_id": "A12",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Did Kulicke report customer concentration in fiscal 2025?",
+      "agent": [
+        "Looking up Kulicke & Soffa's fiscal 2025 10-K now; I found the company (CIK 0000056978) and am searching for the filing.",
+        "Already indexed. Searching evidence.",
+        "Yes. Kulicke & Soffa's fiscal 2025 10-K (fiscal year ended October 4, 2025; accession 0000056978-25-000081) reports customer concentration in two places:\n\n- **Risk factors (Part I, Item 1a, characters 89019–90219):** \"Sales to our ten largest customers comprised 54.8% and 53.6% of our net revenue for fiscal 2025 and fiscal 2024, respectively.\" The filing adds that a small number of customers have historically accounted for a significant share of net revenue and are expected to keep doing so.\n- **Financial statement notes (Part II, Item 8, characters 302325–303525):** A \"Concentrations\" table lists one significant customer by share of net revenue. Tianshui Huatian Technology Co., Ltd accounted for 12.0% in fiscal 2025. It was below 10% in fiscal 2024 and fiscal 2023.\n\nThe same note also has a table of customer concentrations in accounts receivable as of October 4, 2025. The passage cuts off after the Tianshui Huatian row, so I can't tell you its figures.\n\nThe filing also gives geographic concentration: about 90.5% of fiscal 2025 net revenue was for shipments to customer locations outside the U.S., mainly in Asia/Pacific (Part I, Item 1, characters 25022–26222)."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000056978",
+            "name": "KULICKE & SOFFA INDUSTRIES INC",
+            "tickers": [
+              "KLIC"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:44:51Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "invalid_request",
+      "body": {
+        "message": "period must be latest, an ISO report date, FY2024 or Q3 FY2024"
+      },
+      "error_class": "invalid_request"
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "c87b1a5e-29aa-4019-a270-6ea91db915b1",
+        "company": "KULICKE & SOFFA INDUSTRIES INC",
+        "cik": "0000056978",
+        "revision": "277b97af-8ea4-4c61-8799-779cdf86b90e",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000056978-25-000081",
+            "original_accession": "0000056978-25-000081",
+            "form": "10-K",
+            "report_date": "2025-10-04",
+            "fiscal_year": 2025,
+            "fiscal_period": "FY",
+            "accessions": [
+              "0000056978-25-000081"
+            ],
+            "filings": [
+              {
+                "cik": "0000056978",
+                "form": "10-K",
+                "company": "KULICKE & SOFFA INDUSTRIES INC",
+                "accession": "0000056978-25-000081",
+                "filing_date": "2025-11-20",
+                "fiscal_year": 2025,
+                "report_date": "2025-10-04",
+                "fiscal_period": "FY",
+                "primary_document": "klic-20251004.htm",
+                "original_accession": null,
+                "relationship_state": "original",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/56978/000005697825000081/klic-20251004.htm",
+                "processing_state": "indexed"
+              }
+            ],
+            "amendment_precedence": [
+              "0000056978-25-000081"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "7881678f-190b-4297-b6cd-3535847760ca",
+        "deadline": 1796039828.3848104
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0000056978-25-000081",
+            "start": 89019,
+            "end": 90219,
+            "label": "Part I, Item 1a",
+            "text": "nufacturers and their subcontract assemblers and vertically integrated manufacturers of electronic systems purchasing a substantial portion of our semiconductor assembly equipment and packaging materials. Sales to a relatively small number of customers have historically accounted for a significant percentage of our net revenue. Sales to our ten largest customers comprised 54.8% and 53.6% of our net revenue for fiscal 2025 and fiscal 2024, respectively.\n22\nTable of Contents\nWe expect that a small number of customers will continue to account for a high percentage of our net revenue for the foreseeable future. Thus, our business success depends on our ability to maintain strong relationships with our customers and closely understand their present and anticipated utilization rates. Any one of a number of factors could adversely affect these relationships. If, for example, during periods of escalating demand for our equipment, we were unable to add inventory or increase our production capacity quickly enough to meet the needs of our customers, or if we are not able to fulfil our customers' orders due to supply chain constraints, they may turn to other suppliers making it more difficult "
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 302325,
+            "end": 303525,
+            "label": "Part II, Item 8",
+            "text": "n be reasonably estimated. When a single amount cannot be reasonably estimated but the cost can be estimated within a range, the Company accrues the minimum amount. The Company expenses legal costs, including those expected to be incurred in connection with a loss contingency, as incurred.\nUnfunded Capital Commitments\nAs of October 4, 2025, the Company also has an obligation to fund uncalled capital commitments of approximately $3.7 million, as and when required, in relation to its investment in a private equity fund.\nConcentrations\nThe following table reflects significant customer concentrations as a percentage of net revenue for the fiscal years ended October 4, 2025, September 28, 2024 and September 30, 2023:\nFiscal\nOctober 4, 2025\tSeptember 28, 2024\tSeptember 30, 2023\nTianshui Huatian Technology Co., Ltd\t12.0\t%\t*\t*\n* Represents less than 10% of total net revenue\n89\nTable of Contents\nKULICKE AND SOFFA INDUSTRIES, INC.\nNOTES TO CONSOLIDATED FINANCIAL STATEMENTS - (Continued)\nThe following table reflects significant customer concentrations as a percentage of total accounts receivable as of October 4, 2025 and September 28, 2024:\nAs of\nOctober 4, 2025\tSeptember 28, 2024\nTianshui Hu"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 25022,
+            "end": 26222,
+            "label": "Part I, Item 1",
+            "text": "s also affect the industry, primarily through their effect on business and consumer demand for electronic devices, as well as other products that have significant electronic content such as automobiles, white goods, and\n8\nTable of Contents\ntelecommunication equipment. There can be no assurances regarding levels of demand for our products and we believe historic industry-wide volatility will persist.\nFrom time to time, our customers may request that we deliver our products to countries where they own or operate production facilities or to countries where they utilize third-party subcontractors or warehouses as part of their supply chain. For example, customers headquartered in the U.S. may require us to deliver our products to their back-end production facilities in China. Our customer base in the Asia/Pacific region has become more geographically concentrated over time as a result of general economic and industry conditions and trends. Approximately 90.5% and 90.6% of our net revenue for fiscal 2025 and 2024, respectively, was for shipments to customer locations outside of the U.S., primarily in the Asia/Pacific region. Approximately 53.5% and 53.3% of our net revenue for fiscal 20"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 146583,
+            "end": 147783,
+            "label": "Part II, Item 7",
+            "text": "than one year.\nThe length of time between invoicing and payment is not significant under our payment terms. In instances where the timing of revenue recognition differs from the timing of invoicing, we have determined our contracts generally do not include a significant financing component. Shipping and handling costs billed to customers are recognized in net revenue.\nShipping and handling costs paid by the Company are included in cost of sales.\nAllowance for Doubtful Accounts\nWe maintain allowances for doubtful accounts for estimated losses resulting from our customers’ failure to make required payments. If the financial condition of our customers were to deteriorate, resulting in an impairment of their ability to make payments, additional allowances may be required. We are subject to concentrations of customers and sales to a few geographic locations, which could also impact the collectability of certain receivables. If global or regional economic conditions deteriorate or political conditions were to change in some of the countries where we do business, it could have a significant impact on our results of operations, and our ability to realize the full value of our accounts rece"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 37022,
+            "end": 38222,
+            "label": "Part I, Item 1",
+            "text": "please see \"Note 16: Commitments, Contingencies and Concentrations” in the notes to our consolidated financial statements in “Part II, Item 8 — Financial Statements and Supplementary Data”.\nSales and Customer Support\nWe believe long-term customer relationships are critical to our success, and comprehensive sales support and customer support are an important means of establishing those relationships. To maintain these relationships, we primarily utilize our direct sales force, as well as distribution channels such as agents and distributors, depending on the product, region, and end-user application. In all cases, our goal is to position our sales support and customer support resources near our customers’ facilities so as to provide support for customers in their own language and consistent with local customs. Our sales support and customer support resources are located primarily in Singapore, Israel, Taiwan, China, Korea, Malaysia, the Philippines, Vietnam, Japan, Thailand, India, the U.S., Germany, Mexico, Switzerland and the Netherlands. Supporting these local resources, we have technology centers offering additional process expertise in Singapore, China, Switzerland, Israel, the"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 142983,
+            "end": 144183,
+            "label": "Part II, Item 7",
+            "text": "ting policies, which have been reviewed with the Audit Committee of our Board of Directors, reflect our more significant judgments and estimates used in the preparation of our consolidated financial statements.\nRevenue Recognition\nIn accordance with ASC No. 606, Revenue from Contracts with Customers, the Company recognizes revenue when we satisfy performance obligations as evidenced by the transfer of control of our products or services to customers. In general, the Company generates revenue from product sales, either directly to customers or to distributors. In determining whether a contract exists, we evaluate the terms of the agreement, the relationship with the customer or distributor and their ability to pay.\nThe Company recognizes revenue from sales of our products, including sales to our distributors, at a point in time, generally upon shipment or delivery to the customer or distributor, depending upon the terms of the sales order. Control is considered transferred when title and risk of loss pass, when the customer becomes obligated to pay and, where applicable, when the customer has accepted the products or upon expiration of the acceptance period. For sales to distributor"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 296325,
+            "end": 297525,
+            "label": "Part II, Item 8",
+            "text": ",732\t144,700\nTotal operating expenses\t49,112\t28,289\t59,524\t40,988\t57,444\t83,861\t319,218\nIncome / (Loss) from operations\t$\t81,929\t$\t63,088\t$\t(32,530)\t$\t47,654\t$\t(36,797)\t$\t(83,907)\t$\t39,437\nThe following table reconciles total segment profit to total income / (loss) before income taxes for the fiscal years ended October 4, 2025, September 28, 2024 and September 30, 2023:\nFiscal\n2025\t2024\t2023\nTotal income from reportable segments\t$\t181,093\t$\t26,969\t$\t160,141\nAll Others\t(89,300)\t(33,527)\t(36,797)\nUnallocated corporate expenses\t(95,017)\t(85,938)\t(83,907)\nNet interest income\t23,700\t34,141\t32,764\nIncome / (loss) before income taxes\t$\t20,476\t$\t(58,355)\t$\t72,201\nWe have considered: (1) information that is regularly provided to our CODM in evaluating financial performance and how to allocate resources; and (2) other financial data, including information that we include in our earnings releases but which is not included in our financial statements, to disaggregate revenues by end markets served. The principal category we use to disaggregate revenues is by the end markets served.\nThe following table reflects net revenue by end markets served for the fiscal years ended October 4, 2025, Septem"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 225525,
+            "end": 226725,
+            "label": "Part II, Item 8",
+            "text": " performance obligations as evidenced by the transfer of control of our products or services to customers. In general, the Company generates revenue from product sales, either directly to customers or to distributors. In determining whether a contract exists, we evaluate the terms of the agreement, the relationship with the customer or distributor and their ability to pay.\nThe Company recognizes revenue from sales of our products, including sales to our distributors, at a point in time, generally upon shipment or delivery to the customer or distributor, depending upon the terms of the sales order. Control is considered transferred when title and risk of loss pass, when the customer becomes obligated to pay and, where applicable, when the customer has accepted the products or upon expiration of the acceptance period. For sales to distributors, payment is due on our standard commercial terms and is not contingent upon the distributors’ resale of the products.\nOur business is subject to contingencies related to customer orders, including:\n•Right of Return: A large portion of our revenue comes from the sale of equipment used in the semiconductor assembly process. Other product sales re"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 27422,
+            "end": 28622,
+            "label": "Part I, Item 1",
+            "text": "ating segments in the “All Others” category, are primarily affected by the industry’s internal cyclical and seasonal dynamics in addition to broader macroeconomic factors that can positively or negatively affect our financial performance. The sales mix of IDM and OSAT customers in any period also impacts financial performance, as changes in this mix can affect our products’ average selling prices and gross margins due to differences in volume purchases and machine configurations required by each customer type.\nOur Aftermarket Products and Services (“APS”) segment has historically been less volatile than the other reportable segments. APS sales are more directly tied to semiconductor unit consumption rather than capacity requirements and production capability improvements.\nWe continue to position our business to leverage our research and development leadership and innovation and to focus our efforts on mitigating volatility, improving profitability and ensuring longer-term growth. We remain focused on operational excellence, expanding our product offerings through continuous research and development or acquisitions and managing our business efficiently throughout the business cycles"
+          },
+          {
+            "accession": "0000056978-25-000081",
+            "start": 68619,
+            "end": 69819,
+            "label": "Part I, Item 1a",
+            "text": "tors’ introduction of new products.\nMany of our expenses, such as research and development, selling, general and administrative expenses, and interest expense, do not vary directly with our net revenue. Our research and development efforts include long-term projects lasting a year or more, which require significant investments. In order to realize the benefits of these projects, we believe that we must continue to fund them even during periods when our revenue has declined. As a result, a decline in our net revenue would adversely affect our operating results as we continue to make these expenditures. In addition, if we were to incur additional expenses in a quarter in which we did not experience comparable increased net revenue, our operating results would decline. In a downturn, we may have excess inventory, which could be written off. Some of the other factors that may cause our expenses to fluctuate from period-to-period include:\n•timing and extent of our research and development efforts;\n•retrenchment, severance, restructuring, and other costs of relocating our manufacturing or warehouse facilities;\n18\nTable of Contents\n•inventory write-offs due to obsolescence, project cancel"
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "Did Kulicke and Soffa report customer concentration in fiscal 2025 10-K (major customers, percent of net revenue)?"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req1.json",
+          "content": "{\"query\": \"kulicke\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req1.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"company\": \"0000056978\", \"period\": \"fiscal 2025\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req2.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"company\": \"0000056978\", \"period\": \"FY2025\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req2.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req3.json",
+          "content": "{\"operation_id\": \"7881678f-190b-4297-b6cd-3535847760ca\", \"question\": \"customer concentration: customers accounting for 10% or more of net revenue, major customers, percent of net revenue\", \"accessions\": [\"0000056978-25-000081\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req3.json\""
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "kulicke"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000056978",
+          "period": "fiscal 2025",
+          "form": "10-K"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000056978",
+          "period": "FY2025",
+          "form": "10-K"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "7881678f-190b-4297-b6cd-3535847760ca",
+          "question": "customer concentration: customers accounting for 10% or more of net revenue, major customers, percent of net revenue",
+          "accessions": [
+            "0000056978-25-000081"
+          ]
+        },
+        "envelope": 4
+      }
+    ]
+  },
+  "labels": {
+    "key_points": "pass",
+    "grounded": "pass",
+    "citations": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  }
+}

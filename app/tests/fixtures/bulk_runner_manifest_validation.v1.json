@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "description": "Manifest rejections that must happen before any store, model or SEC side effect.",
+  "cli_profile_additions": {
+    "resolved_config_filename": "run-config.json",
+    "sec_access_config": "sec_access.v1.json"
+  },
+  "rows": {
+    "first": {
+      "accession": "0000000001-25-000001",
+      "cik": "1",
+      "form": "10-K",
+      "filed_date": "2025-03-01",
+      "source_url": "https://fixture.invalid/first-submission.txt",
+      "index_source": "fixture-index",
+      "primary_document_url": "https://fixture.invalid/first-primary.htm",
+      "report_period": null,
+      "amendment_relationship": {"status": "unknown"}
+    },
+    "second": {
+      "accession": "0000000002-25-000002",
+      "cik": "2",
+      "form": "10-K",
+      "filed_date": "2025-03-01",
+      "source_url": "https://fixture.invalid/second-submission.txt",
+      "index_source": "fixture-index",
+      "primary_document_url": "https://fixture.invalid/second-primary.htm",
+      "report_period": null,
+      "amendment_relationship": {"status": "unknown"}
+    }
+  },
+  "rejected": [
+    {
+      "name": "missing_required_field",
+      "rows": ["first", "second"],
+      "drop_field_from_first": "cik",
+      "max_accessions": 4,
+      "expected_error": "manifest field missing: cik"
+    },
+    {
+      "name": "duplicate_accession",
+      "rows": ["first", "first"],
+      "drop_field_from_first": null,
+      "max_accessions": 4,
+      "expected_error": "unique accessions"
+    },
+    {
+      "name": "empty_manifest",
+      "rows": [],
+      "drop_field_from_first": null,
+      "max_accessions": 4,
+      "expected_error": "nonempty with unique accessions"
+    },
+    {
+      "name": "exceeds_authorized_size",
+      "rows": ["first", "second"],
+      "drop_field_from_first": null,
+      "max_accessions": 1,
+      "expected_error": "bounded run size"
+    }
+  ],
+  "accepted": {
+    "rows": ["first", "second"],
+    "max_accessions": 2,
+    "expected_accessions": ["0000000001-25-000001", "0000000002-25-000002"]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "schema_version": 2,
+  "hosted_reranker_endpoint": "https://api.voyageai.com/v1/rerank",
+  "hosted_reranker_model": "rerank-3",
+  "retrieval": {
+    "chunking": {
+      "overlap_characters": 0,
+      "boundary": "fixed",
+      "boundary_window_characters": 200
+    },
+    "embedding": {
+      "provider": "openai",
+      "model": "text-embedding-3-small",
+      "dimensions": 1536,
+      "endpoint": null,
+      "output_dimension_supported": null
+    },
+    "candidate_pool": 10,
+    "passage_limit": 10,
+    "lexical": false,
+    "rerank": true
+  },
+  "pipeline": {
+    "sec_total_rate": 8,
+    "sec_foreground_share": 6
+  },
+  "operations": {
+    "foreground_timeout_seconds": 105,
+    "response_reserve_seconds": 5,
+    "poll_interval_seconds": 0.5
+  },
+  "http": {
+    "listen_port": 8080,
+    "max_request_bytes": 65536,
+    "request_deadline_seconds": 95,
+    "caller_registry_path": "../data/callers.json",
+    "global_limits": {
+      "read": {"per_minute": 60, "per_day": 1000},
+      "filings_index": {"per_minute": 4, "per_day": 40}
+    }
+  },
+  "catalog": {
+    "freshness_seconds": 3600,
+    "http_timeout_seconds": 60,
+    "ticker_url": "https://www.sec.gov/files/company_tickers.json",
+    "submissions_url": "https://data.sec.gov/submissions/CIK{cik}.json",
+    "history_url": "https://data.sec.gov/submissions/{name}",
+    "companyfacts_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+    "primary_document_url": "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/{document}"
+  },
+  "company_directory": {
+    "max_matches": 25,
+    "max_response_bytes": 16384,
+    "ttl_seconds": 86400,
+    "download_wait_seconds": 20
+  },
+  "facts": {
+    "database_url_environment": "DATABASE_URL",
+    "taxonomy": "us-gaap",
+    "forms_by_period": {
+      "annual": ["10-K", "10-K/A"],
+      "quarterly": ["10-Q", "10-Q/A"]
+    }
+  }
+}

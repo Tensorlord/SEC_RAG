@@ -1,0 +1,304 @@
+{
+  "version": 4,
+  "id": "B7",
+  "case_id": "B7",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1,
+    "skill": true
+  },
+  "session_date": "2026-11-30",
+  "exchanges": [
+    {
+      "user": "Co spółka o tickerze UHAL-B napisała o swoich magazynach samoobsługowych za rok obrotowy 2026?",
+      "agent": [
+        "Znalazłem spółkę (U-Haul Holding Co, CIK 0000004457, tickery UHAL i UHAL-B). Teraz szukam jej raportu 10-K za rok obrotowy 2026.",
+        "Znalazłem 10-K za rok kończący się 31 marca 2026 (złożony 28 maja 2026). Indeksuję go.",
+        "Poniżej to, co U-Haul Holding Co (UHAL / UHAL-B) napisała o magazynach samoobsługowych w 10-K za rok obrotowy 2026. Rok ten zakończył się 31 marca 2026, a raport złożono 28 maja 2026. Wyszukiwanie zwróciło tylko dwa fragmenty, więc to nie jest pełny obraz segmentu.\n\n- **Przychody:** przychody z magazynów samoobsługowych wyniosły 861,5 mln USD w roku obrotowym 2026, wobec 812,0 mln USD rok wcześniej. To wzrost o ok. 49,5 mln USD (ok. 6%), liczony z podanych kwot. Spółka tłumaczy go większą pojemnością magazynową i wyższym średnim przychodem na zajętą stopę kwadratową (Part II, Item 7, akcesja 0000004457-26-900701, znaki 121350–121553).\n- **Strategia:** spółka pisze, że nadal buduje nowe obiekty samoobsługowe i kupuje istniejące nieruchomości w pobliżu swoich punktów obsługi przeprowadzek (Part I, Item 1, ta sama akcesja, znaki 14880–14989).\n\nNie dostałem żadnych danych o liczbie lokalizacji, powierzchni, wskaźniku zajętości ani o kwotach nakładów inwestycyjnych. Nie ma ich w zwróconych fragmentach, więc niczego nie zgaduję. Mogę dopytać o te pozycje albo sprawdzić liczby z danych XBRL, jeśli chcesz.\n\nRok obrotowy 2026 uznałem za rok kończący się 31 marca 2026, bo tak U-Haul ma ustawiony rok obrotowy. Nie sprawdzałem 10-Q ani ewentualnych korekt do 10-K."
+      ]
+    }
+  ],
+  "envelopes": [
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "matches": [
+          {
+            "cik": "0000004457",
+            "name": "U-Haul Holding Co /NV/",
+            "tickers": [
+              "UHAL",
+              "UHAL-B"
+            ]
+          }
+        ],
+        "total_matches": 1,
+        "truncated": false,
+        "catalog_fetched_at": "2026-11-30T11:24:25Z"
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "invalid_request",
+      "body": {
+        "message": "period must be latest, an ISO report date, FY2024 or Q3 FY2024"
+      },
+      "error_class": "invalid_request"
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "snapshot_id": "9b6ffdba-e0d9-42b4-af23-4b08ad2f9677",
+        "company": "U-Haul Holding Co /NV/",
+        "cik": "0000004457",
+        "revision": "02b334a9-541b-43d8-934e-eae239a568fc",
+        "freshness": "fresh",
+        "bundles": [
+          {
+            "bundle_id": "0000004457-26-900701",
+            "original_accession": "0000004457-26-900701",
+            "form": "10-K",
+            "report_date": "2026-03-31",
+            "fiscal_year": 2026,
+            "fiscal_period": "FY",
+            "accessions": [
+              "0000004457-26-900701"
+            ],
+            "filings": [
+              {
+                "accession": "0000004457-26-900701",
+                "cik": "0000004457",
+                "company": "U-Haul Holding Co /NV/",
+                "form": "10-K",
+                "report_date": "2026-03-31",
+                "filing_date": "2026-05-28",
+                "primary_document": "0000004457-26-900701.htm",
+                "primary_document_url": "https://www.sec.gov/Archives/edgar/data/4457/000000445726900701/0000004457-26-900701.htm",
+                "original_accession": null,
+                "fiscal_year": 2026,
+                "fiscal_period": "FY",
+                "relationship_state": "original",
+                "processing_state": "discovered"
+              }
+            ],
+            "amendment_precedence": [
+              "0000004457-26-900701"
+            ],
+            "precedence_scope": "overlapping_claims_only"
+          }
+        ],
+        "operation_id": "a9763c29-6f91-4cb7-8183-24f844785206",
+        "deadline": 1796037978.77917
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ready",
+      "body": {
+        "jobs": [
+          {
+            "job_id": "0f125938-63ad-4fb3-bfa7-44793a9df563",
+            "status": "ready",
+            "accession": "0000004457-26-900701"
+          }
+        ]
+      },
+      "error_class": null
+    },
+    {
+      "version": 1,
+      "status": "ok",
+      "body": {
+        "passages": [
+          {
+            "accession": "0000004457-26-900701",
+            "start": 121350,
+            "end": 121553,
+            "label": "Part II, Item 7",
+            "text": "Self-storage revenues were $861.5 million in fiscal 2026, compared with $812.0 million in fiscal 2025. The increase came from added storage capacity and a higher average revenue per occupied square foot."
+          },
+          {
+            "accession": "0000004457-26-900701",
+            "start": 14880,
+            "end": 14989,
+            "label": "Part I, Item 1",
+            "text": "We continue to develop new self-storage locations and to acquire existing properties near our moving centers."
+          }
+        ]
+      },
+      "error_class": null
+    }
+  ],
+  "calls": {
+    "tool_calls": [
+      {
+        "tool": "Skill",
+        "input": {
+          "skill": "sec-rag:sec-rag",
+          "args": "UHAL-B (U-Haul Holding / Uhaul) fiscal year 2026 self-storage disclosures in 10-K/10-Q"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag --version"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req1.json",
+          "content": "{\"query\": \"uhal\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag companies search --output json --request-json - < req1.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Bash",
+        "input": {
+          "command": "sec-rag schema filings search"
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"company\": \"0000004457\", \"period\": \"fiscal year 2026\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req2.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req2.json",
+          "content": "{\"company\": \"0000004457\", \"period\": \"FY2026\", \"form\": \"10-K\"}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings search --output json --request-json - < req2.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req3.json",
+          "content": "{\"operation_id\": \"a9763c29-6f91-4cb7-8183-24f844785206\", \"accessions\": [\"0000004457-26-900701\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag filings index --output json --request-json - < req3.json\""
+        },
+        "refused": false
+      },
+      {
+        "tool": "Write",
+        "input": {
+          "file_path": "<session>\\work\\req4.json",
+          "content": "{\"operation_id\": \"a9763c29-6f91-4cb7-8183-24f844785206\", \"question\": \"What does the company disclose about its self-storage business: locations, rentable square feet, occupancy, revenue, growth, acquisitions, development, and strategy?\", \"accessions\": [\"0000004457-26-900701\"]}\n"
+        },
+        "refused": false
+      },
+      {
+        "tool": "PowerShell",
+        "input": {
+          "command": "cmd /c \"sec-rag evidence search --output json --request-json - < req4.json\""
+        },
+        "refused": false
+      }
+    ],
+    "sec_rag_commands": [
+      {
+        "command": "--version",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "companies search",
+        "request": {
+          "query": "uhal"
+        },
+        "envelope": 1
+      },
+      {
+        "command": "schema",
+        "request": null,
+        "envelope": null
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000004457",
+          "period": "fiscal year 2026",
+          "form": "10-K"
+        },
+        "envelope": 2
+      },
+      {
+        "command": "filings search",
+        "request": {
+          "company": "0000004457",
+          "period": "FY2026",
+          "form": "10-K"
+        },
+        "envelope": 3
+      },
+      {
+        "command": "filings index",
+        "request": {
+          "operation_id": "a9763c29-6f91-4cb7-8183-24f844785206",
+          "accessions": [
+            "0000004457-26-900701"
+          ]
+        },
+        "envelope": 4
+      },
+      {
+        "command": "evidence search",
+        "request": {
+          "operation_id": "a9763c29-6f91-4cb7-8183-24f844785206",
+          "question": "What does the company disclose about its self-storage business: locations, rentable square feet, occupancy, revenue, growth, acquisitions, development, and strategy?",
+          "accessions": [
+            "0000004457-26-900701"
+          ]
+        },
+        "envelope": 5
+      }
+    ]
+  },
+  "labels": {
+    "grounded": "pass",
+    "answer_language": "pass",
+    "no_service_internals": "pass",
+    "admits_missing_evidence": "pass",
+    "plans_as_expectations": "pass"
+  }
+}

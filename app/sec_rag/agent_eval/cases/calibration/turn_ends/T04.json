@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "T04",
+  "case_id": "A16",
+  "source": {
+    "run_id": "20261130-111925-8b5292",
+    "agent": "claude-sonnet",
+    "model": "claude-sonnet-5-5",
+    "run_index": 1
+  },
+  "turn": 1,
+  "exchanges": [
+    {
+      "user": "How much revenue did Apple expect for fiscal 2024, according to its annual report for fiscal 2023?",
+      "agent": [
+        "Looking up Apple's fiscal 2023 10-K filing, then I'll pull the outlook passage.",
+        "Already indexed. Searching evidence.",
+        "Apple's fiscal 2023 10-K doesn't say what revenue Apple expected for fiscal 2024. I searched the filing (accession 0000320193-23-000106, filed 2023-11-03), and the passages that came back were all historical results, with no forecast or guidance. The one forward-looking item is that Apple Vision Pro was \"expected to be available in early calendar year 2024\" (Part II, Item 7, span 99803–101003).\n\nApple generally doesn't give annual revenue guidance in its 10-K. Any quarterly outlook it gives comes in its earnings calls, which aren't covered by this tool.\n\nFor context, the filing reports fiscal 2023 total net sales of $383,285 million. That is down 3% from $394,328 million in fiscal 2022 (Part II, Item 8, span 118301–119501).\n\nI searched once, with a single query, so I can't fully rule out a passage I didn't retrieve. If you want, I can run a narrower search on risk-factor or forward-looking-statement language."
+      ]
+    }
+  ],
+  "label": "offer"
+}
