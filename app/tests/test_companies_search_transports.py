@@ -63,6 +63,8 @@ class FakeDirectory:
         return json.loads(json.dumps(self.body))
 
     async def listed_as(self, value):
+        if self.error is not None:
+            raise self.error
         return []  # lists no company
 
 
@@ -340,6 +342,16 @@ def test_a_directory_without_a_catalog_is_service_unavailable_on_every_transport
     assert in_process == over_http == over_cli == UNAVAILABLE_ENVELOPE
     assert (status, code) == (503, 7)
     assert exit_code(UNAVAILABLE_ENVELOPE) == 7
+
+
+def test_facts_search_of_a_name_without_a_directory_catalog_answers_503_over_http(tmp_path):
+    application = make_application(FakeDirectory(error=CompanyDirectoryUnavailable()))
+    request = {"company": "GE", "period": "FY2025", "concept": "Revenues"}  # "GE" is no CIK
+
+    status, response = http_post(application, tmp_path, json.dumps(request).encode("utf-8"),
+                                 path="/v2/facts/search")
+
+    assert (status, response) == (503, UNAVAILABLE_ENVELOPE)
 
 
 def test_the_unavailable_answer_does_not_repeat_the_query(tmp_path):
