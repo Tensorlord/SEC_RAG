@@ -46,7 +46,12 @@ COMMAND_STATUSES: dict[str, tuple[tuple[str, tuple[str, ...]], ...]] = {
         ("no_match", ()),
         (
             "needs_user_choice",
-            ("company_not_resolved", "fiscal_period_required", "period_required"),
+            (
+                "company_not_resolved",
+                "ambiguous_company",
+                "fiscal_period_required",
+                "period_required",
+            ),
         ),
     ),
 }
@@ -85,6 +90,16 @@ def exit_code_table() -> list[str]:
     return lines
 
 
+# Rules of one command that its statuses and the request schema do not show.
+COMMAND_NOTES: dict[str, tuple[str, ...]] = {
+    "facts search": (
+        "company: a CIK (one to ten digits), or a whole ticker or full name of the SEC company",
+        "list; a part of a name is not resolved. Several matches answer ambiguous_company with",
+        "candidates. Without the list a name or ticker answers service_unavailable; a CIK works.",
+    ),
+}
+
+
 def command_description(group: str, action: str) -> str:
     key = f"{group} {action}"
     lines = [
@@ -95,6 +110,7 @@ def command_description(group: str, action: str) -> str:
         "Example request:",
         f"  echo '{EXAMPLE_REQUESTS[key]}' | sec-rag {key} --output json --request-json -",
         "  Fields and rules: sec-rag schema " + key,
+        *(f"  {line}" for line in COMMAND_NOTES.get(key, ())),
         "",
         "Statuses of this command:",
     ]

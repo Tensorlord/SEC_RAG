@@ -330,6 +330,39 @@ def test_commands_md_holds_each_fixed_message_as_the_exact_string_and_its_action
     )
 
 
+def test_the_documents_agree_on_how_facts_search_resolves_a_company():
+    present(
+        flat(ON_DEMAND_CLI),
+        [
+            "compared as a whole, without regard to case, with every ticker and every full name",
+            "`needs_user_choice` with `ambiguous_company` and `candidates`",
+            "`service_unavailable` (HTTP 503, exit 7) with the message of `companies search`, "
+            "never `company_not_resolved`. A CIK keeps working.",
+        ],
+    )
+    present(
+        COMMANDS_MD,
+        [
+            "whole and without regard to case, a ticker or a full name of the SEC company list",
+            "`ambiguous_company` with `candidates`",
+            "a CIK needs no list. It never answers `company_not_resolved` for a missing list.",
+        ],
+    )
+    present(
+        SKILL_MD,
+        ["(`sec-rag facts search` has none: send it again with the chosen `cik`)",
+         "send the `cik` as `company`: a CIK needs no directory"],
+    )
+    present(
+        WORKFLOW_MD,
+        ["`ambiguous_company` from `sec-rag facts search`",
+         "because a CIK needs no directory"],
+    )
+    text = help_text.command_description("facts", "search")
+    for phrase in ("ambiguous_company", "service_unavailable", "a CIK works"):
+        assert phrase in text
+
+
 def test_on_demand_cli_holds_each_fixed_message_and_the_lookup_step_and_exit_code_7():
     document = flat(ON_DEMAND_CLI)
     for message in INVALID_REQUEST_MESSAGES:
@@ -402,7 +435,7 @@ def test_six_stays_only_where_the_six_earlier_commands_are_meant():
 def test_the_manifest_and_the_marketplace_entry_declare_the_current_plugin_version():
     manifest = json.loads(PLUGIN_FILE.read_text(encoding="utf-8"))
     entry = json.loads(MARKETPLACE_FILE.read_text(encoding="utf-8"))["plugins"][0]
-    assert manifest["version"] == entry["version"] == "0.4.1"
+    assert manifest["version"] == entry["version"] == "0.4.2"
 
 
 @pytest.mark.parametrize(

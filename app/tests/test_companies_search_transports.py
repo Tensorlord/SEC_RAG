@@ -62,8 +62,8 @@ class FakeDirectory:
             raise self.error
         return json.loads(json.dumps(self.body))
 
-    async def cik_of_ticker(self, ticker):
-        return None  # lists no ticker: a facts search resolves the company without it
+    async def listed_as(self, value):
+        return []  # lists no company
 
 
 class ForbiddenStore:
@@ -350,15 +350,16 @@ def test_the_unavailable_answer_does_not_repeat_the_query(tmp_path):
     assert "zqxmarker" not in json.dumps(response)
 
 
-def test_no_other_command_can_answer_service_unavailable():
-    class RaisingFacts:
-        def search(self, request, timeout):
+def test_a_command_that_reads_no_directory_cannot_answer_service_unavailable():
+    class RaisingCatalogSearch:
+        async def search(self, company, period, form):
             raise CompanyDirectoryUnavailable
 
-    application = make_application(FakeDirectory(), facts=RaisingFacts())
+    application = make_application(FakeDirectory())
+    application.catalog_search = RaisingCatalogSearch()
 
     response = asyncio.run(application.execute(
-        "facts search", {"company": "X", "period": "FY2025", "concept": "Revenues"}, context()))
+        "filings search", {"company": "X", "period": "FY2025"}, context()))
 
     assert response["error_class"] == "internal_error"
     assert response["status"] == "internal_error"
@@ -474,7 +475,7 @@ def test_a_directory_keyword_does_not_change_the_other_commands():
 
     with_directory = make_application(FakeDirectory(), facts=Facts())
     without = make_application(facts=Facts())
-    request = {"company": "X", "period": "FY2025", "concept": "Revenues"}
+    request = {"company": "320193", "period": "FY2025", "concept": "Revenues"}
 
     answers = [asyncio.run(app.execute("facts search", dict(request), context()))
                for app in (with_directory, without)]

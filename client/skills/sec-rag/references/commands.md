@@ -19,7 +19,12 @@ the service: do not change the request or retry; tell the user to update the cli
 - `query` (of `companies search`) is the user's words for a company: a string of at most 200
   characters with at least one letter or digit. It is the only field; the command has no
   `operation_id`, no `period` and no `deadline`, and it starts no operation.
-- `company` is a ticker, a name or a CIK. `form` is `10-K`, `10-K/A`, `10-Q` or `10-Q/A`.
+- `company` is a ticker, a name or a CIK. `facts search` never guesses: a `company` of one to
+  ten digits is a CIK, and any other value must be, whole and without regard to case, a ticker or
+  a full name of the SEC company list (a part of a name is not resolved). No such company is
+  `company_not_resolved`; several are `ambiguous_company` with `candidates` (`cik`, `name`,
+  `tickers`): ask the user which one is meant and send `facts search` again with that `cik`.
+- `form` is `10-K`, `10-K/A`, `10-Q` or `10-Q/A`.
 - `accessions` is a nonempty list of unique accession numbers such as `0000000000-24-000123`.
 - `period` is exactly one of these four forms; the service accepts no other (case does not matter for
   `latest`, `FY` and `Q`):
@@ -105,7 +110,7 @@ Any other element of the US GAAP taxonomy works the same way when you know its e
 | `filings index` | `ready`, `running`, `failed` (each with `jobs`); `needs_user_choice` and `bundle_incomplete`; `rate_limited` (exit 6): try `evidence search` on the bundle before telling the user |
 | `jobs status` | `queued`, `running`, `ready` or `failed`, with `job_id`, `manifest`, `error` |
 | `evidence search` | `ok` (with `passages`), `evidence_absent`, `bundle_incomplete` |
-| `facts search` | `ok` (with `facts`; for `period` `latest` also `resolved_period`), `no_match`, `needs_user_choice` (`company_not_resolved`, `fiscal_period_required`, `period_required`) |
+| `facts search` | `ok` (with `facts`; for `period` `latest` also `resolved_period`), `no_match`, `needs_user_choice` (`company_not_resolved`, `ambiguous_company` with `candidates`, `fiscal_period_required`, `period_required`); `service_unavailable` (exit 7) |
 | `companies search` | `ok` (with `matches`, `total_matches`, `truncated`, `catalog_fetched_at`; no match is `ok` with an empty `matches`); `service_unavailable` (exit 7) |
 
 Any command can also answer `timeout`, `invalid_request`, `configuration_error` or
@@ -159,6 +164,10 @@ service does not answer companies search. Its operator may need to update it; se
 the base_url path." is made by the client for a service that is not yet updated (or a wrong
 `base_url` path): do not retry, see step 2 of the skill. The agent reads these texts and does not
 show them to the user as they are.
+
+`facts search` reads the same company list for a `company` that is not a CIK and answers the first
+text when the service has none: retry once after a few seconds, then send the company's `cik` if you
+know it, because a CIK needs no list. It never answers `company_not_resolved` for a missing list.
 
 ### The four `invalid_request` causes (exit 2)
 

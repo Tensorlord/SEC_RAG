@@ -36,7 +36,8 @@ rate `sec_total_rate`, the foreground share `sec_foreground_share`),
 `operations`, `http`, `catalog` (freshness, SEC endpoints including the filing document
 URL template, timeout), `company_directory`, `facts` and `retrieval` sections. The `facts`
 section is validated when the application starts (a missing, unknown or malformed value is
-exit 3). The `company_directory` section holds exactly four keys for `companies search`:
+exit 3). The `company_directory` section holds exactly four keys for the company list that
+`companies search` and `facts search` read:
 `max_matches` (at most this many entries in an answer; 25), `max_response_bytes` (the
 size limit of the answer body, 1024 to 1048576; 16384), `ttl_seconds` (how long the
 service keeps the downloaded company list before the next lookup downloads it again;
@@ -135,18 +136,23 @@ version of its code. The response envelope keeps its own `"version": 1`.
 | `companies search` | `query` | |
 
 `company` is a ticker, a name or a CIK. `form` is `10-K`, `10-K/A`, `10-Q` or `10-Q/A`.
-`facts search` takes a CIK (digits only, at most ten) as it is. Any other `company` of two or
-more characters and without a hyphen, whether it is meant as a ticker or as a name, is first
-compared as a whole, without regard to case, with the tickers of the SEC list of companies with a
-ticker, the list `companies search` reads (see "Company lookup"). A match answers with the facts
-of that entry's CIK, also for a company the service has not seen before, and wins over the
-service's built-in table of well-known tickers and names: a name that equals another company's
-ticker answers for that company. So find a company you know by name with `companies search` and
-pass its `cik`. Every other value (a one-letter ticker, a value with a hyphen, a value that is no
-ticker of that list, and any value while the list is unavailable because no download has
-succeeded) is resolved by the built-in table alone, and what the table does not know answers
-`needs_user_choice` with `company_not_resolved`: again, find the company with `companies search`
-and pass its `cik`.
+`facts search` never guesses a company. A `company` of one to ten digits is a CIK and is used as
+it is. Any other value is trimmed and compared as a whole, without regard to case, with every
+ticker and every full name of the SEC list of companies with a ticker, the list `companies search`
+reads (see "Company lookup"); a part of a name or a longer text that holds a ticker matches
+nothing.
+
+- One company (one CIK) lists the value: its facts answer, also for a company the service has not
+  seen before.
+- No company lists it: `needs_user_choice` with `company_not_resolved`. Find the company with
+  `companies search` and pass its `cik`.
+- Several companies list it: `needs_user_choice` with `ambiguous_company` and `candidates`
+  (`cik`, `name`, `tickers`, in the order of the CIKs). `facts search` belongs to no operation, so
+  ask the user which company is meant and send the request again with that `cik`.
+- The list is unavailable because no download has succeeded: `service_unavailable` (HTTP 503,
+  exit 7) with the message of `companies search`, never `company_not_resolved`. A CIK keeps
+  working.
+
 `accessions` is a nonempty list of unique accession numbers (`0000320193-24-000123`).
 `period` is `latest`, an ISO report date (`2024-09-28`), `FY2024` or `Q3 FY2024`. A
 `filings search` or `facts search` without `period` answers `needs_user_choice` with
@@ -202,9 +208,9 @@ Result fields are inside `body`; `error_class` is set only for failures. Diagnos
 to stderr. Exit codes: 0 for every business outcome (including `needs_user_choice`,
 `refresh_required`, `bundle_incomplete`, `evidence_absent`, `no_match`, `failed` and
 `timeout`), 2 for `invalid_request`, 3 for `configuration_error`, 4 for
-`internal_error` and 7 for `service_unavailable`, which only `companies search` answers
-(its company directory could not be loaded and no older list exists; the HTTP service
-answers 503 for it). A command-line error (unknown option, a path for `--request-json`,
+`internal_error` and 7 for `service_unavailable`, which only `companies search` and
+`facts search` answer (the company directory could not be loaded and no older list exists; the
+HTTP service answers 503 for it). A command-line error (unknown option, a path for `--request-json`,
 missing `--output`) exits 2 with the usage text on stderr and nothing on stdout; it
 produces no envelope. An unreadable JSON request and a rejected request exit 2 with an
 `invalid_request` envelope.
@@ -216,7 +222,7 @@ produces no envelope. An unreadable JSON request and a rejected request exit 2 w
 | `filings index` | `ready`, `running`, `failed` (each with `jobs`); `needs_user_choice` and `bundle_incomplete` (incomplete bundle, below) |
 | `jobs status` | the job state: `queued`, `running`, `ready` or `failed`, with `job_id`, `manifest`, `error` |
 | `evidence search` | `ok` (with `passages`), `evidence_absent`, `bundle_incomplete` |
-| `facts search` | `ok`, `no_match`, `needs_user_choice` (`company_not_resolved`, `fiscal_period_required`, `period_required`) |
+| `facts search` | `ok`, `no_match`, `needs_user_choice` (`company_not_resolved`, `ambiguous_company`, `fiscal_period_required`, `period_required`) |
 | `companies search` | `ok` (with `matches`, `total_matches`, `truncated`, `catalog_fetched_at`; no match is `ok` with an empty `matches`) |
 
 Any command can also answer `timeout`, `invalid_request`, `configuration_error` or
@@ -270,7 +276,9 @@ parsed list in memory and downloads it again on the first lookup after `ttl_seco
 server CLI process downloads it for every lookup. When a download fails, the HTTP service
 answers from the older list (with its older `catalog_fetched_at`), and without one answers
 `service_unavailable` (HTTP 503, exit 7) with the message "The company directory is
-temporarily unavailable; retry in a few seconds."
+temporarily unavailable; retry in a few seconds." `facts search` reads the same list for a
+`company` that is not a CIK and compares whole values only (see "Requests"), so it answers the
+same way without a list.
 
 A request that the application refuses is `invalid_request` (exit 2, HTTP 400) before
 anything else runs, for exactly one of four causes (the first that applies, in this order).
@@ -335,6 +343,8 @@ SEC, SQL, Qdrant, embedding or queue APIs.
    catalog metadata.
 5. For `needs_user_choice`, ask the user the question named by `reason`, then continue the
    same operation ID:
+   - `ambiguous_company` from `facts search`: show `candidates`, ask which company is meant and
+     send the `facts search` again with the chosen `cik`; there is no operation to continue.
    - `ambiguous_company` (from `catalog refresh`): show `candidates` (`cik`, `name`,
      `tickers`) and ask which company is meant. Continue with `filings search` and
      `{"company": <chosen cik>, "period": <original period>, "form": <original form, only

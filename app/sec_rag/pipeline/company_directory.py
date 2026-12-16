@@ -1,7 +1,9 @@
-"""Company directory: search the SEC ticker catalog by the words of a query.
+"""Company directory: the SEC ticker catalog, searched by words or looked up by a whole value.
 
-The directory lists catalog entries and decides nothing about what the text means: it does not
-rank, fuzzy-match, expand abbreviations or drop legal suffixes, and it holds no list of words.
+``search`` lists the entries whose name or tickers hold the words of a query; ``listed_as`` gives
+the entries that list a value, whole, as a ticker or as a full name. The directory decides
+nothing about what the text means: it does not rank, fuzzy-match, expand abbreviations or drop
+legal suffixes, and it holds no list of words.
 The catalog is the parsed SEC ``company_tickers.json``, downloaded by an injected async callable,
 kept in memory for ``ttl_seconds`` and rebuilt on the first lookup after that.
 """
@@ -81,6 +83,7 @@ class _Entry:
     record: dict  # {cik, name, tickers}: what a match shows
     name: str  # the normalized name, words separated by one blank; may be empty
     tickers: tuple[str, ...]  # lower-cased
+    identifiers: frozenset[str]  # every ticker and full name of the CIK, stripped and case-folded
 
 
 @dataclass(frozen=True)
@@ -106,14 +109,28 @@ def _build_entries(file) -> tuple[_Entry, ...]:
     if not isinstance(file, dict) or not file:
         raise ValueError("The catalog file is not a non-empty object")
     records: dict[str, dict] = {}
+    identifiers: dict[str, set[str]] = {}
     for member in file.values():
         _check_member(member)
         add_ticker_file_entry(records, member)
+        # A record keeps the first title of its CIK; a lookup by name knows every title.
+        identifiers.setdefault(str(member["cik_str"]).zfill(10), set()).update(
+            (_identifier(member["ticker"]), _identifier(member["title"])))
     return tuple(
         _Entry(record=record, name=" ".join(normalized_words(record["name"])),
-               tickers=tuple(ticker.lower() for ticker in record["tickers"]))
-        for record in records.values()
+               tickers=tuple(ticker.lower() for ticker in record["tickers"]),
+               identifiers=frozenset(identifiers[cik]))
+        for cik, record in records.items()
     )
+
+
+def _identifier(value: str) -> str:
+    """A ticker, a full name or a value looked up among them, in the form they are compared in."""
+    return value.strip().casefold()
+
+
+def _copy(record: dict) -> dict:
+    return {"cik": record["cik"], "name": record["name"], "tickers": list(record["tickers"])}
 
 
 def _json_size(value) -> int:
@@ -121,7 +138,7 @@ def _json_size(value) -> int:
 
 
 class CompanyDirectory:
-    """Words-in-names search over the SEC ticker catalog, kept in memory.
+    """Search and whole-value lookup over the SEC ticker catalog, kept in memory.
 
     ``download`` is an async callable without arguments that returns the parsed catalog file;
     ``clock`` returns epoch seconds. At most one download runs at a time and it belongs to the
@@ -148,17 +165,18 @@ class CompanyDirectory:
                           for word in words)]
         return self._body(matches, form.fetched_at)
 
-    async def cik_of_ticker(self, ticker: str) -> str | None:
-        """The CIK of the entry that lists ``ticker``, or None when no entry does.
+    async def listed_as(self, value: str) -> list[dict]:
+        """The ``{cik, name, tickers}`` of each CIK that lists ``value``, in the order of the CIKs.
 
-        A ticker is an identifier: the stripped value is compared with each ticker of each entry,
-        whole and without regard to case, never as a part of a longer text. The lookup uses the
-        list ``search`` uses and downloads it only when ``search`` would;
+        The stripped value is compared with each ticker and each full name of each entry, whole and
+        without regard to case, never as a part of a longer text. The lookup uses the list
+        ``search`` uses and downloads it only when ``search`` would;
         ``CompanyDirectoryUnavailable`` without a catalog.
         """
-        wanted = ticker.strip().lower()
+        wanted = _identifier(value)
         form = await self._current_form()
-        return next((entry.record["cik"] for entry in form.entries if wanted in entry.tickers), None)
+        return sorted((_copy(entry.record) for entry in form.entries if wanted in entry.identifiers),
+                      key=lambda record: record["cik"])
 
     def _body(self, matches: list[dict], fetched_at: str) -> dict:
         """At most ``max_matches`` rows, the largest prefix whose body fits ``max_response_bytes``."""
@@ -178,8 +196,7 @@ class CompanyDirectory:
             if grown > self.config.max_response_bytes:
                 break
             count, size = count + 1, grown
-        return {"matches": [{"cik": row["cik"], "name": row["name"], "tickers": list(row["tickers"])}
-                            for row in matches[:count]],
+        return {"matches": [_copy(row) for row in matches[:count]],
                 "total_matches": total, "truncated": count < total,
                 "catalog_fetched_at": fetched_at}
 

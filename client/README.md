@@ -266,7 +266,7 @@ A service that is not yet updated therefore passes `doctor` and shows itself at 
 | 4 | `internal_error` | The client or the service failed unexpectedly, or answered an error class this client does not know. |
 | 5 | `authentication_error` | The service rejected the token (revoked or wrong). |
 | 6 | `rate_limited` | The caller's request limit is reached; wait for the next minute window and do not loop. |
-| 7 | `service_unavailable` | The service could not be reached, the connection or TLS failed, the request timed out, or the answer was not exactly one envelope (including a redirect or an answer over 4 MiB). Also the service's own answer for `companies search` when its company directory is unavailable, and the client's message that the service does not answer `companies search`. |
+| 7 | `service_unavailable` | The service could not be reached, the connection or TLS failed, the request timed out, or the answer was not exactly one envelope (including a redirect or an answer over 4 MiB). Also the service's own answer when its company directory is unavailable, for `companies search` and for a `facts search` whose `company` is not a CIK, and the client's message that the service does not answer `companies search`. |
 
 Exit codes 2, 3 and 4 and the business statuses are those of the server CLI, so
 [ON_DEMAND_CLI.md](../ON_DEMAND_CLI.md) applies to both.
@@ -346,7 +346,7 @@ service address or text taken from the service.
 doctor` against the written configuration. Stdout is one JSON line, also when setup fails:
 
 ```json
-{"version": 1, "client_version": "0.3.0", "ok": true, "configuration": {"action": "create", "path": "/home/<user>/.config/sec-rag/client.json", "source": "default"}, "token": {"action": "create", "path": "/home/<user>/.config/sec-rag/token", "protection": "owner_only"}, "skills": [{"target": "claude", "action": "create", "directory": "/home/<user>/.claude/skills/sec-rag"}], "doctor": {"version": 1, "transport": "remote", "client_version": "0.3.0", "configuration_loads": true, "token_file_readable": true, "service_reachable": true, "token_accepted": true, "problem": null}, "problem": null}
+{"version": 1, "client_version": "0.3.1", "ok": true, "configuration": {"action": "create", "path": "/home/<user>/.config/sec-rag/client.json", "source": "default"}, "token": {"action": "create", "path": "/home/<user>/.config/sec-rag/token", "protection": "owner_only"}, "skills": [{"target": "claude", "action": "create", "directory": "/home/<user>/.claude/skills/sec-rag"}], "doctor": {"version": 1, "transport": "remote", "client_version": "0.3.1", "configuration_loads": true, "token_file_readable": true, "service_reachable": true, "token_accepted": true, "problem": null}, "problem": null}
 ```
 
 `ok` is true exactly when the exit code is 0. `configuration.action` is `create`, `update` or
@@ -389,7 +389,7 @@ can return and the exit-code table.
 `sec-rag doctor` checks the setup with one real request to the service and prints one JSON object:
 
 ```json
-{"version": 1, "transport": "remote", "client_version": "0.3.0", "configuration_loads": true, "token_file_readable": true, "service_reachable": true, "token_accepted": true, "problem": null}
+{"version": 1, "transport": "remote", "client_version": "0.3.1", "configuration_loads": true, "token_file_readable": true, "service_reachable": true, "token_accepted": true, "problem": null}
 ```
 
 `configuration_loads`, `token_file_readable`, `service_reachable` and `token_accepted` are `true`

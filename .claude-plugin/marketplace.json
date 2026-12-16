@@ -8,7 +8,7 @@
     {
       "name": "sec-rag",
       "source": "./plugins/sec-rag",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "description": "Skill for answering questions about SEC filings with cited passages and XBRL facts through the sec-rag command"
     }
   ]

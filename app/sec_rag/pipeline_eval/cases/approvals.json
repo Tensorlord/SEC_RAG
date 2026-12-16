@@ -46,8 +46,8 @@
       "content_sha256": "d81dde9188a4c093c5738f50593d6383ac3e9012cd7a2d3e74d6e59ca613b4b9"
     },
     "F-AAPL-NI": {
-      "date": "2026-12-10",
-      "content_sha256": "e55879b66c1576d6ae61af8d38cd50bd14f574b1d6213a1717e87bfc3cc51c7d"
+      "date": "2026-12-16",
+      "content_sha256": "2b73ee97e0e8d609c01a502663160ca6d52c3a36fcdb437e38012c9b97bd0d3f"
     },
     "F-AAPL-NO-PERIOD": {
       "date": "2026-12-10",
@@ -62,16 +62,16 @@
       "content_sha256": "4c528a0d200c79b4b5d0878b9a86f2fe365ac8d086b10ba26ca422c66df1d9b0"
     },
     "F-CRD-REV-NAME": {
-      "date": "2026-12-10",
-      "content_sha256": "e99a5395e0b26eb33f416198983427aacf2114bcb00c98c8f45476b87d620f9a"
+      "date": "2026-12-16",
+      "content_sha256": "9a985731b9bf4c909c257c13e7337716f2eec8f61de0e1dacb721577896bf481"
     },
     "F-FF-OCF-RESTATED": {
       "date": "2026-12-10",
       "content_sha256": "da0a7259a00285d0c79b519f99c0ae29d79bcdc000db832e3167fcddc5ea4f17"
     },
     "F-IDN-REV-NAME": {
-      "date": "2026-12-10",
-      "content_sha256": "38cda30af2e9b192bfcc5fd343646dbf42be7b647f6cd5315b0757a1a9464f88"
+      "date": "2026-12-16",
+      "content_sha256": "d746350a50a425aa80b1a76d209318a5a2a50312b9180a22b7cbfb4b520e9fa3"
     },
     "F-KOSS-CASH-ISO": {
       "date": "2026-12-10",
@@ -98,8 +98,8 @@
       "content_sha256": "905aa150d6b99e0c20b2603e0ecfe890fcb89b8d7c6ad6fe9f6c0f9c2c86c1b7"
     },
     "F-MTUS-REV-NAME": {
-      "date": "2026-12-10",
-      "content_sha256": "ec12cabf584e97ea75e7a4f326d1444e4ccc5fd53000255399c4d59a466d2449"
+      "date": "2026-12-16",
+      "content_sha256": "d9df0f85acdd899b44f6c642ec52c98e14f3ca430bfef6abb85d7b0f49a14dd4"
     },
     "F-NVDA-NI": {
       "date": "2026-12-10",
@@ -110,8 +110,8 @@
       "content_sha256": "a171665685e7bd4bac8c62d663c44ade4d7055bd29721cba90df1dfb9a9ea9ed"
     },
     "F-RGR-REV-NAME": {
-      "date": "2026-12-10",
-      "content_sha256": "800863f7061350d37bb746cbf0ede213086034aaf3e753e06897d8614f72449b"
+      "date": "2026-12-16",
+      "content_sha256": "6fdf18ca3ab6fa88698f77f0f6133225db43ebaf58d151c3efcb3201ffe8c5ff"
     },
     "F-SSD-NI-ISO": {
       "date": "2026-12-10",

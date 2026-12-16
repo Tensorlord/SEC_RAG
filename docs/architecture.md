@@ -159,7 +159,7 @@ create or join jobs and poll them. Indexing happens only in the worker service.
 
 | Capability | What it does | Source |
 | --- | --- | --- |
-| Company directory | `companies search`: substring lookup over the SEC's ticker file, kept in memory with a TTL; it lists candidates and never chooses one. | [company_directory.py](../app/sec_rag/pipeline/company_directory.py) |
+| Company directory | The SEC's ticker file, kept in memory with a TTL. `companies search` is a substring lookup that lists candidates and never chooses one; `facts search` looks a `company` up whole, as a ticker or a full name. | [company_directory.py](../app/sec_rag/pipeline/company_directory.py) |
 | Catalog | `catalog refresh` loads a company's submissions and fiscal labels (from company facts) into Postgres; a 10-Q keeps its company-facts quarter but takes its fiscal year from the company's 10-K labels: the year of the 10-K that closes its fiscal year (within 371 days), else one more than the year of the last 10-K before it (within 371 days), else its own company-facts year; `filings search` groups filings into **bundles** (an original plus its amendments for one report date) and derives each filing's `processing_state` from its jobs. | [catalog.py](../app/sec_rag/catalog.py), [catalog_refresh.py](../app/sec_rag/pipeline/catalog_refresh.py), [catalog_search.py](../app/sec_rag/pipeline/catalog_search.py) |
 | SEC access | One HTTP client with a User-Agent that identifies the operator, retries with backoff, and a primary-document fetcher. Every attempt acquires a permit from the request budget. | [sec_http.py](../app/sec_rag/pipeline/sec_http.py), [request_budget.py](../app/sec_rag/pipeline/request_budget.py) |
 | Parsing | Parses the complete primary document (HTML or SGML-wrapped, inline XBRL) into normalized text with Part/Item sections; repairs an unterminated `<head>`. Built on the bulk parser. | [parser.py](../app/sec_rag/pipeline/parser.py), [bulk/parsing.py](../app/sec_rag/bulk/parsing.py) |
@@ -168,7 +168,7 @@ create or join jobs and poll them. Indexing happens only in the worker service.
 | Vector index | Qdrant behind a `ChunkIndex` port; points carry identifiers, span, label and text. | [chunk_index.py](../app/sec_rag/pipeline/chunk_index.py), [qdrant_chunk_index.py](../app/sec_rag/pipeline/qdrant_chunk_index.py) |
 | Retrieval routing | Restricts search to the accessions the caller named **and** to the generation published by each accession's newest `ready` job, takes `candidate_pool` candidates (dense, or dense plus lexical when `lexical` is on), reranks them and returns `passage_limit`. Production: pool 10, limit 10, lexical off. | [retrieval.py](../app/sec_rag/pipeline/retrieval.py) |
 | Reranking | Hosted reranker behind a `Reranker` port, optional (`retrieval.rerank`); if it is unavailable, unreranked results are returned and the fact is logged. | [reranker.py](../app/sec_rag/pipeline/reranker.py) |
-| XBRL facts | Postgres `facts` table and a lookup that resolves company (CIK or known ticker), period (`latest`, an ISO report date, `FY2024`, `Q3 FY2024`) and looks up the XBRL element the caller names in `concept` (the revenue elements stand in for each other), then returns exact decimal values, preferring the latest amendment for identical facts. The loader stores SEC's `fy` and `fp`, except that a 10-Q or 10-Q/A takes its `fiscal_year` from the company's 10-K labels by the catalog's rule, so the stored year can differ from SEC's `fy`; the report's period end, which company facts do not carry, is the latest end date (outside `dei`) carrying at least a tenth as many facts as the filing's most common one. Stored years change only when a company's facts are loaded again. | [facts/query.py](../app/sec_rag/facts/query.py), [facts/resolution.py](../app/sec_rag/facts/resolution.py), [index/facts_store.py](../app/sec_rag/index/facts_store.py), [fiscal_labels.py](../app/sec_rag/fiscal_labels.py) |
+| XBRL facts | The application resolves `company` to one CIK (a CIK of one to ten digits as it is; any other value must be, whole and without regard to case, a ticker or a full name of the company directory, else the answer is `company_not_resolved` or `ambiguous_company`, and `service_unavailable` without a list). The lookup over the Postgres `facts` table then resolves the period (`latest`, an ISO report date, `FY2024`, `Q3 FY2024`) and looks up the XBRL element the caller names in `concept` (the revenue elements stand in for each other), then returns exact decimal values, preferring the latest amendment for identical facts. The loader stores SEC's `fy` and `fp`, except that a 10-Q or 10-Q/A takes its `fiscal_year` from the company's 10-K labels by the catalog's rule, so the stored year can differ from SEC's `fy`; the report's period end, which company facts do not carry, is the latest end date (outside `dei`) carrying at least a tenth as many facts as the filing's most common one. Stored years change only when a company's facts are loaded again. | [facts/query.py](../app/sec_rag/facts/query.py), [facts/resolution.py](../app/sec_rag/facts/resolution.py), [index/facts_store.py](../app/sec_rag/index/facts_store.py), [fiscal_labels.py](../app/sec_rag/fiscal_labels.py) |
 
 ### Client, skill and plugin
 
@@ -494,11 +494,9 @@ account are the real trust boundary.
 
 - `facts search` loads a company's XBRL facts from SEC only when the `facts` table holds none for
   it; later searches read the table, and the daily timer refreshes the companies already tracked
-  (only after a new 10-K or 10-Q is detected). Without a CIK, the whole `company` value of two or
-  more characters without a hyphen, a name included, is compared with the tickers of the company
-  directory (the list `companies search` reads) first, and a match wins over the built-in ticker
-  and name table, which resolves everything else. The host is told to pass a CIK obtained from
-  `companies search`.
+  (only after a new 10-K or 10-Q is detected). Without a CIK, `company` must be a whole ticker or
+  full name of the SEC's list; a partial or informal name is not resolved. The host finds such a
+  company with `companies search` and passes its CIK.
 - Evidence search is dense-only on the served path (see decision 6), and reranks at most the ten hits it
   retrieved.
 - Only the primary document of a filing is indexed; exhibits and XBRL attachments are out of scope.

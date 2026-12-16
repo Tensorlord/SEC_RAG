@@ -1,18 +1,22 @@
-# Hermetic test suites and ruff for app/ and client/ on every push and pull request.
-# No secrets, no services and no API keys: the suites use fakes and local fixtures. Nothing here
-# publishes or deploys.
+# The checks a merge into main requires, on every pull request and on every push to main:
+# hermetic test suites and ruff for app/ and client/, and the database migrations on an empty
+# Postgres. No secrets and no API keys. Nothing here publishes or deploys.
 name: CI
 
+# Pushes to other branches do not run it: a pull request branch would be checked twice.
 on:
   push:
+    branches: [main]
   pull_request:
 
 permissions:
   contents: read
 
+# A new commit on a pull request cancels the run of the old one. Every push to main has a group
+# of its own, so each commit on main gets its own result: a deployment asks for it.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   PYTHON_VERSION: "3.12"
@@ -21,7 +25,7 @@ env:
 jobs:
   app:
     name: app (pytest, ruff)
-    # Both jobs run only in a public repository.
+    # Every job runs only in a public repository.
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -79,3 +83,36 @@ jobs:
 
       - name: Tests
         run: python -m pytest -q -p no:cacheprovider
+
+  migrations:
+    name: migrations (alembic upgrade)
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # The password of this job's own throwaway database, not a secret.
+      SECRAG_DB_PASSWORD: ci-only
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+          cache-dependency-path: app/requirements.lock
+
+      # The locked runtime dependencies, as a service install takes them.
+      - name: Install
+        working-directory: app
+        run: python -m pip install --require-hashes -r requirements.lock
+
+      - name: Start an empty Postgres
+        run: docker compose up -d --wait postgres
+
+      - name: Migrate
+        working-directory: app
+        run: |
+          export DATABASE_URL="postgresql+psycopg://sec_user:${SECRAG_DB_PASSWORD}@127.0.0.1:5432/sec_rag"
+          python -m alembic upgrade head

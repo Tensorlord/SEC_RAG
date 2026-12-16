@@ -1,0 +1,38 @@
+# Starts the deployment of a commit of main whose CI run succeeded. The deployment itself is the
+# workflow deploy.yml of another repository; its name and the token that may start it are secrets
+# of the environment "production". It does nothing while the repository variable DEPLOY_ENABLED is
+# not "true", as in a fork. It checks out no code.
+name: Deployment trigger
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  trigger:
+    name: start the deployment
+    # A successful push to main of this repository only: never a pull request, also not one from
+    # a fork's branch that is called main.
+    if: >-
+      vars.DEPLOY_ENABLED == 'true' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    steps:
+      - name: Start the deployment workflow
+        env:
+          GH_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+          DEPLOY_REPOSITORY: ${{ secrets.DEPLOY_REPOSITORY }}
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
+        run: >-
+          gh api --silent --method POST
+          "repos/${DEPLOY_REPOSITORY}/actions/workflows/deploy.yml/dispatches"
+          -f ref=main -f "inputs[commit]=${COMMIT}"

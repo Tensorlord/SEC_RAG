@@ -70,7 +70,7 @@ application.facts_loader.holds_facts = lambda cik, **options: True  # no databas
 async def run():
     await application.index.initialize(vector_size=application.embedder.dimensions)
     context = RequestContext("test-caller", "cli", time.time() + 30)
-    request = {"company": "AAPL", "period": "FY2024", "concept": "Revenues"}
+    request = {"company": "320193", "period": "FY2024", "concept": "Revenues"}
     print(json.dumps(await application.execute("facts search", request, context)))
 
 asyncio.run(run())

@@ -76,7 +76,8 @@ before the token is checked:
 
 Responses keep the versioned application envelope. Business outcomes use HTTP 200; invalid requests
 use 400, authentication failures 401, exhausted limits 429, configuration or internal errors 500,
-and an unavailable company directory 503 (`service_unavailable`, only `companies search`). Error
+and an unavailable company directory 503 (`service_unavailable`, only `companies search` and
+`facts search`; a `facts search` by CIK does not read the directory). Error
 bodies contain generic messages, not paths, secrets or stack traces. Requests exceeding the
 configured size limit receive 400. The request deadline is 95 seconds in the checked-in
 configuration.
