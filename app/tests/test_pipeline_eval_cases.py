@@ -77,7 +77,7 @@ def test_optional_fields_of_a_retrieval_case_load(corpus):
     english = retrieval_case()
     polish = retrieval_case(
         id="R2", language="pl", paraphrase_of="R1", tags=["table", "polish"],
-        known_gap="company-name-resolution", gating=False,
+        known_gap="facts-not-loaded", gating=False,
     )
     write_cases(directory, retrieval=[english, polish])
 
@@ -137,7 +137,7 @@ BROKEN_RETRIEVAL = {
         set_path("evidence", 0, "alternatives", 0, "accession", value=ACCESSION_B),
         "evidence.0.alternatives.0.accession",
     ),
-    "known gap that gates": (set_path("known_gap", value="company-name-resolution"), "known_gap"),
+    "known gap that gates": (set_path("known_gap", value="facts-not-loaded"), "known_gap"),
     "gating missing": (drop("gating"), "gating"),
     "gating not a boolean": (set_path("gating", value="yes"), "gating"),
     "repeated tag": (set_path("tags", value=["a", "a"]), "tags"),

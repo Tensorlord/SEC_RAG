@@ -12,7 +12,7 @@ from typing import Any
 
 from sec_rag.catalog import _company, parse_period
 from sec_rag.errors import CompanyDirectoryUnavailable, ConfigurationError
-from sec_rag.facts.query import CONCEPT_NAME, is_cik, is_directory_ticker
+from sec_rag.facts.query import CONCEPT_NAME, is_cik
 from sec_rag.pipeline.chunk_index import ChunkFilters
 from sec_rag.pipeline.company_directory import normalized_words
 from sec_rag.pipeline.job_failure import PRIMARY_DOCUMENT_UNAVAILABLE, stored_failure_code
@@ -73,6 +73,8 @@ _FORMS = frozenset({"10-K", "10-K/A", "10-Q", "10-Q/A"})
 _BUNDLE_COMMANDS = frozenset({"filings index", "evidence search"})
 # Commands that start no operation, keep no state and answer without a ``deadline``.
 _STATELESS_COMMANDS = frozenset({"facts search", "companies search"})
+# The commands that read the company directory, so the only ones it can leave unanswered.
+_DIRECTORY_COMMANDS = frozenset({"facts search", "companies search"})
 # The longest ``companies search`` query, in characters as sent. Exported as ``max_length``.
 COMPANY_QUERY_MAX_CHARACTERS = 200
 # The four ``invalid_request`` causes of ``companies search`` and their fixed messages. A
@@ -255,7 +257,7 @@ class Application:
         except TimeoutError:
             return {"version": RESPONSE_ENVELOPE_VERSION, "status": "timeout", "body": {}, "error_class": None}
         except CompanyDirectoryUnavailable as exc:
-            if command == "companies search":
+            if command in _DIRECTORY_COMMANDS:
                 return _error("service_unavailable", "service_unavailable",
                               COMPANY_DIRECTORY_UNAVAILABLE_MESSAGE)
             return _internal_error(command, exc)  # no other command reads the directory
@@ -392,36 +394,41 @@ class Application:
                  "end": hit.chunk.end, "label": hit.chunk.label, "text": hit.chunk.text}
                 for hit in hits]}
         if command == "companies search":
-            if self.company_directory is None:
-                raise ConfigurationError("The company directory is not configured")
-            return await self.company_directory.search(request["query"])
+            return await self._directory().search(request["query"])
         if command == "facts search":
-            request = {**request, "company": await self._facts_company(request["company"])}
-            if self.facts_loader is not None:
-                await self.facts_loader.load_missing(
-                    request["company"], max(0.001, context.deadline - self.clock()))
-            result = await asyncio.to_thread(
-                self.facts.search, request, max(0.001, context.deadline - self.clock())
-            )
-            return result
+            return await self._search_facts(request, context)
         raise InvalidRequest("Unknown command")
 
-    async def _facts_company(self, company: str) -> str:
-        """``company`` as the CIK of the directory entry that lists it as a ticker, else as given.
+    async def _search_facts(self, request, context) -> dict[str, Any]:
+        """Resolve ``company`` to one CIK, then answer from that registrant's facts.
 
-        The directory is the list ``companies search`` reads: a ticker of two or more characters
-        without a hyphen that it lists resolves. A CIK, a one-letter ticker and a hyphenated one
-        need no lookup; without the directory, or while it is unavailable, the company is
-        resolved by the facts capability alone.
+        A CIK (one to ten digits) is used as it is. Any other value must be, whole, a ticker or a
+        full name of the company directory, the list ``companies search`` reads: no CIK and
+        several CIKs are answered with a choice for the user, never with a guess.
         """
-        if (self.company_directory is None or is_cik(company)
-                or not is_directory_ticker(company)):
-            return company
-        try:
-            cik = await self.company_directory.cik_of_ticker(company)
-        except CompanyDirectoryUnavailable:
-            return company
-        return company if cik is None else cik
+        company = request["company"].strip()
+        if is_cik(company):
+            cik = company.zfill(10)
+        else:
+            matches = await self._directory().listed_as(company)
+            if len(matches) > 1:
+                return {"status": "needs_user_choice", "reason": "ambiguous_company",
+                        "candidates": matches, "source": "xbrl"}
+            if not matches:
+                return {"status": "needs_user_choice", "reason": "company_not_resolved",
+                        "source": "xbrl"}
+            cik = matches[0]["cik"]
+        if self.facts_loader is not None:
+            await self.facts_loader.load_missing(cik, max(0.001, context.deadline - self.clock()))
+        return await asyncio.to_thread(
+            self.facts.search, {**request, "company": cik},
+            max(0.001, context.deadline - self.clock())
+        )
+
+    def _directory(self):
+        if self.company_directory is None:
+            raise ConfigurationError("The company directory is not configured")
+        return self.company_directory
 
     async def _published_generations(self, accessions) -> dict[str, str]:
         """Map each accession to the generation of its newest ready job."""

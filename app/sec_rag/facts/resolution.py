@@ -1,87 +1,11 @@
-"""Resolve companies and periods for facts queries.
+"""Resolve the period of a facts query.
 
-The XBRL concept is not resolved here: the caller names the element (``concept`` of a facts
-search).
+The company is not resolved here (the application resolves it to a CIK), and neither is the XBRL
+concept: the caller names the element (``concept`` of a facts search).
 """
 from __future__ import annotations
 
 import re
-
-_TICKER_TO_CIK: dict[str, str] = {
-    "AAPL": "0000320193",
-    "MSFT": "0000789019",
-    "GOOGL": "0001652044",
-    "GOOG": "0001652044",
-    "AMZN": "0001018724",
-    "META": "0001326801",
-    "TSLA": "0001318605",
-    "NVDA": "0001045810",
-    "NFLX": "0001065280",
-    "BRK.B": "0001067983",
-    "BRK.A": "0001067983",
-    "JNJ": "0000200406",
-    "JPM": "0000019617",
-    "V": "0001403161",  # Visa Inc.
-    "PG": "0000080424",
-    "UNH": "0000731766",
-    "HD": "0000354950",
-    "BAC": "0000070858",
-    "XOM": "0000034088",
-    "WMT": "0000104169",
-    "INTC": "0000050863",
-    "CSCO": "0000858877",
-    "VZ": "0000732712",
-    "ORCL": "0001341439",
-    "IBM": "0000051143",
-    "GE": "0000040987",
-    "F": "0000037996",
-    "GM": "0001467858",
-    "DIS": "0001001039",
-    "T": "0000732717",
-    "AMD": "0000002488",
-    "BA": "0000012927",
-    "MMM": "0000066740",
-}
-
-_COMPANY_NAME_TO_TICKER: dict[str, str] = {
-    "apple": "AAPL",
-    "microsoft": "MSFT",
-    "google": "GOOGL",
-    "alphabet": "GOOGL",
-    "amazon": "AMZN",
-    "meta": "META",
-    "facebook": "META",
-    "tesla": "TSLA",
-    "nvidia": "NVDA",
-    "netflix": "NFLX",
-    # Golden-set companies referenced by name rather than ticker.
-    # Note: "3m" is a 2-char substring; it can in theory match "$3m" (3 million) —
-    # an accepted, low-frequency risk consistent with the naive-substring design.
-    "3m": "MMM",
-    "boeing": "BA",
-    "advanced micro devices": "AMD",
-    "berkshire": "BRK.B",
-    "johnson": "JNJ",
-    "jpmorgan": "JPM",
-    "jp morgan": "JPM",
-    "visa": "V",
-    "procter": "PG",
-    "unitedhealth": "UNH",
-    "home depot": "HD",
-    "bank of america": "BAC",
-    "exxon": "XOM",
-    "walmart": "WMT",
-    "intel": "INTC",
-    "cisco": "CSCO",
-    "verizon": "VZ",
-    "oracle": "ORCL",
-    "ibm": "IBM",
-    "general electric": "GE",
-    "ford": "F",
-    "general motors": "GM",
-    "disney": "DIS",
-    "at&t": "T",
-}
 
 _FY_YEAR_RE = re.compile(
     r"\bfy\s*(\d{4})\b"
@@ -182,44 +106,3 @@ def _extract_period(text: str) -> tuple[int | None, str]:
         else (positional_year if positional_year is not None else bare_year)
     )
     return fiscal_year, fiscal_period
-
-def _resolve_ticker(text: str) -> str | None:
-    """Return an upper-case ticker from *text*, or ``None`` if unresolved.
-
-    Checks:
-    1. Known ticker symbols (e.g. ``AAPL``) present verbatim in the text.
-    2. Known company names (e.g. ``apple``).
-    """
-    text_lower = text.lower()
-
-    # Check company names (sorted by length, longest first for greedy match)
-    for name, ticker in sorted(
-        _COMPANY_NAME_TO_TICKER.items(), key=lambda kv: len(kv[0]), reverse=True
-    ):
-        if name in text_lower:
-            return ticker
-
-    # Check ticker symbols directly via word-boundary match.
-    # Short tickers (1-2 chars, e.g. "T", "V", "F") are matched case-sensitively
-    # (uppercase only) to avoid false positives from common English words like
-    # "for" or "visa" appearing lower-case in queries.  Longer tickers (≥3 chars)
-    # remain case-insensitive.
-    for ticker in _TICKER_TO_CIK:
-        pattern = rf"\b{re.escape(ticker)}\b"
-        flags = 0 if len(ticker) <= 2 else re.IGNORECASE
-        if re.search(pattern, text, flags):
-            return ticker
-
-    return None
-
-def _resolve_cik(ticker: str, *, use_edgar_fallback: bool = True) -> str | None:
-    """Return zero-padded 10-char CIK for *ticker*, or ``None`` on failure.
-
-    Checks the static map first; optionally falls back to EdgarClient.get_cik
-    (requires network access and SEC_USER_AGENT).
-    """
-    cik = _TICKER_TO_CIK.get(ticker.upper())
-    if cik:
-        return cik
-
-    return None

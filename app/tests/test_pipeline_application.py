@@ -167,7 +167,7 @@ def test_real_postgres_qdrant_application_contract_through_both_transports():
             ("catalog refresh", {"company": "EXAMPLE", "operation_id": operation_id}),
             ("filings index", {"accessions": [accession], "operation_id": operation_id}),
             ("evidence search", {"question": metachar, "accessions": [accession], "operation_id": operation_id}),
-            ("facts search", {"company": "EXAMPLE", "period": "FY2025", "concept": "Revenues"}),
+            ("facts search", {"company": "320193", "period": "FY2025", "concept": "Revenues"}),
         ]
         try:
             for command, request in cases:
@@ -641,7 +641,7 @@ def test_commands_return_versioned_envelopes_through_all_transports(transport, t
         "filings index": {"accessions": ["0000000001-26-000001"], "operation_id": operation_id},
         "evidence search": {"question": "Revenue", "accessions": ["0000000001-26-000001"],
                             "operation_id": operation_id},
-        "facts search": {"company": "EXAMPLE", "period": "FY2025", "concept": "Revenues"},
+        "facts search": {"company": "320193", "period": "FY2025", "concept": "Revenues"},
     }
     if transport == "in_process":
         adapter = InProcessTransport(app, caller="opaque-key-7")
@@ -673,12 +673,12 @@ def test_commands_return_versioned_envelopes_through_all_transports(transport, t
 
 def test_all_response_paths_share_the_envelope_version_through_all_transports(tmp_path):
     scenarios = (
-        ("ok", {"company": "X", "period": "FY2025", "concept": "Revenues"}, None),
-        ("timeout", {"company": "X", "period": "FY2025", "concept": "Revenues"}, TimeoutError()),
-        ("invalid_request", {"company": "X", "period": "FY2025", "concept": "Revenues", "extra": 1}, None),
-        ("configuration_error", {"company": "X", "period": "FY2025", "concept": "Revenues"},
+        ("ok", {"company": "320193", "period": "FY2025", "concept": "Revenues"}, None),
+        ("timeout", {"company": "320193", "period": "FY2025", "concept": "Revenues"}, TimeoutError()),
+        ("invalid_request", {"company": "320193", "period": "FY2025", "concept": "Revenues", "extra": 1}, None),
+        ("configuration_error", {"company": "320193", "period": "FY2025", "concept": "Revenues"},
          ConfigurationError()),
-        ("internal_error", {"company": "X", "period": "FY2025", "concept": "Revenues"}, RuntimeError()),
+        ("internal_error", {"company": "320193", "period": "FY2025", "concept": "Revenues"}, RuntimeError()),
     )
     for expected_status, request, dispatch_error in scenarios:
         app, _ = make_application()
@@ -828,7 +828,7 @@ def test_operation_id_validation_is_invalid_request_through_cli():
 
 @pytest.mark.parametrize(("payload", "status", "code"), [
     ('{}', "invalid_request", 2),
-    ('{"company": "X", "period": "FY2025", "concept": "Revenues"}', "ok", 0),
+    ('{"company": "320193", "period": "FY2025", "concept": "Revenues"}', "ok", 0),
 ])
 def test_cli_contract_error_mapping(payload, status, code):
     app, _ = make_application()
@@ -884,7 +884,7 @@ def test_cli_passes_wrapper_caller_opaque_into_application(monkeypatch):
     app.execute = capture
     monkeypatch.setenv("SEC_RAG_CALLER", "ssh-key-identity opaque")
     result = cli_main(["facts", "search", "--output", "json", "--request-json", "-"],
-                      stdin=io.StringIO('{"company":"X","period":"FY2025","concept":"Revenues"}'),
+                      stdin=io.StringIO('{"company":"320193","period":"FY2025","concept":"Revenues"}'),
                       stdout=io.StringIO(), application_factory=lambda: app)
     assert result == 0
     assert captured == [("ssh-key-identity opaque", "cli")]

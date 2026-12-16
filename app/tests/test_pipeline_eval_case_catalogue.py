@@ -83,10 +83,11 @@ FACTS = {
     "F-KOSS-FUTURE-YEAR", "F-AAPL-NO-PERIOD",
 }
 # The bug each non-gating facts case waits for.
-KNOWN_GAPS = {
-    "F-RGR-REV-NAME": "company-name-resolution", "F-IDN-REV-NAME": "company-name-resolution",
-    "F-MTUS-REV-NAME": "company-name-resolution", "F-CRD-REV-NAME": "company-name-resolution",
-    "F-CDZI-REV-NEVER-LOADED": "facts-not-loaded",
+KNOWN_GAPS = {"F-CDZI-REV-NEVER-LOADED": "facts-not-loaded"}
+# The facts cases whose company is no whole ticker or full name of the SEC company list.
+NOT_RESOLVED_COMPANIES = {
+    "F-AAPL-NI": "Apple", "F-RGR-REV-NAME": "Sturm Ruger", "F-IDN-REV-NAME": "Intellicheck",
+    "F-MTUS-REV-NAME": "Metallus",
 }
 FILINGS = {
     "G-FF-Q3-2023-AMENDED", "G-FF-FY2023-AMENDED", "G-MCBS-FY2024-AMENDED",
@@ -233,6 +234,18 @@ def test_facts_cases_cover_the_areas_ac9_names(records):
     assert facts["F-AAPL-NI"].request.company == "Apple"
     assert facts["F-CDZI-REV-NEVER-LOADED"].request.company == "0000727273"
     assert facts["F-FF-OCF-RESTATED"].expected_fact.accession == FF
+
+
+def test_facts_cases_by_name_resolve_only_a_full_name_of_the_company_list(records):
+    facts = {record.case.id: record.case for record in records if record.kind == "facts"}
+
+    for case_id, company in NOT_RESOLVED_COMPANIES.items():
+        case = facts[case_id]
+        assert (case.request.company, case.expected_status, case.expected_reason) == (
+            company, "needs_user_choice", "company_not_resolved"), case_id
+    crawford = facts["F-CRD-REV-NAME"]
+    assert (crawford.request.company, crawford.gating) == ("Crawford & Co", True)
+    assert crawford.expected_fact.accession == "0000950170-25-030894"
 
 
 def test_filings_cases_cover_amendments_quarters_fiscal_years_ambiguity_and_not_found(records):

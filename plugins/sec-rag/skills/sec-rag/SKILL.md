@@ -156,7 +156,8 @@ Details for each branch are in `references/workflow.md`.
 4. `refresh_required`: run `sec-rag catalog refresh` with the same `company` and `operation_id`,
    then repeat the search with that `operation_id`. Never create a new `operation_id` to gain time.
 5. `needs_user_choice`: ask the user the question named by `reason`, then continue the same
-   operation. Show `candidates` for `ambiguous_company`. For `competing_report_bundles` ask which
+   operation (`sec-rag facts search` has none: send it again with the chosen `cik`). Show
+   `candidates` for `ambiguous_company`. For `competing_report_bundles` ask which
    bundle is meant. For `ambiguous_amendment_relationship` and `fiscal_period_not_verified` ask for
    the report date and begin a new question with it as `period`. For `bundle_incomplete` follow
    the incomplete-bundle steps in `references/workflow.md`.
@@ -178,7 +179,8 @@ Details for each branch are in `references/workflow.md`.
    `accessions`. When it answers `evidence_absent` for a bundle you did not index, the bundle is
    not indexed after all: run `sec-rag filings index` for it (step 6).
 8. For a numeric question, `sec-rag facts search` with `company`, `concept`, `period` and
-   optional `form`. `concept` is the XBRL element name you choose for the figure the user asks
+   optional `form`. `company` is the `cik` you found, or else a ticker or a full name of the SEC
+   company list, whole: the service does not resolve a part of a name. `concept` is the XBRL element name you choose for the figure the user asks
    about, such as `NetIncomeLoss` (how to choose it and what to do after `no_match`:
    `references/commands.md`, "Choosing `concept`"); the command reads no question text. It needs no
    operation and no indexing.
@@ -201,7 +203,7 @@ Only a `needs_user_choice` result pauses the deadline; your own reasoning time c
 | 4 | `internal_error` | Report it; do not loop |
 | 5 | `authentication_error` | Run `sec-rag doctor`, then tell the user the machine's caller token was rejected or revoked: they ask the operator for a new one and run `sec-rag setup --replace-token` in their own terminal |
 | 6 | `rate_limited` | Tell the user which command was limited and that it can run again after the next minute window; do not loop. After `filings index` first try `evidence search` on the bundle (step 6) |
-| 7 | `service_unavailable` | Retry the same command once after a few seconds; if it fails again, run `sec-rag doctor`, stop and tell the user. The message that the service does not answer `companies search` is not retried: see step 2 |
+| 7 | `service_unavailable` | Retry the same command once after a few seconds; if it fails again, run `sec-rag doctor`, stop and tell the user. The message that the service does not answer `companies search` is not retried: see step 2. When `sec-rag facts search` answers that the company directory is temporarily unavailable and you know the company's `cik`, send the `cik` as `company`: a CIK needs no directory |
 
 `sec-rag doctor` prints one JSON object with the result of each check (configuration, token file,
 service reachable, token accepted). It costs one read of the caller's request limit, so run it

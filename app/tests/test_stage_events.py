@@ -326,8 +326,8 @@ class Directory:
     async def search(self, query):
         return {"status": "ok", "companies": []}
 
-    async def cik_of_ticker(self, ticker):
-        return None
+    async def listed_as(self, value):
+        return [{"cik": "0000320193", "name": "Apple Inc.", "tickers": ["AAPL"]}]
 
 
 def application_over(sec_requests: list[str], *, facts=None):

@@ -245,9 +245,8 @@ def b5(agent):
 
 def b6(agent):
     agent.lookup("Genpact", GENPACT)
-    body = agent.send("facts search", "needs_user_choice", company="G", period="FY2025",
-                      concept="Revenues")
-    assert body["reason"] == "company_not_resolved"
+    # A ticker of the SEC list answers as a whole, a one-letter one too.
+    agent.facts("G", "FY2025", "Revenues", "4215300000")
     assert agent.find_report("G", "FY2025")["cik"] == GENPACT
     agent.facts(GENPACT, "FY2025", "Revenues", "4215300000")
     agent.end("answer")

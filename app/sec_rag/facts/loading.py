@@ -7,8 +7,6 @@ import logging
 from collections.abc import Awaitable, Callable
 from functools import partial
 
-from sec_rag.facts.query import company_cik
-
 logger = logging.getLogger(__name__)
 
 
@@ -27,15 +25,11 @@ class MissingFactsLoader:
         self.database_url, self.load, self.holds_facts = database_url, load, holds_facts
         self._loads: dict[str, asyncio.Task] = {}
 
-    async def load_missing(self, company: str, timeout_seconds: float) -> None:
-        """Return once the store holds the facts of ``company`` that can be loaded.
+    async def load_missing(self, cik: str, timeout_seconds: float) -> None:
+        """Return once the store holds the facts of ``cik`` that can be loaded.
 
-        A company that no CIK is known for loads nothing, as does one the store already
-        holds facts of. A failed load raises.
+        A company the store already holds facts of loads nothing. A failed load raises.
         """
-        cik = company_cik(company)
-        if cik is None:
-            return
         database_url = self.database_url()
         if await asyncio.to_thread(self.holds_facts, cik, database_url=database_url,
                                    operation_timeout_seconds=timeout_seconds):

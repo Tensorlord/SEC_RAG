@@ -26,13 +26,14 @@ from sec_rag.facts.loading import MissingFactsLoader
 from sec_rag.facts.query import FactsConfig, FactsService
 from sec_rag.index.facts_store import fact_rows
 from sec_rag.pipeline.application import Application, RequestContext
+from sec_rag.pipeline.company_directory import CompanyDirectory, CompanyDirectoryConfig
 from sec_rag.pipeline.facts_refresh import load_published_company_facts
 from sec_rag.pipeline.request_budget import RequestPriority
 from sec_rag.pipeline.sec_http import SecHttpClient
 
 CONFIG_DIRECTORY = Path(__file__).parents[1] / "config"
 DATABASE_ENVIRONMENT = "FACTS_TEST_DATABASE_URL"
-CIK = "0000320193"  # what the facts capability resolves "AAPL" to
+CIK = "0000320193"  # the CIK the company list gives "AAPL"
 SUBMISSIONS_PATH = f"/submissions/CIK{CIK}.json"
 COMPANYFACTS_PATH = f"/api/xbrl/companyfacts/CIK{CIK}.json"
 REQUEST = {"company": "AAPL", "concept": "Revenues", "period": "FY2024"}
@@ -94,6 +95,10 @@ class MemoryFacts:
                 and fiscal_period in (None, row["fiscal_period"])]
 
 
+async def company_list():
+    return {"0": {"cik_str": int(CIK), "ticker": "AAPL", "title": "Apple Inc."}}
+
+
 @pytest.fixture
 def budget():
     return RecordingBudget()
@@ -126,6 +131,9 @@ def make_application(monkeypatch, budget):
             facts=FactsService(config, lookup=store.lookup), facts_loader=loader,
             foreground_timeout_seconds=30, poll_interval_seconds=0.01,
             response_reserve_seconds=1,
+            company_directory=CompanyDirectory(CompanyDirectoryConfig(
+                max_matches=25, max_response_bytes=16384, ttl_seconds=86400,
+                download_wait_seconds=20), company_list),
         )
 
     return build

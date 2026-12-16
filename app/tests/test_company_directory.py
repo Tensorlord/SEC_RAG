@@ -625,35 +625,54 @@ def test_the_runtime_declares_the_section_the_loader_reads():
     assert configuration_keys()["company_directory"] == {f.name for f in fields(CompanyDirectoryConfig)}
 
 
-# --- the CIK of a ticker -----------------------------------------------------------------------
+# --- the entries that list a whole value ----------------------------------------------------------
 
-TICKER_FILE = catalog(member(1, "AAA", "Alpha Corp"), member(2, "BRK-B", "Beta Holdings"),
-                      member(2, "BRK-A", "Beta Holdings"), member(3, "ABC", "Gamma Inc"))
+LOOKUP_FILE = catalog(member(1, "AAA", "Alpha Corp"), member(2, "BRK-B", "Beta Holdings"),
+                      member(2, "BRK-A", "Beta Holdings"), member(3, "ABC", "Gamma & Co"),
+                      member(5, "TWN", "Twin Corp"), member(4, "TWM", "TWIN CORP"),
+                      member(6, "ALPHA CORP", "Delta Inc"), member(7, "EPS", "Epsilon Old Name"),
+                      member(7, "EPS-P", "Epsilon New Name"))
 
 
-@pytest.mark.parametrize(("ticker", "cik"), [
+@pytest.mark.parametrize(("value", "cik"), [
     ("AAA", "0000000001"), ("aaa", "0000000001"), ("  Aaa ", "0000000001"),
-    ("BRK-B", "0000000002"), ("brk-a", "0000000002"),
+    ("BRK-B", "0000000002"), ("brk-a", "0000000002"), ("beta holdings", "0000000002"),
+    ("Gamma & Co", "0000000003"),
+    ("Epsilon Old Name", "0000000007"), ("epsilon new name", "0000000007"),
 ])
-async def test_a_ticker_resolves_to_the_cik_of_the_entry_that_lists_it(ticker, cik):
-    found, _, _ = directory(TICKER_FILE)
-    assert await found.cik_of_ticker(ticker) == cik
+async def test_a_whole_ticker_or_full_name_finds_the_one_entry_that_lists_it(value, cik):
+    found, _, _ = directory(LOOKUP_FILE)
+    assert [entry["cik"] for entry in await found.listed_as(value)] == [cik]
 
 
-@pytest.mark.parametrize("text", ["A", "AA", "AAAA", "BRK", "BRK B", "alpha", "alpha corp", "AAA ABC", ""])
-async def test_only_a_whole_ticker_resolves_not_a_part_or_a_text_around_it(text):
-    found, _, _ = directory(TICKER_FILE)
-    assert await found.cik_of_ticker(text) is None
+@pytest.mark.parametrize("value", [
+    "A", "AA", "AAAA", "BRK", "BRK B", "BRK.B", "alpha", "beta", "Gamma", "Gamma Co", "Gamma &",
+    "AAA ABC", "Beta Holdings BRK-B", "",
+])
+async def test_a_part_of_a_ticker_or_name_or_a_text_around_one_finds_nothing(value):
+    found, _, _ = directory(LOOKUP_FILE)
+    assert await found.listed_as(value) == []
 
 
-async def test_a_ticker_lookup_uses_the_list_a_search_downloaded():
-    found, download, _ = directory(TICKER_FILE)
+async def test_several_entries_that_list_a_value_are_all_given_in_the_order_of_their_ciks():
+    found, _, _ = directory(LOOKUP_FILE)
+
+    assert await found.listed_as("twin corp") == [
+        {"cik": "0000000004", "name": "TWIN CORP", "tickers": ["TWM"]},
+        {"cik": "0000000005", "name": "Twin Corp", "tickers": ["TWN"]}]
+    # A value that is one company's name and another's ticker lists both.
+    assert [entry["cik"] for entry in await found.listed_as("alpha corp")] == [
+        "0000000001", "0000000006"]
+
+
+async def test_a_lookup_uses_the_list_a_search_downloaded():
+    found, download, _ = directory(LOOKUP_FILE)
     await found.search("alpha")
-    await found.cik_of_ticker("AAA")
+    await found.listed_as("AAA")
     assert download.calls == 1
 
 
-async def test_a_ticker_lookup_without_a_catalog_is_unavailable():
+async def test_a_lookup_without_a_catalog_is_unavailable():
     found = CompanyDirectory(config(), Download(error=RuntimeError("sec down")), Clock())
     with pytest.raises(CompanyDirectoryUnavailable):
-        await found.cik_of_ticker("AAA")
+        await found.listed_as("AAA")

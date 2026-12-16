@@ -31,31 +31,6 @@ def is_cik(company: str) -> bool:
     return company.isascii() and company.isdigit() and len(company) <= 10
 
 
-def is_directory_ticker(company: str) -> bool:
-    """Whether ``company`` may be resolved as a ticker of the company directory.
-
-    Only a ticker of two or more characters without a hyphen: a one-letter ticker is not a
-    company lookup key, and a hyphenated ticker is found by its part before the hyphen or by the
-    company's name, as ``companies search`` finds it.
-    """
-    ticker = company.strip()
-    return len(ticker) >= 2 and "-" not in ticker
-
-
-def company_cik(company: str) -> str | None:
-    """The ten-digit CIK whose facts answer for ``company``: a CIK, or a ticker or name known here.
-
-    The tickers known here are the built-in table's; a caller that holds the SEC company
-    directory resolves a listed ticker to its CIK first and passes that.
-    """
-    from sec_rag.facts.resolution import _resolve_cik, _resolve_ticker
-
-    if is_cik(company):
-        return company.zfill(10)
-    ticker = _resolve_ticker(company)
-    return _resolve_cik(ticker, use_edgar_fallback=False) if ticker else None
-
-
 def concept_candidates(concept: str) -> list[str]:
     """The elements a request for ``concept`` looks up, in order: the requested one first."""
     if concept in _REVENUE_ELEMENTS:
@@ -171,6 +146,8 @@ class FactsConfig:
 
 
 class FactsService:
+    """Look up the facts of one registrant: a request's ``company`` is its ten-digit CIK."""
+
     def __init__(self, config: FactsConfig, *, lookup=None, clock=None):
         self.config = config
         if lookup is None:
@@ -182,9 +159,7 @@ class FactsService:
     def search(self, request, timeout_seconds):
         from sec_rag.facts.resolution import _extract_period
 
-        cik = company_cik(request["company"])
-        if cik is None:
-            return {"status": "needs_user_choice", "reason": "company_not_resolved", "source": "xbrl"}
+        cik = request["company"]
         selector = _period_selector(request["period"])
         latest = selector is not None and selector.latest
         report_date = selector.report_date if selector is not None else None

@@ -150,7 +150,7 @@ codes are in [developer-secrets.md](developer-secrets.md).
 | Feature | OpenAI | Voyage | SEC EDGAR |
 | --- | --- | --- | --- |
 | `companies search`, `catalog refresh`, `filings search` | no | no | yes |
-| `facts search` | no | no | only on the first search for a company (below) |
+| `facts search` | no | no | for a `company` that is not a CIK (the company list) and on the first search for a company (below) |
 | `filings index` (the worker parses, embeds, writes to Qdrant) | yes | no | yes |
 | `evidence search` | yes (query embedding) | yes (rerank; the design falls back to unreranked order if it fails) | no |
 
@@ -205,6 +205,16 @@ export QDRANT_URL="http://127.0.0.1:56334"
 
 (`!override` needs a recent Compose v2; it replaces the port list, so keep the `127.0.0.1:` prefix.)
 The URL must use the `postgresql+psycopg://` form.
+
+### Writing a migration
+
+Each migration must work with the code of the previous release. A deployment applies the
+migrations while that code still serves, and when the new release fails its health check, the
+previous one is switched back **without a schema downgrade**. So add in one release what the new
+code needs (a new column is nullable or has a server default), and remove, rename or tighten only
+in a later release, after no code that can still be switched back to uses the old form. The
+`migrations` job in [CI](#ci) shows only that the migrations apply to an empty database, not that
+the older code works with the result.
 
 ## Run the services locally
 
@@ -367,7 +377,9 @@ export SECRAG_PIPELINE_TEST_DATABASE_URL="$DATABASE_URL"
 export QDRANT_URL="http://127.0.0.1:56334"
 python -m alembic upgrade head
 python -m pytest tests/test_pipeline_*.py tests/test_request_budget.py \
-  tests/test_facts_idempotency.py tests/test_facts_store_period_filter.py -p no:cacheprovider -q
+  tests/test_facts_loading.py tests/test_facts_idempotency.py \
+  tests/test_facts_store_period_filter.py tests/test_facts_store_units.py -p no:cacheprovider -q
+python -m pytest -m integration -p no:cacheprovider -q   # on a fresh stack
 ```
 
 Start from a fresh stack for each run (`docker compose ... down -v`) and run it when the machine
@@ -377,10 +389,30 @@ facts rows).
 
 ### CI
 
-[`.github/workflows/ci.yml`](../.github/workflows/ci.yml) runs the hermetic suite of `app/`
-(with `--timeout=1800`), the `client/` suite and `ruff` for both on every push and pull request,
-on Ubuntu with Python 3.12. The `app` job installs the CPU build of PyTorch before `app[dev]`. It needs no secrets, services or API keys and
-publishes nothing; the service-backed tests are not part of it.
+Three workflows in [`.github/workflows/`](../.github/workflows), all on Ubuntu with Python 3.12
+where they run Python.
+
+[`ci.yml`](../.github/workflows/ci.yml) runs on every pull request and on every push to `main`.
+Its three jobs are the checks a merge into `main` requires; they need no secrets or API keys and
+publish nothing:
+
+| Job | What it runs |
+| --- | --- |
+| `app` | `ruff` and the hermetic suite of `app/` (with `--timeout=1800`), after installing the CPU build of PyTorch and `app[dev]` |
+| `client` | `ruff` and the `client/` suite |
+| `migrations` | `alembic upgrade head` on an empty Postgres of `docker-compose.yml`, with the dependencies of `requirements.lock` |
+
+[`nightly.yml`](../.github/workflows/nightly.yml) runs the [service-backed
+tests](#service-backed-tests), including those marked `integration`, on `main` every night with
+Postgres and Qdrant; it can also be started by hand. It needs no API keys and no SEC access, and it
+blocks nothing: GitHub notifies of a failed run by e-mail. GitHub disables scheduled workflows of a
+repository without recent activity; enable it again in the Actions tab.
+
+[`deploy-trigger.yml`](../.github/workflows/deploy-trigger.yml) runs after `ci.yml` succeeded for a
+push to `main` and starts, with that commit id, the deployment workflow of the repository that
+deploys the service. It checks out no code. The target repository and the token are the secrets
+`DEPLOY_REPOSITORY` and `DEPLOY_TOKEN` of the environment `production`. It is skipped unless the
+repository variable `DEPLOY_ENABLED` is `true`, so a fork deploys nothing.
 
 ## Project layout
 
