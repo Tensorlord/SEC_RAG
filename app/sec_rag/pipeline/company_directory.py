@@ -148,6 +148,18 @@ class CompanyDirectory:
                           for word in words)]
         return self._body(matches, form.fetched_at)
 
+    async def cik_of_ticker(self, ticker: str) -> str | None:
+        """The CIK of the entry that lists ``ticker``, or None when no entry does.
+
+        A ticker is an identifier: the stripped value is compared with each ticker of each entry,
+        whole and without regard to case, never as a part of a longer text. The lookup uses the
+        list ``search`` uses and downloads it only when ``search`` would;
+        ``CompanyDirectoryUnavailable`` without a catalog.
+        """
+        wanted = ticker.strip().lower()
+        form = await self._current_form()
+        return next((entry.record["cik"] for entry in form.entries if wanted in entry.tickers), None)
+
     def _body(self, matches: list[dict], fetched_at: str) -> dict:
         """At most ``max_matches`` rows, the largest prefix whose body fits ``max_response_bytes``."""
         total = len(matches)

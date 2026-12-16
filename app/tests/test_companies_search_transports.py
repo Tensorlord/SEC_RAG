@@ -62,6 +62,9 @@ class FakeDirectory:
             raise self.error
         return json.loads(json.dumps(self.body))
 
+    async def cik_of_ticker(self, ticker):
+        return None  # lists no ticker: a facts search resolves the company without it
+
 
 class ForbiddenStore:
     """The operation store of a command that keeps no state: any use is a failure."""

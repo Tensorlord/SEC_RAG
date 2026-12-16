@@ -326,6 +326,9 @@ class Directory:
     async def search(self, query):
         return {"status": "ok", "companies": []}
 
+    async def cik_of_ticker(self, ticker):
+        return None
+
 
 def application_over(sec_requests: list[str], *, facts=None):
     state, jobs = MemoryStateStores(), FakeJobStore()

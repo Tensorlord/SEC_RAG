@@ -12,7 +12,7 @@ from typing import Any
 
 from sec_rag.catalog import _company, parse_period
 from sec_rag.errors import CompanyDirectoryUnavailable, ConfigurationError
-from sec_rag.facts.query import CONCEPT_NAME
+from sec_rag.facts.query import CONCEPT_NAME, is_cik, is_directory_ticker
 from sec_rag.pipeline.chunk_index import ChunkFilters
 from sec_rag.pipeline.company_directory import normalized_words
 from sec_rag.pipeline.job_failure import PRIMARY_DOCUMENT_UNAVAILABLE, stored_failure_code
@@ -396,6 +396,7 @@ class Application:
                 raise ConfigurationError("The company directory is not configured")
             return await self.company_directory.search(request["query"])
         if command == "facts search":
+            request = {**request, "company": await self._facts_company(request["company"])}
             if self.facts_loader is not None:
                 await self.facts_loader.load_missing(
                     request["company"], max(0.001, context.deadline - self.clock()))
@@ -404,6 +405,23 @@ class Application:
             )
             return result
         raise InvalidRequest("Unknown command")
+
+    async def _facts_company(self, company: str) -> str:
+        """``company`` as the CIK of the directory entry that lists it as a ticker, else as given.
+
+        The directory is the list ``companies search`` reads: a ticker of two or more characters
+        without a hyphen that it lists resolves. A CIK, a one-letter ticker and a hyphenated one
+        need no lookup; without the directory, or while it is unavailable, the company is
+        resolved by the facts capability alone.
+        """
+        if (self.company_directory is None or is_cik(company)
+                or not is_directory_ticker(company)):
+            return company
+        try:
+            cik = await self.company_directory.cik_of_ticker(company)
+        except CompanyDirectoryUnavailable:
+            return company
+        return company if cik is None else cik
 
     async def _published_generations(self, accessions) -> dict[str, str]:
         """Map each accession to the generation of its newest ready job."""

@@ -135,6 +135,18 @@ version of its code. The response envelope keeps its own `"version": 1`.
 | `companies search` | `query` | |
 
 `company` is a ticker, a name or a CIK. `form` is `10-K`, `10-K/A`, `10-Q` or `10-Q/A`.
+`facts search` takes a CIK (digits only, at most ten) as it is. Any other `company` of two or
+more characters and without a hyphen, whether it is meant as a ticker or as a name, is first
+compared as a whole, without regard to case, with the tickers of the SEC list of companies with a
+ticker, the list `companies search` reads (see "Company lookup"). A match answers with the facts
+of that entry's CIK, also for a company the service has not seen before, and wins over the
+service's built-in table of well-known tickers and names: a name that equals another company's
+ticker answers for that company. So find a company you know by name with `companies search` and
+pass its `cik`. Every other value (a one-letter ticker, a value with a hyphen, a value that is no
+ticker of that list, and any value while the list is unavailable because no download has
+succeeded) is resolved by the built-in table alone, and what the table does not know answers
+`needs_user_choice` with `company_not_resolved`: again, find the company with `companies search`
+and pass its `cik`.
 `accessions` is a nonempty list of unique accession numbers (`0000320193-24-000123`).
 `period` is `latest`, an ISO report date (`2024-09-28`), `FY2024` or `Q3 FY2024`. A
 `filings search` or `facts search` without `period` answers `needs_user_choice` with

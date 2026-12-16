@@ -492,11 +492,13 @@ account are the real trust boundary.
 
 ## Known limitations
 
-- `facts search` answers only for companies whose XBRL facts are already in the `facts` table; the
-  daily timer refreshes the companies already tracked (and only after a new 10-K or 10-Q is detected),
-  and company resolution without a CIK uses a built-in ticker table. The host is told to pass a CIK
-  obtained from `companies search`. The repository contains no on-demand loader for a new company's
-  facts.
+- `facts search` loads a company's XBRL facts from SEC only when the `facts` table holds none for
+  it; later searches read the table, and the daily timer refreshes the companies already tracked
+  (only after a new 10-K or 10-Q is detected). Without a CIK, the whole `company` value of two or
+  more characters without a hyphen, a name included, is compared with the tickers of the company
+  directory (the list `companies search` reads) first, and a match wins over the built-in ticker
+  and name table, which resolves everything else. The host is told to pass a CIK obtained from
+  `companies search`.
 - Evidence search is dense-only on the served path (see decision 6), and reranks at most the ten hits it
   retrieved.
 - Only the primary document of a filing is indexed; exhibits and XBRL attachments are out of scope.

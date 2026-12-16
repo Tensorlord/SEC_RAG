@@ -26,11 +26,31 @@ _REVENUE_ELEMENTS = (
 )
 
 
+def is_cik(company: str) -> bool:
+    """Whether ``company`` is a CIK: one to ten decimal digits."""
+    return company.isascii() and company.isdigit() and len(company) <= 10
+
+
+def is_directory_ticker(company: str) -> bool:
+    """Whether ``company`` may be resolved as a ticker of the company directory.
+
+    Only a ticker of two or more characters without a hyphen: a one-letter ticker is not a
+    company lookup key, and a hyphenated ticker is found by its part before the hyphen or by the
+    company's name, as ``companies search`` finds it.
+    """
+    ticker = company.strip()
+    return len(ticker) >= 2 and "-" not in ticker
+
+
 def company_cik(company: str) -> str | None:
-    """The ten-digit CIK whose facts answer for ``company``: a CIK, or a ticker or name known here."""
+    """The ten-digit CIK whose facts answer for ``company``: a CIK, or a ticker or name known here.
+
+    The tickers known here are the built-in table's; a caller that holds the SEC company
+    directory resolves a listed ticker to its CIK first and passes that.
+    """
     from sec_rag.facts.resolution import _resolve_cik, _resolve_ticker
 
-    if company.isascii() and company.isdigit() and len(company) <= 10:
+    if is_cik(company):
         return company.zfill(10)
     ticker = _resolve_ticker(company)
     return _resolve_cik(ticker, use_edgar_fallback=False) if ticker else None

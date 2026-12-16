@@ -623,3 +623,37 @@ def test_the_runtime_declares_the_section_the_loader_reads():
     from sec_rag.pipeline.runtime import configuration_keys
 
     assert configuration_keys()["company_directory"] == {f.name for f in fields(CompanyDirectoryConfig)}
+
+
+# --- the CIK of a ticker -----------------------------------------------------------------------
+
+TICKER_FILE = catalog(member(1, "AAA", "Alpha Corp"), member(2, "BRK-B", "Beta Holdings"),
+                      member(2, "BRK-A", "Beta Holdings"), member(3, "ABC", "Gamma Inc"))
+
+
+@pytest.mark.parametrize(("ticker", "cik"), [
+    ("AAA", "0000000001"), ("aaa", "0000000001"), ("  Aaa ", "0000000001"),
+    ("BRK-B", "0000000002"), ("brk-a", "0000000002"),
+])
+async def test_a_ticker_resolves_to_the_cik_of_the_entry_that_lists_it(ticker, cik):
+    found, _, _ = directory(TICKER_FILE)
+    assert await found.cik_of_ticker(ticker) == cik
+
+
+@pytest.mark.parametrize("text", ["A", "AA", "AAAA", "BRK", "BRK B", "alpha", "alpha corp", "AAA ABC", ""])
+async def test_only_a_whole_ticker_resolves_not_a_part_or_a_text_around_it(text):
+    found, _, _ = directory(TICKER_FILE)
+    assert await found.cik_of_ticker(text) is None
+
+
+async def test_a_ticker_lookup_uses_the_list_a_search_downloaded():
+    found, download, _ = directory(TICKER_FILE)
+    await found.search("alpha")
+    await found.cik_of_ticker("AAA")
+    assert download.calls == 1
+
+
+async def test_a_ticker_lookup_without_a_catalog_is_unavailable():
+    found = CompanyDirectory(config(), Download(error=RuntimeError("sec down")), Clock())
+    with pytest.raises(CompanyDirectoryUnavailable):
+        await found.cik_of_ticker("AAA")

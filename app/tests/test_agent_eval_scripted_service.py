@@ -548,7 +548,7 @@ def test_the_filing_commands_take_the_ticker_as_the_user_gave_it(start, tickers,
     status, body = search(client, company=asked, operation_id=operation)
     assert (status, body["cik"], bundle_accessions(body)) == ("ok", CIK, [[ACCESSION]])
 
-    # The facts lookup knows a fixed list of companies only; the CIK always works.
+    # A one-letter or hyphenated ticker is not resolved by the facts lookup; the CIK always works.
     question = {"period": "Q2 FY2025", "concept": "Revenues"}
     status, body = client.answer("facts search", {"company": asked, **question})
     assert (status, body["reason"]) == ("needs_user_choice", "company_not_resolved")
