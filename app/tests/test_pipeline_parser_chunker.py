@@ -59,6 +59,54 @@ def test_golden_regeneration_command_is_documented():
     assert "python -m sec_rag.pipeline.golden" in guide.read_text(encoding="utf-8")
 
 
+def _labelled_text(*paragraphs):
+    """The (label, text) of each section of a filing made of these paragraphs."""
+    source = "".join(f"<p>{paragraph}</p>" for paragraph in paragraphs)
+    parser, _ = _pipeline()
+    filing = parser.parse(f"<html><body>{source}</body></html>".encode(), METADATA)
+    return [(s.label, filing.source[s.start:s.end]) for s in filing.sections]
+
+
+@pytest.mark.parametrize("sentence", [
+    "Part III incorporates certain information by reference from the proxy statement.",
+    "Part III of this Form 10-K incorporates by reference the proxy statement.",
+    "Item 10 of this report is incorporated by reference from the proxy statement.",
+])
+def test_a_cover_sentence_that_opens_like_a_heading_stays_in_the_cover(sentence):
+    sections = _labelled_text(
+        "DOCUMENTS INCORPORATED BY REFERENCE",
+        sentence,
+        "This report contains forward-looking statements.",
+        "PART I",
+        "ITEM 1. Business",
+        "Example issuer sells equipment.",
+    )
+
+    assert sections == [
+        ("Preamble", "DOCUMENTS INCORPORATED BY REFERENCE\n" + sentence
+         + "\nThis report contains forward-looking statements.\n"),
+        ("Part I", "PART I\n"),
+        ("Part I, Item 1", "ITEM 1. Business\nExample issuer sells equipment."),
+    ]
+
+
+@pytest.mark.parametrize("heading, label", [
+    ("PART III", "Part III"),
+    ("Part III.", "Part III"),
+    ("PART II — OTHER INFORMATION", "Part II"),
+    ("PART II OTHER INFORMATION", "Part II"),
+    ("Part II (continued)", "Part II"),
+    ("Item 6 [Reserved]", "Item 6"),
+    ("Item 7A Quantitative and Qualitative Disclosures", "Item 7a"),
+    ("ITEM 5.MARKET FOR COMMON EQUITY", "Item 5"),
+])
+def test_part_and_item_headings_label_their_sections(heading, label):
+    assert _labelled_text("Cover page.", heading, "Body text.") == [
+        ("Preamble", "Cover page.\n"),
+        (label, heading + "\nBody text."),
+    ]
+
+
 def test_single_document_sgml_envelope_parses_and_chunks_inner_html():
     inner = b"""<!--HTML document created with filing software-->
 <!doctype html><html><head><title>10-K</title></head><body>

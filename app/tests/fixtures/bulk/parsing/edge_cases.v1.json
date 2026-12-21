@@ -38,5 +38,5 @@
   ],
   "changed_source": "Two reports.",
   "alternate_chunking": {"schema_version": 1, "chunker_version": "fixture-contiguous-v2", "max_characters": 180, "token_limits": {"fixture_words": 12, "fixture_characters": 80}},
-  "expected_id": "30ab4e0d01254183c253074ba79ef4e825ac61684c3ac8cc71d0713a6c797f89"
+  "expected_id": "89d38ce1cddf0db8b9c1e77bf8276ee4ebe773ee11288a4a8ae4b37aeb72efc8"
 }

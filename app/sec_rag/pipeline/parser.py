@@ -42,6 +42,11 @@ class HtmlFilingParser:
     def __init__(self, config: ParsingConfig) -> None:
         self._config = config
 
+    @property
+    def index_parameters(self) -> dict[str, Any]:
+        """The configured version of the parse, which decides the indexed text and labels."""
+        return {"parser_version": self._config.parser_version}
+
     def parse(self, raw: bytes, metadata: Mapping[str, Any]) -> ParsedFiling:
         unwrapped = self._unwrap_document(raw)
         repaired = self._close_unterminated_head(unwrapped)

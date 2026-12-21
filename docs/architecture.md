@@ -259,9 +259,11 @@ stateDiagram-v2
     ready --> [*]
 ```
 
-1. **Submit.** The job key is `filing:{accession}` plus a fingerprint of the request, every chunker parameter
-   and the embedding provider, model and dimensions, not the caller, so every caller shares one job, one fetch and one embedding run
-   ([worker.py](../app/sec_rag/pipeline/worker.py), `Pipeline.submit`).
+1. **Submit.** The job key is `filing:{accession}` plus a fingerprint of the request, the parser version, every
+   chunker parameter and the embedding provider, model and dimensions, not the caller, so every caller shares one
+   job, one fetch and one embedding run ([worker.py](../app/sec_rag/pipeline/worker.py), `Pipeline.submit`).
+   A change of these inputs rebuilds a filing only when `filings index` is run for it again: until then its
+   published generation stays searchable and `filings search` reports it as `indexed`.
 2. **Claim.** A worker takes a lease (60 s) and heartbeats every third of it
    ([job_store.py](../app/sec_rag/pipeline/job_store.py)). Parsing and chunking run in a thread so the
    heartbeat is not starved by large iXBRL documents.
