@@ -9,12 +9,13 @@ from typing import Any
 
 import pytest
 
+from sec_rag.bulk.parsing import ParsingConfig
 from sec_rag.pipeline.chunk_index import InMemoryChunkIndex
 from sec_rag.pipeline.chunker import CharacterChunker
 from sec_rag.pipeline.deferred_chunk_index import DeferredChunkIndex
 from sec_rag.pipeline.embedder import EmbeddingError, FakeEmbedder
 from sec_rag.pipeline.job_store import FakeJobStore
-from sec_rag.pipeline.parser import FilingSection, ParsedFiling
+from sec_rag.pipeline.parser import FilingSection, HtmlFilingParser, ParsedFiling
 from sec_rag.pipeline.worker import MAX_LEASE_RECLAIMS, Pipeline, PipelineConfig
 from sec_rag.pipeline.worker_service import run_worker
 from tests.chunker_builders import fixed_chunker
@@ -344,12 +345,12 @@ class ConfiguredEmbedder(FakeEmbedder):
         return self._model
 
 
-def _job_key(*, chunker=None, embedder=None) -> str:
+def _job_key(*, parser=None, chunker=None, embedder=None) -> str:
     embedder = embedder or ConfiguredEmbedder(provider="openai", model="model-a", dimensions=4)
 
     async def run() -> str:
         pipeline = Pipeline(
-            store=FakeJobStore(), fetcher=Fetcher(), parser=Parser(),
+            store=FakeJobStore(), fetcher=Fetcher(), parser=parser or Parser(),
             chunker=chunker or CharacterChunker(
                 max_characters=100, overlap_characters=10, boundary="block",
                 boundary_window_characters=20),
@@ -363,6 +364,16 @@ def _job_key(*, chunker=None, embedder=None) -> str:
 
 def test_the_job_key_is_stable_for_equal_parameters() -> None:
     assert _job_key() == _job_key()
+
+
+def test_the_job_key_changes_with_the_parser_version() -> None:
+    def versioned(parser_version):
+        return HtmlFilingParser(ParsingConfig(
+            schema_version=1, parser_version=parser_version, allowed_forms=("10-K",),
+            fallback_encoding="windows-1252"))
+
+    assert _job_key(parser=versioned("parser-1")) == _job_key(parser=versioned("parser-1"))
+    assert _job_key(parser=versioned("parser-1")) != _job_key(parser=versioned("parser-2"))
 
 
 def test_the_job_key_changes_with_each_chunker_and_embedder_parameter() -> None:

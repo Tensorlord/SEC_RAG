@@ -263,7 +263,7 @@ def test_the_production_parser_freezes_and_verifies_a_real_document(tmp_path):
     text = frozen(manifest, corpus_root, parser).parsed_text(ACCESSION_A)
     assert "Revenue grew five percent in 2024." in text
     pin = load_manifest(manifest).filings[0].pin
-    assert pin.parser_version == "primary-body-v1"  # config/bulk/parsing.json
+    assert pin.parser_version == "primary-body-v2"  # config/bulk/parsing.json
     assert pin.parsed_sha256 == sha(text.encode("utf-8"))
     assert pin.parsed_sha256 != pin.raw_sha256
 

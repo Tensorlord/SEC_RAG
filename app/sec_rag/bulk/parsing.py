@@ -277,6 +277,16 @@ def _decode(raw: bytes, config: ParsingConfig) -> tuple[str, str]:
     return raw.decode(encoding, errors="strict"), encoding
 
 
+def _starts_a_sentence(line: str, numbered: re.Match[str]) -> bool:
+    """Whether a line that opens like a Part or Item heading is running text.
+
+    A heading goes on after its number with punctuation or a capitalised title, or not at
+    all. A lowercase word there continues a sentence, as in "Part III incorporates certain
+    information by reference" on a cover page.
+    """
+    return line[numbered.end(1):].lstrip()[:1].islower()
+
+
 def _sections(text: str, accession: str, headings: set[str]) -> tuple[PrimarySection, ...]:
     boundaries: list[tuple[int, str, str | None, str | None]] = []
     cursor = 0
@@ -285,6 +295,9 @@ def _sections(text: str, accession: str, headings: set[str]) -> tuple[PrimarySec
         title = line.strip()
         item_match = re.match(r"^item\s+(\d+[a-z]?)\b[.\s:–—-]*(.*)$", title, re.IGNORECASE)
         part_match = re.fullmatch(r"part\s+([ivxlcdm]+)(?:[.\s:–—-]+.*)?", title, re.IGNORECASE)
+        numbered = item_match or part_match
+        if numbered and _starts_a_sentence(title, numbered):
+            item_match = part_match = None
         if part_match:
             part = part_match[1].upper()
         if title in headings or item_match or part_match:

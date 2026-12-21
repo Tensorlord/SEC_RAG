@@ -109,8 +109,8 @@ class Pipeline:
 
         ``idempotency_key`` names the work (for filings, the filing). The job's
         stored key adds a fingerprint of everything that decides the indexed data
-        (the request, every chunker parameter, the embedding provider, model and
-        dimensions), so equal inputs share a job and
+        (the request, the parser version, every chunker parameter, the embedding
+        provider, model and dimensions), so equal inputs share a job and
         changed inputs get a new one. A failed job is queued again for a new attempt.
         """
         adopted = await self._job_without_input_fingerprint(request)
@@ -126,6 +126,7 @@ class Pipeline:
     def _fingerprint(self, request: dict[str, Any]) -> str:
         inputs = {
             "request": request,
+            "parser": getattr(self.parser, "index_parameters", None),
             "chunker": getattr(self.chunker, "index_parameters", None),
             "embedder": {
                 "provider": getattr(self.embedder, "provider", None),
