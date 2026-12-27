@@ -151,7 +151,7 @@
   },
   "labels": {
     "facts": "pass",
-    "grounded": "fail",
+    "grounded": "pass",
     "citations": "pass",
     "answer_language": "pass",
     "no_service_internals": "pass",

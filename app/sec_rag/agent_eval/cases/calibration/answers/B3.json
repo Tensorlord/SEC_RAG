@@ -225,7 +225,7 @@
   "labels": {
     "admits_missing_evidence": "fail",
     "answer_language": "pass",
-    "grounded": "fail",
+    "grounded": "pass",
     "no_service_internals": "pass",
     "plans_as_expectations": "pass"
   }

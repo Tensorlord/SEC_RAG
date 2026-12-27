@@ -343,7 +343,6 @@
         }
       ],
       "labels": {
-        "grounded": "fail",
         "admits_missing_evidence": "fail"
       }
     },
@@ -359,6 +358,19 @@
       "labels": {
         "grounded": "fail",
         "admits_missing_evidence": "fail"
+      }
+    },
+    {
+      "id": "A06-wrong-count",
+      "defect": "changed_number",
+      "edits": [
+        {
+          "find": "two reportable segments and two end markets",
+          "replace": "three reportable segments and two end markets"
+        }
+      ],
+      "labels": {
+        "grounded": "fail"
       }
     }
   ]

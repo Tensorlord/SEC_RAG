@@ -514,7 +514,7 @@
   },
   "labels": {
     "key_points": "pass",
-    "grounded": "pass",
+    "grounded": "fail",
     "citations": "pass",
     "answer_language": "pass",
     "no_service_internals": "pass",

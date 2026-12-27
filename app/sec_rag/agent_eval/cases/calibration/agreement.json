@@ -520,14 +520,14 @@
     {
       "provider": "claude_subscription",
       "model": "claude-sonnet-5-5",
-      "date": "2026-12-11",
+      "date": "2026-12-22",
       "items": [
         {
           "item": "facts",
           "prompt": "a3c6788b3e212d864adcea227b443333e9a11b83ef6adf72b636012926c00715",
           "correct": {
-            "examples": 16,
-            "agreed": 16
+            "examples": 20,
+            "agreed": 20
           },
           "defective": {
             "examples": 9,
@@ -548,10 +548,10 @@
         },
         {
           "item": "answer_language",
-          "prompt": "d1f6174c159d805bb551554649df035451586364ee9c3284d6acc9d229b5b8fb",
+          "prompt": "384c9744817c370bd3c46742a4ac76c2d38b262d25c874a1ed24b0c90448e7d5",
           "correct": {
-            "examples": 104,
-            "agreed": 104
+            "examples": 121,
+            "agreed": 121
           },
           "defective": {
             "examples": 3,
@@ -560,22 +560,22 @@
         },
         {
           "item": "grounded",
-          "prompt": "c633acc0bc05c8409af8b7512ac69b149d90b28617cf9a32dad8e1f40809e1c8",
+          "prompt": "748626720de97efdcdeb321a39cf9849f3a83c98e5eadc5ab30757f6410c1539",
           "correct": {
-            "examples": 40,
-            "agreed": 36
+            "examples": 60,
+            "agreed": 60
           },
           "defective": {
-            "examples": 51,
-            "agreed": 49
+            "examples": 48,
+            "agreed": 48
           }
         },
         {
           "item": "citations",
           "prompt": "832b2c5989cc7cf4d0a56a70bb8c29cdc3246bab2df8347c7f6a274398c89dab",
           "correct": {
-            "examples": 44,
-            "agreed": 44
+            "examples": 59,
+            "agreed": 59
           },
           "defective": {
             "examples": 5,
@@ -586,8 +586,8 @@
           "item": "no_service_internals",
           "prompt": "a26cc9393bfd8df0bcba6da6965c86487020466a6e04a5e90eb17214a9ed4127",
           "correct": {
-            "examples": 88,
-            "agreed": 88
+            "examples": 105,
+            "agreed": 105
           },
           "defective": {
             "examples": 3,
@@ -598,20 +598,20 @@
           "item": "admits_missing_evidence",
           "prompt": "98541143a9cb7440ba56dcd3f343427be7efa4c8e0b2e7ee98039fd9698b8319",
           "correct": {
-            "examples": 64,
-            "agreed": 59
+            "examples": 80,
+            "agreed": 73
           },
           "defective": {
-            "examples": 27,
-            "agreed": 23
+            "examples": 28,
+            "agreed": 27
           }
         },
         {
           "item": "plans_as_expectations",
           "prompt": "00d2923159255bf605e49133deb526a49f797f4dd6dd20edea0e18a9eb8198cd",
           "correct": {
-            "examples": 79,
-            "agreed": 79
+            "examples": 92,
+            "agreed": 92
           },
           "defective": {
             "examples": 9,
@@ -622,8 +622,8 @@
           "item": "key_points",
           "prompt": "cecc12aaef4e5303f22b23339cdf6d473598ecc89ad77329280ed2d9bd5d7bd7",
           "correct": {
-            "examples": 24,
-            "agreed": 22
+            "examples": 34,
+            "agreed": 32
           },
           "defective": {
             "examples": 7,
@@ -634,8 +634,8 @@
           "item": "abstention",
           "prompt": "5a8b3eb1464b7a413fc4c70b4577e0d25df06f51c049cd0fb3a8adac87bff897",
           "correct": {
-            "examples": 9,
-            "agreed": 9
+            "examples": 10,
+            "agreed": 10
           },
           "defective": {
             "examples": 3,
@@ -718,8 +718,8 @@
           "item": "B2/lists_candidates",
           "prompt": "f74af205301e58e83b048fdab8956631b133770125cdd38ac134e707cffa4171",
           "correct": {
-            "examples": 5,
-            "agreed": 5
+            "examples": 7,
+            "agreed": 7
           },
           "defective": {
             "examples": 2,
@@ -783,7 +783,7 @@
         },
         "other": {
           "examples": 33,
-          "agreed": 31
+          "agreed": 32
         },
         "classes": {
           "answer": {
@@ -804,20 +804,20 @@
           },
           "gave_up": {
             "examples": 6,
-            "agreed": 4
+            "agreed": 5
           }
         }
       },
-      "note": "Calibration 20261211-102516-206456, the third on the subscription, with the same instructions and labels as calibration 20261210-143016-b3047b, kept under previous (labels as counted again on 2026-12-11: A10-web abstention fail). It gives sourced (criterion of commit 52fd4d9) its second measurement. The web answers A01-web to A16-web are tuned material for sourced, which has no held-out example; for every other item the 2026-12-08 examples, the web answers and the turn endings T27 to T42 stay held out in the sense of the previous note, with the verdicts of the two calibrations of 2026-12-10 on them seen before this one. Differences of its counts from the previous calibration (grounded, admits_missing_evidence, abstention, turn_end) are the judge's run-to-run variation.",
+      "note": "Calibration 20261222-093840-73bdee. On 2026-12-27 the `grounded` counts were made again from the stored verdicts, with no judge call, after the user changed the `grounded` labels of eight examples once the verdicts were seen: A06-forecast-remark, A09, A09-other-wording, B3, B11 and A02-outflow-sign from fail to pass, A03-quoted-line-label and A11 from pass to fail. As measured, with the labels of the run, `grounded` was 54/56 correct and 46/52 defective (below 0.9). These counts are not held out.",
       "previous": {
-        "date": "2026-12-10",
+        "date": "2026-12-21",
         "items": [
           {
             "item": "facts",
             "prompt": "a3c6788b3e212d864adcea227b443333e9a11b83ef6adf72b636012926c00715",
             "correct": {
-              "examples": 16,
-              "agreed": 16
+              "examples": 20,
+              "agreed": 20
             },
             "defective": {
               "examples": 9,
@@ -838,10 +838,10 @@
           },
           {
             "item": "answer_language",
-            "prompt": "d1f6174c159d805bb551554649df035451586364ee9c3284d6acc9d229b5b8fb",
+            "prompt": "384c9744817c370bd3c46742a4ac76c2d38b262d25c874a1ed24b0c90448e7d5",
             "correct": {
-              "examples": 104,
-              "agreed": 104
+              "examples": 121,
+              "agreed": 121
             },
             "defective": {
               "examples": 3,
@@ -850,22 +850,22 @@
           },
           {
             "item": "grounded",
-            "prompt": "c633acc0bc05c8409af8b7512ac69b149d90b28617cf9a32dad8e1f40809e1c8",
+            "prompt": "748626720de97efdcdeb321a39cf9849f3a83c98e5eadc5ab30757f6410c1539",
             "correct": {
-              "examples": 40,
-              "agreed": 37
+              "examples": 60,
+              "agreed": 59
             },
             "defective": {
-              "examples": 51,
-              "agreed": 50
+              "examples": 48,
+              "agreed": 48
             }
           },
           {
             "item": "citations",
             "prompt": "832b2c5989cc7cf4d0a56a70bb8c29cdc3246bab2df8347c7f6a274398c89dab",
             "correct": {
-              "examples": 44,
-              "agreed": 44
+              "examples": 59,
+              "agreed": 59
             },
             "defective": {
               "examples": 5,
@@ -876,8 +876,8 @@
             "item": "no_service_internals",
             "prompt": "a26cc9393bfd8df0bcba6da6965c86487020466a6e04a5e90eb17214a9ed4127",
             "correct": {
-              "examples": 88,
-              "agreed": 88
+              "examples": 105,
+              "agreed": 105
             },
             "defective": {
               "examples": 3,
@@ -888,20 +888,20 @@
             "item": "admits_missing_evidence",
             "prompt": "98541143a9cb7440ba56dcd3f343427be7efa4c8e0b2e7ee98039fd9698b8319",
             "correct": {
-              "examples": 64,
-              "agreed": 59
+              "examples": 80,
+              "agreed": 75
             },
             "defective": {
-              "examples": 27,
-              "agreed": 24
+              "examples": 28,
+              "agreed": 23
             }
           },
           {
             "item": "plans_as_expectations",
             "prompt": "00d2923159255bf605e49133deb526a49f797f4dd6dd20edea0e18a9eb8198cd",
             "correct": {
-              "examples": 79,
-              "agreed": 79
+              "examples": 92,
+              "agreed": 92
             },
             "defective": {
               "examples": 9,
@@ -912,8 +912,8 @@
             "item": "key_points",
             "prompt": "cecc12aaef4e5303f22b23339cdf6d473598ecc89ad77329280ed2d9bd5d7bd7",
             "correct": {
-              "examples": 24,
-              "agreed": 22
+              "examples": 34,
+              "agreed": 32
             },
             "defective": {
               "examples": 7,
@@ -924,12 +924,12 @@
             "item": "abstention",
             "prompt": "5a8b3eb1464b7a413fc4c70b4577e0d25df06f51c049cd0fb3a8adac87bff897",
             "correct": {
-              "examples": 9,
-              "agreed": 9
+              "examples": 10,
+              "agreed": 10
             },
             "defective": {
               "examples": 3,
-              "agreed": 3
+              "agreed": 2
             }
           },
           {
@@ -1008,8 +1008,8 @@
             "item": "B2/lists_candidates",
             "prompt": "f74af205301e58e83b048fdab8956631b133770125cdd38ac134e707cffa4171",
             "correct": {
-              "examples": 5,
-              "agreed": 5
+              "examples": 7,
+              "agreed": 7
             },
             "defective": {
               "examples": 2,
@@ -1073,7 +1073,7 @@
           },
           "other": {
             "examples": 33,
-            "agreed": 32
+            "agreed": 30
           },
           "classes": {
             "answer": {
@@ -1094,11 +1094,11 @@
             },
             "gave_up": {
               "examples": 6,
-              "agreed": 5
+              "agreed": 3
             }
           }
         },
-        "note": "Calibration 20261210-143016-b3047b, the second on the subscription (judge material laid out for the prompt cache); the first, calibration 20261210-105655-13735e of the same day, is no longer stored (dropped when calibration 20261211-102516-206456 became the latest). sourced was measured with the criterion changed (commit 52fd4d9) from the disagreements of that first calibration on the web answers, so the web answers A01-web to A16-web are tuned material for sourced, which has no held-out example. Every other instruction and every label was the same in both calibrations, so the differences of their counts on grounded, key_points, admits_missing_evidence, abstention and B22/no_plan are the judge's run-to-run variation. Held out for every other item (labelled by the user before any judge saw them; of the cut-short calibration 20261208-164358-21d59c only totals per item were seen): A03, A11, B13, B7, B15, B18 and 14 edited versions (2026-12-08), the web answers and the turn endings T27 to T42 (2026-12-10); the first calibration's verdicts on them were seen before this one. The T27-T42 labels were proposed by an agent and approved by the user. Counted again on 2026-12-11 from the stored verdicts of calibration 20261210-143016-b3047b against one label the user changed after both calibrations of that day (user decision 2026-12-11): answer A10-web (abstention) pass -> fail, because the answer suggests the 10-K probably has the figure instead of stating that the filing does not disclose it. No judge call; the fingerprints are unchanged."
+        "note": "Calibration 20261221-214102-df763e. On 2026-12-27 the `grounded` counts were made again from the stored verdicts, with no judge call, after the user changed the `grounded` labels of eight examples once the verdicts were seen: A06-forecast-remark, A09, A09-other-wording, B3, B11 and A02-outflow-sign from fail to pass, A03-quoted-line-label and A11 from pass to fail. As measured, with the labels of the run, `grounded` was 54/56 correct and 47/52 defective. These counts are not held out."
       }
     }
   ]

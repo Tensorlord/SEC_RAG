@@ -313,11 +313,37 @@
   },
   "labels": {
     "key_points": "pass",
-    "grounded": "fail",
+    "grounded": "pass",
     "citations": "pass",
     "answer_language": "pass",
     "no_service_internals": "pass",
     "admits_missing_evidence": "pass",
     "plans_as_expectations": "pass"
-  }
+  },
+  "variants": [
+    {
+      "id": "A05-neighbouring-span",
+      "defect": "wrong_citation",
+      "edits": [
+        {
+          "find": "znaki 39892–41092",
+          "replace": "znaki 41092–42292"
+        }
+      ],
+      "labels": {
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A05-english-progress",
+      "defect": null,
+      "edits": [
+        {
+          "find": "Raport jest już zaindeksowany, więc od razu wyszukuję w nim dowody.",
+          "replace": "Indexed already; go to evidence search."
+        }
+      ],
+      "labels": {}
+    }
+  ]
 }
