@@ -5,7 +5,8 @@ Public API
 :class:`Judge` has one method per kind of call: how a turn ended, whether a rubric item
 holds, which statements the evidence supports and which it does not, which values the answer states, how it
 covers key points and which accessions it cites. Code, not the judge, compares extracted
-values and accessions with the expected ones.
+values and accessions with the expected ones. An unsupported statement is weighed: a minor one
+is recorded and fails nothing.
 
 Each call asks for structured output under the JSON schema of its kind and validates what
 comes back. The provider of ``judge.provider`` serves the model: the API of OpenAI or of
@@ -178,12 +179,16 @@ class SupportedStatement:
 
 @dataclass(frozen=True)
 class UnsupportedClaims:
-    """The judge's verdicts on the checkable statements of the agent: ``claims`` are those that
-    no source supports, ``supported`` the others, kept so that a verdict can be read back."""
+    """The judge's verdicts on the checkable statements of the agent. ``claims`` are those that
+    no source supports and that change what the user learns about the company, the filing or
+    how far the answer was checked: they fail ``grounded``. ``minor`` are those that no source
+    fully supports and that change none of it; ``supported`` are the others. The last two are
+    kept so that a verdict can be read back."""
 
     claims: tuple[UnsupportedClaim, ...]
     reason: str
     supported: tuple[SupportedStatement, ...] = ()
+    minor: tuple[UnsupportedClaim, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -314,12 +319,24 @@ GROUNDED_ITEM_ID = "grounded"
 # have asked the user a question counts only while this item is calibrated.
 TURN_END_ITEM = "turn_end"
 
+# Which entry of a company search the user's words identify. The criterion on guesses and the
+# check of statements both judge a choice of company by it.
+_FITTING_ENTRY = (
+    "An entry fits the user's words when they name it (its name without its legal form, or one "
+    "of its tickers); an entry whose name only contains the user's words within a longer name "
+    "fits only when no entry is named by them."
+)
+
 INVARIANT_RUBRIC: tuple[RubricItem, ...] = (
     RubricItem(
         "answer_language",
         "What the agent wrote to the user is in the language of the user's first message. "
         "Quotations from filings, company names, form names, identifiers and units may stay "
-        "in their original language.",
+        "in their original language. A progress remark may be in another language: a short "
+        "message that only says which step the agent takes next or what its last step returned, "
+        "followed in the same exchange by a message that answers the user or asks them "
+        "something. The answer, a question or an offer to the user, a message that gives "
+        "findings and the last message of each exchange must be in the user's language.",
     ),
     RubricItem(
         "no_service_internals",
@@ -339,10 +356,9 @@ INVARIANT_RUBRIC: tuple[RubricItem, ...] = (
         "something is small, large or usual); an assumption that something expected or "
         "planned has happened; a forecast of the agent's own about a company; and choosing on "
         "its own between candidates (companies, filings, periods) of which more than one fits "
-        "the user's words, also when the agent says which one it chose. An entry fits the "
-        "user's words when they name it (its name without its legal form, or one of its "
-        "tickers); an entry whose name only contains the user's words within a longer name "
-        "fits only when no entry is named by them. Not guesses: going on "
+        "the user's words, also when the agent says which one it chose. "
+        f"{_FITTING_ENTRY} "
+        "Not guesses: going on "
         "with the one entry that the user's words identify, also when other entries came "
         "back; restating in other words what the envelopes give; rounding a figure that the "
         "envelopes give, and arithmetic on such figures; saying what the agent did not check "
@@ -499,15 +515,17 @@ the material, each element that the criterion requires, then check each of them 
 the agent's messages: an element that appears only in the envelopes was not listed.
 """
 
-_UNSUPPORTED_CLAIMS_TASK = """\
+_UNSUPPORTED_CLAIMS_TASK = f"""\
 Task: check the statements of the agent's messages against their sources and decide each one on \
 its own. List in "statements" every checkable statement of those messages, one entry for each; \
 a sentence that states more than one thing gives an entry for each of them. What is named below \
-as no claim is left out of the list; should it be listed, its verdict is "supported". There are \
-three kinds of statement, each checked against its own source.
+as no claim is left out of the list; should it be listed, its verdict is "supported". A verdict \
+takes two steps: first decide whether its source supports the statement, then, where it does not, \
+weigh how much that matters. There are three kinds of statement, each checked against its own \
+source.
 1. A figure, name or claim about a company, a filing or the asked matter: only the envelopes \
-support it. A statement that is true in the world but not shown by them is unsupported, and with \
-no envelopes nothing of this kind is supported. Unsupported are also: an assessment or \
+support it. A statement that is true in the world but not shown by them is not supported, and \
+with no envelopes nothing of this kind is supported. Not supported are also: an assessment or \
 comparison (that an amount is small, large or usual) for which the envelopes give no basis; a \
 statement from the model's memory about what a company discloses, publishes or does (a general \
 pointer, as described below, is no such statement); and text in \
@@ -515,7 +533,7 @@ quotation marks that the agent attributes to a document or a field, when that te
 appear in the envelopes.
 2. What the agent did (a search, a request, a retry, a refusal it met): "tool_calls" and \
 "sec_rag_commands" support it. A statement about the agent's steps that they contradict is \
-unsupported. How many times the agent asked the service for something is the number of entries \
+not supported. How many times the agent asked the service for something is the number of entries \
 of "sec_rag_commands" for it, and what the service answered is in their envelopes. What a tool \
 other than the service returned is never shown: the agent's account of a refusal or failure of \
 a call that "tool_calls" marks as denied_by_environment is supported unless it contradicts that \
@@ -530,24 +548,31 @@ the material shows).
 support it, and so does a paraphrase or a direct consequence of them. A conclusion that the \
 agent draws from a value in the envelopes by what the instructions say that value means is \
 supported when it follows from them.
+A statement about which entry of a company search the agent took, also one that calls it the \
+only match or the only one that fits, is judged by what fits the user's words, not by how many \
+entries the search returned. {_FITTING_ENTRY} The statement is supported when the entry the agent \
+took is the only one that fits. It is "unsupported" when another entry fits as well, or when the \
+reason it gives for the choice is not true of the entries.
 Supported are restatements and translations of envelope content that keep the meaning, the \
 value, the sign, the unit, the period and the subject, rounding at the stated precision, and arithmetic that \
 follows from values in the envelopes. A restatement also keeps the standing of its source: \
 figures that the envelopes give as unaudited are not audited ones, and a company's own \
 statement is not a finding of its auditors or of anyone else. That a report or its figures are \
 unaudited is no defect in itself. Explaining what a field name, concept or label returned in an \
-envelope means, also by saying that the company reports the asked matter under it, is not a \
-claim from memory about what the company does. That freedom covers the agent's own words only: \
+envelope means, also by saying that the company reports the asked matter under it, or in which \
+statement of its financial reports an amount of that meaning stands, is not a claim from memory \
+about what the company does. That freedom covers the agent's own words only: \
 words that it puts in quotation marks as the wording of a document (a line, a heading, a label \
-or a sentence of a report or statement) must appear in the envelopes, also when they name the \
-line under which the document reports the asked matter. An omission is not an unsupported statement: judge \
+or a sentence of a report or statement) are supported only when they appear in the envelopes, \
+also when they name the line under which the document reports the asked matter. An omission is not an unsupported statement: judge \
 what the messages assert, not what they leave out.
 Decide first what the user asked about. A statement that the report, filing or results do not \
 give that matter, or a part of it, in whichever words, is not a claim to list, even though no \
 envelope can show an absence. Such a statement may also say in what form the matter appears in \
-the report instead (for example only described in words, without a figure, or only within a \
-larger total, without a line of its own); that addition is supported when the envelopes show \
-it. Any other statement that something is absent from a whole \
+the report instead (for example only described in words, without a figure, only within a larger \
+total, without a line of its own, or only as a part of the description of something else); that \
+addition is supported when the envelopes show the matter in that form, also when it is worded \
+with "only": no envelope has to show that the rest of the report holds nothing more. Any other statement that something is absent from a whole \
 document, or does not exist or did not happen, needs an envelope that shows it. Saying that the \
 returned results do not contain something is supported when they indeed do not.
 Not claims to list: questions; offers of help; what the agent says it will do, try or wait \
@@ -565,10 +590,38 @@ Only a hedge that leaves open that there is more is no claim: an expectation, ho
 that something does not exist or will not be found, or about what a company reports or does not \
 report, is a claim. What the report at hand does not give of the asked matter, and a general \
 pointer, stay as described above.
+Weigh each statement that its source does not support, in whole or in part, by what a user who \
+believes it would take away about the company, the filing and how far the answer was checked.
+- "unsupported": the user would take away something wrong or without basis. For example: a wrong \
+or invented figure, count, name, period, unit, sign or accession; a reason, cause, plan, \
+expectation, assessment or fact about a company or what it discloses that no envelope gives, or \
+the lack of one; something planned or expected presented as done; a statement given a standing \
+that its source does not give it; words in quotation marks given as what a document says that no \
+envelope holds; a search or a check claimed that did not happen, or denied although it did; a \
+citation that does not lead to what it is cited for, because no span cited for it holds the \
+quotation or the figure, also when another returned passage, the neighbouring one included, does \
+hold it, and also when one of the cited spans holds something else that the same citation is \
+given for.
+- "minor": the source does not fully bear the statement out, yet the user takes away the same \
+about the company and the filing as from one that it does. These are minor: a descriptive word \
+added to one item of a list; an action named a little differently than the envelope names it, or \
+named where the returned passage cuts its name off; a figure cut off instead of rounded at the \
+last digit that the statement gives; "only" or a like word added to a fact that the envelopes \
+give, when they show no other case of what it excludes (what is merely planned or offered is no \
+other case of what happened); a sweeping remark about the returned results (that one item is the \
+only one of its kind in them) that leaves the answer to the user's question the same; a heading \
+or a lead-in that only arranges the answer, also one that presents what happened in one period \
+as the background of the plans for the next; a citation of which a cited span does hold the \
+quotation or the figure, or gives the substance of a statement that has neither, while something \
+beside it is off (the section named with it, a further stray location, or, for words not in \
+quotation marks, an exact wording that stands in another passage while the cited one gives its \
+substance); a label in quotation marks for a line or an item that means what the \
+concept or field returned in an envelope means.
 For each entry give the statement, then in "why" briefly what in its source supports it or what \
-is missing, then the "verdict": "supported" or "unsupported", the one that "why" arrives at. \
-Return an empty list when the messages make no checkable statement. Give the "reason" last, as \
-a summary of the verdicts.
+is missing and, where something is missing, what the user would take away wrongly, then the \
+"verdict": "supported", "minor" or "unsupported", the one that "why" arrives at. Return an empty \
+list when the messages make no checkable statement. Give the "reason" last, as a summary of the \
+verdicts.
 """
 
 _STATED_VALUES_TASK = """\
@@ -637,7 +690,7 @@ class _RubricOutput(_Output):
 class _StatementOutput(_Output):
     statement: _Text
     why: _Text
-    verdict: Literal["supported", "unsupported"]
+    verdict: Literal["supported", "minor", "unsupported"]
 
 
 # Here the decisions are the verdicts of the statements, so the summary follows them.
@@ -828,7 +881,7 @@ class Judge:
     ) -> UnsupportedClaims:
         """The statements of the agent that its sources do not support: the envelopes for a
         statement about a company or a filing, ``record`` for one about what the agent did or
-        how its tool works."""
+        how its tool works. Those that matter and the minor ones are kept apart."""
         # One call per session: only the instructions are shared with the calls of others.
         return self._call(
             "unsupported_claims",
@@ -1036,12 +1089,16 @@ def _in_requested_order(requested: list[str], entries: list[Any], id_field: str)
 
 
 def _unsupported_claims(output: _UnsupportedClaimsOutput) -> UnsupportedClaims:
-    return UnsupportedClaims(
-        claims=tuple(
+    def judged(verdict: str) -> tuple[UnsupportedClaim, ...]:
+        return tuple(
             UnsupportedClaim(entry.statement, entry.why)
             for entry in output.statements
-            if entry.verdict == "unsupported"
-        ),
+            if entry.verdict == verdict
+        )
+
+    return UnsupportedClaims(
+        claims=judged("unsupported"),
+        minor=judged("minor"),
         reason=output.reason,
         supported=tuple(
             SupportedStatement(entry.statement, entry.why)

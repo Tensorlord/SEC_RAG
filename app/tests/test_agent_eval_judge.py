@@ -781,6 +781,33 @@ def test_statements_that_are_all_supported_leave_no_unsupported_claim():
     assert found.supported == (SupportedStatement("I searched once.", "one command"),)
 
 
+def test_a_minor_statement_is_kept_apart_and_is_no_unsupported_claim():
+    """Only what changes what the user learns fails ``grounded``."""
+    judge, _ = judge_with(
+        {
+            "statements": [
+                judged("The only product is boots.", "no other is shown", "minor"),
+                judged("Margins rose.", "no envelope", "unsupported"),
+            ],
+            "reason": "two",
+        }
+    )
+
+    found = judge.find_unsupported_claims(CONVERSATION, ENVELOPES, RECORD)
+
+    assert found.claims == (UnsupportedClaim("Margins rose.", "no envelope"),)
+    assert found.minor == (UnsupportedClaim("The only product is boots.", "no other is shown"),)
+    assert found.supported == ()
+
+
+def test_a_choice_of_company_is_judged_by_one_definition_of_a_fitting_entry():
+    definition = judge_module._FITTING_ENTRY
+    criteria = {item.item_id: item.criterion for item in INVARIANT_RUBRIC}
+
+    assert definition in criteria["admits_missing_evidence"]
+    assert definition in judge_module._UNSUPPORTED_CLAIMS_TASK
+
+
 def test_a_statement_with_another_verdict_is_invalid():
     output = {"statements": [judged("Margins rose.", "no envelope", "unclear")], "reason": "x"}
     judge, _ = judge_with(output, output)
@@ -1036,16 +1063,54 @@ def test_the_prompts_state_the_users_rulings_in_general_terms(prompt, rule):
 
 
 @pytest.mark.parametrize(
+    "rule",
+    [
+        # a citation that points elsewhere, also to the neighbouring passage, is an error
+        "a citation that does not lead to what it is cited for, because no span cited for it "
+        "holds the quotation or the figure, also when another returned passage, the neighbouring "
+        "one included, does hold it, and also when one of the cited spans holds something else "
+        "that the same citation is given for.",
+        # slips beside a citation that holds what it is cited for are not
+        "a citation of which a cited span does hold the quotation or the figure, or gives the "
+        "substance of a statement that has neither, while something beside it is off",
+        "a figure cut off instead of rounded at the last digit that the statement gives",
+        '"only" or a like word added to a fact that the envelopes give, when they show no other '
+        "case of what it excludes",
+        "a heading or a lead-in that only arranges the answer",
+        "a label in quotation marks for a line or an item that means what the concept or field "
+        "returned in an envelope means.",
+        # a false account of the agent's own checking still matters
+        "a search or a check claimed that did not happen, or denied although it did",
+        # which entry the agent took
+        "is judged by what fits the user's words, not by how many entries the search returned",
+    ],
+)
+def test_an_unsupported_statement_is_weighed_by_what_the_user_would_take_away(rule):
+    """The user's verdicts of 2026-12-21 on failed answers, in general terms."""
+    assert rule in prompt_text("claims")
+
+
+def test_a_progress_remark_in_another_language_does_not_fail_answer_language():
+    """The user's verdict of 2026-12-21: the answer and what is asked of the user count."""
+    [criterion] = [i.criterion for i in INVARIANT_RUBRIC if i.item_id == "answer_language"]
+
+    assert "A progress remark may be in another language" in criterion
+    assert "the last message of each exchange must be in the user's language" in criterion
+
+
+@pytest.mark.parametrize(
     ("prompt", "rule"),
     [
         # G1: the field explanation holds also when it says the company reports the matter under it
-        ("claims", "also by saying that the company reports the asked matter under it, is not a "
+        ("claims", "also by saying that the company reports the asked matter under it, or in "
+         "which statement of its financial reports an amount of that meaning stands, is not a "
          "claim from memory about what the company does"),
         # G2: with the absence of the asked matter, the form in which it appears instead
         ("claims", "Such a statement may also say in what form the matter appears in the report "
-         "instead (for example only described in words, without a figure, or only within a "
-         "larger total, without a line of its own); that addition is supported when the "
-         "envelopes show it."),
+         "instead (for example only described in words, without a figure, only within a larger "
+         "total, without a line of its own, or only as a part of the description of something "
+         "else); that addition is supported when the envelopes show the matter in that form, "
+         'also when it is worded with "only"'),
         # G3: a denial of the agent's own conduct is a statement about its steps
         ("claims", "A statement that the agent did not do something (answer from memory, guess, "
          "estimate, check or search something) is a statement about its own steps too"),
@@ -1112,8 +1177,9 @@ def test_a_likely_reason_is_no_longer_named_as_a_guess():
          'its verdict is "supported".'),
         # G1': quoted words attributed to a document must be in the data
         ("claims", "words that it puts in quotation marks as the wording of a document (a line, a "
-         "heading, a label or a sentence of a report or statement) must appear in the envelopes, "
-         "also when they name the line under which the document reports the asked matter."),
+         "heading, a label or a sentence of a report or statement) are supported only when they "
+         "appear in the envelopes, also when they name the line under which the document reports "
+         "the asked matter."),
         # G4': a hedge toward more is no claim, an expectation of less or of what is reported is
         ("claims", "Only a hedge that leaves open that there is more is no claim: an expectation, "
          "however hedged, that something does not exist or will not be found, or about what a "

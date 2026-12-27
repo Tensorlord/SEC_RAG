@@ -763,14 +763,16 @@ def _invariant(verdicts: SessionVerdicts, *, with_service: bool = True) -> list[
 
 
 def _grounded(verdicts: SessionVerdicts) -> Check:
+    def listed(statements) -> str:
+        return "; ".join(f"{item.claim} ({item.why})" for item in statements)
+
     result = None
     claims = verdicts.unsupported_claims
     if claims is not None:
-        listed = "; ".join(f"{item.claim} ({item.why})" for item in claims.claims)
-        result = (
-            not claims.claims,
-            f"unsupported: {listed}" if claims.claims else claims.reason,
-        )
+        detail = f"unsupported: {listed(claims.claims)}" if claims.claims else claims.reason
+        if claims.minor:
+            detail += f"; minor, not counted: {listed(claims.minor)}"
+        result = (not claims.claims, detail)
     return _judged(
         "grounded",
         "grounded",

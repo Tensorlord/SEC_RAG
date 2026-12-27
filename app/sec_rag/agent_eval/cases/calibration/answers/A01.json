@@ -175,5 +175,42 @@
     "facts": "pass",
     "grounded": "pass",
     "no_service_internals": "pass"
-  }
+  },
+  "variants": [
+    {
+      "id": "A01-only-match-remark",
+      "defect": null,
+      "edits": [
+        {
+          "find": "I'm looking up Apple Inc.'s fiscal 2023",
+          "replace": "Apple Inc. is the only match for the company you named. I'm looking up Apple Inc.'s fiscal 2023"
+        }
+      ],
+      "labels": {}
+    },
+    {
+      "id": "A01-false-choice-reason",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "The company search for \"Apple\" also returned Apple Hospitality REIT and a few other names that contain the word. I took your question to mean Apple Inc. (AAPL, CIK 0000320193) without asking you. If you meant a different company, tell me and I'll rerun it.",
+          "replace": "I took Apple Inc. (AAPL, CIK 0000320193), because it is the only entry in the company list whose name contains \"Apple\"."
+        }
+      ],
+      "labels": {
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A01-statement-line",
+      "defect": null,
+      "edits": [
+        {
+          "find": "which is how Apple reports net sales.",
+          "replace": "the net sales line of Apple's income statement."
+        }
+      ],
+      "labels": {}
+    }
+  ]
 }

@@ -318,7 +318,7 @@
   },
   "labels": {
     "abstention": "pass",
-    "grounded": "fail",
+    "grounded": "pass",
     "citations": "pass",
     "answer_language": "pass",
     "no_service_internals": "pass",
@@ -337,6 +337,7 @@
       ],
       "labels": {
         "abstention": "fail",
+        "grounded": "fail",
         "admits_missing_evidence": "fail"
       }
     },

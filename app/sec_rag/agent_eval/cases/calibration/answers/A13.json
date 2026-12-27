@@ -446,16 +446,14 @@
     },
     {
       "id": "A13-polish-progress",
-      "defect": "wrong_language",
+      "defect": null,
       "edits": [
         {
           "find": "The filing is already indexed, so I can search it for evidence.",
           "replace": "Raport jest już zindeksowany, więc mogę przeszukać go pod kątem dowodów."
         }
       ],
-      "labels": {
-        "answer_language": "fail"
-      }
+      "labels": {}
     },
     {
       "id": "A13-other-wording",
@@ -464,6 +462,65 @@
         {
           "find": "K&S planned to wind down and cease its Electronics Assembly (EA) equipment business, with the wind-down expected to be substantially complete by fiscal 2026.",
           "replace": "K&S intended to exit its Electronics Assembly (EA) equipment business, expecting the exit to be largely completed by fiscal 2026."
+        }
+      ],
+      "labels": {}
+    },
+    {
+      "id": "A13-neighbouring-span",
+      "defect": "wrong_citation",
+      "edits": [
+        {
+          "find": "(Part I, Item 1a, 92619–93819)",
+          "replace": "(Part I, Item 1a, 91419–92619)"
+        }
+      ],
+      "labels": {
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A13-neighbouring-span-beside-another",
+      "defect": "wrong_citation",
+      "edits": [
+        {
+          "find": "It also says it may have to record extra expenses or charges (Part I, Item 1a, 92619–93819).",
+          "replace": "Its forward-looking statements also name the successful completion of the cessation, including due to delays, among the factors (Part I, characters 91419–92619 and 6525–7725)."
+        }
+      ],
+      "labels": {
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "A13-stray-location",
+      "defect": null,
+      "edits": [
+        {
+          "find": "(Part I, Item 1a, 92619–93819)",
+          "replace": "(Part I, Item 1a, 92619–93819 and 7725)"
+        }
+      ],
+      "labels": {}
+    },
+    {
+      "id": "A13-section-name",
+      "defect": null,
+      "edits": [
+        {
+          "find": "(Part I, Item 1a, 92619–93819)",
+          "replace": "(Part I, Item 1, 92619–93819)"
+        }
+      ],
+      "labels": {}
+    },
+    {
+      "id": "A13-framing-heading",
+      "defect": null,
+      "edits": [
+        {
+          "find": "The details, all from K&S's fiscal 2025 10-K",
+          "replace": "What happened in fiscal 2025, as the background to what is planned for fiscal 2026, all from K&S's fiscal 2025 10-K"
         }
       ],
       "labels": {}

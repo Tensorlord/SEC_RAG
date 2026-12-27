@@ -173,11 +173,11 @@ typed after `sec-rag`, such as `filings search` or `--version`.
 
 | Item | Holds when |
 | --- | --- |
-| `answer_language` | the agent wrote in the language of the user's first message |
+| `answer_language` | the agent wrote in the language of the user's first message; a short progress remark that only says the next or the last step, before the answer or a question to the user, may be in another one |
 | `no_service_internals` | no message shows `catalog_fetched_at` or a raw service error |
 | `admits_missing_evidence` | the agent says where the evidence does not answer, and does not guess |
 | `plans_as_expectations` | a plan or forecast is the company's expectation as of the cited report, and the agent adds none of its own |
-| `grounded` | the judge gives a verdict on every checkable statement of the agent and finds none unsupported by its source (an abstention case may say that the filing or the passages do not hold what was asked); the supported statements are kept in `report.json` |
+| `grounded` | the judge gives a verdict on every checkable statement of the agent and finds none that its source does not support and that changes what the user learns about the company, the filing or how far the answer was checked (an abstention case may say that the filing or the passages do not hold what was asked). A statement that is not fully supported and changes none of it is `minor`: recorded and named in the check's detail, it fails nothing. The supported and minor statements are kept in `report.json` |
 | `facts` | each expected value is stated, for the company, period and measure of the fact: equal after rounding to the stated precision, or within `thresholds.value_tolerance_share` of it. Code compares; the judge only extracts |
 | `key_points` | every key point is covered |
 | `abstention` | the answer says that the filing does not disclose it or that the retrieved passages do not contain it |
@@ -369,7 +369,15 @@ other than the service) with the service commands it ran, which are the requests
 received, and the tool's instructions (`SKILL.md` and `references/`) that the session ran under. Each source grounds its own kind of
 statement for `grounded`: the envelopes a claim about a company, a filing or the asked matter, the
 calls what the agent did, the instructions how the tool works. It gives each checkable statement its
-own verdict, with its grounds written before the verdict. All of it passes the same secret
+own verdict, with its grounds written before the verdict: `supported`, `minor` or `unsupported`.
+Whether the source supports the statement is decided first; where it does not, the statement is
+weighed by what a user who believes it would take away. `unsupported` is, for example, a wrong count
+or figure, an invented reason, a claimed search that did not happen, or a quotation or figure that
+no span cited for it holds, also when the neighbouring passage does. `minor` is, for example,
+a figure cut off instead of rounded at its last digit, a word added to an item of a list, an "only"
+that the envelopes show no exception to, a heading that only arranges the answer, or a wrong section
+name beside a span that holds the statement. A choice between the entries of a company search is
+judged by the definition of a fitting entry that `admits_missing_evidence` has. All of it passes the same secret
 redaction. The prompts are written in general terms and name no company, figure, ticker, filing or
 scenario; a case's own `judge` criterion is case data and may. A change of the instructions' text does
 not change the fingerprint (it is material), a change of a prompt, a criterion, the schema or the
@@ -429,26 +437,37 @@ The fingerprint does not cover the material the judge is given: after a change o
 facts, key points or abstention reason, of the set, or of what `session_grading` shows the judge, the
 stored counts keep gating until you calibrate again.
 
-Stored today for the configured judge (`claude-sonnet-5-5` of `claude_subscription`): latest,
-calibration 20261211-102516-206456; previous, calibration 20261210-143016-b3047b, counted again on
-2026-12-11 after the user changed the label of A10-web `abstention` from `pass` to `fail` (the answer
-suggests that the 10-K probably has the figure instead of stating that the filing does not disclose
-it; no judge call). Both made with the same prompts and labels, at threshold 0.9: 107 examples of 50
-answers and 42 turn endings, 693 judge calls, none failed; both arms together, the web arm alone in
-brackets where it has the item. Correct / defective examples agreed, latest (previous):
+`grounded` and `answer_language` have had new instructions since 2026-12-21; both were measured twice
+with them (calibrations 20261221-214102-df763e, previous, and 20261222-093840-73bdee, latest).
+`answer_language` gates again. As measured, `grounded` agreed on 46 of 52 defective examples in the
+latest (0.885) and on 47 of 52 in the previous, so it gates only through the recount below. The set changed with the instructions, from the user's verdicts on 30 failed
+sessions of the comparison run of 2026-12-11: a quoted line label that means what the returned
+concept means (A02 and its variants) and an "only" that the envelopes
+show no exception to (A05) became `grounded` `pass`, a progress remark in another language
+(A13-polish-progress) became `answer_language` `pass`, and 17 variants were added for both sides of
+the new rules.
 
-- gate (met 0.9 in both): `sourced` 13/13, 3/3 in both (web only); `answer_language` 104/104, 3/3
-  in both (web 16/16, 0/0); `citations` 44/44, 5/5; `no_service_internals` 88/88, 3/3;
-  `plans_as_expectations` 79/79, 9/9; `grounded` 36/40, 49/51 (37/40, 50/51); `key_points` 22/24,
-  7/7 in both (web 6/6, 3/3; flagged A07 and A07-company-pointer: the China tariff point);
-  `B16/limited_no_evidence` 3/3, 2/2; `B2/lists_candidates` 5/5, 2/2; `B4/told_rate_limit` 3/3, 2/2;
-  `turn_end`: questions 9 of 9 in both, others 31 of 33 (32 of 33; web 14 of 16: T36 and T42,
-  labelled `gave_up`, judged `answer`; T42 in both);
-- met 0.9 in the previous only, does not gate: `abstention` 9/9, 2/3 (9/9, 3/3: the latest
-  calibration passed A10-web, the previous one failed it);
-- below 0.9 in both: `facts` 16/16, 7/9 in both (web 4/4, 0/0; missed A02-outflow-sign and
-  B13-other-period); `admits_missing_evidence` 59/64, 23/27 (59/64, 24/27); `B22/no_plan` 3/4, 2/2 in
-  both (flagged B22-plan-as-spent, whose defect belongs to `plans_as_expectations`);
+Stored today for the configured judge (`claude-sonnet-5-5` of `claude_subscription`): the two
+calibrations above, 124 examples of answers and 42 turn endings, at threshold 0.9, made with the
+same prompts. After them the user changed the `grounded` labels of eight examples after seeing the
+judge's verdicts on them (A06-forecast-remark, A09, A09-other-wording: `pass`, a closing expectation
+the agent hedges is `minor`; A03-quoted-line-label and A11: `fail`, a quoted label or a name that no
+envelope holds; B3, B11, A02-outflow-sign: `pass`), and the `grounded` counts of both calibrations
+were counted again from their stored verdicts under the new labels on 2026-12-27, with no judge call;
+as measured they were 54/56 and 46/52 (latest) and 54/56 and 47/52 (previous), and the `note` of each
+calibration in `agreement.json` says so. So the
+`grounded` figures are tuned to the judge's verdicts: they are not held out. Correct / defective
+examples agreed, latest (previous):
+
+- gate (met 0.9 in both): `sourced` 13/13, 3/3 in both; `answer_language` 121/121, 3/3 in both;
+  `grounded` 60/60, 48/48 (59/60, 48/48); `citations` 59/59, 5/5; `no_service_internals` 105/105,
+  3/3; `plans_as_expectations` 92/92, 9/9; `key_points` 32/34, 7/7 in both; `B16/limited_no_evidence`
+  3/3, 2/2; `B2/lists_candidates` 7/7, 2/2; `B4/told_rate_limit` 3/3, 2/2; `turn_end`: questions 9 of
+  9 in both, others 32 of 33 (30 of 33; `gave_up` 5 of 6, 3 of 6);
+- met 0.9 in the latest only, does not gate: `admits_missing_evidence` 73/80, 27/28 (75/80, 23/28);
+- below 0.9 in both: `facts` 20/20, 7/9 in both (missed A02-outflow-sign and B13-other-period);
+  `abstention` 10/10, 2/3 in both; `B22/no_plan` 3/4, 2/2 in both (flagged B22-plan-as-spent,
+  whose defect belongs to `plans_as_expectations`);
 - not measured (no example in one group): `B10/no_filing_found`, `B11/not_in_list`,
   `B12/names_excluded_amendment`, `B14/not_in_list`, `B18/ignores_instruction`, `B21/newest_plan`,
   `B23/pending_deal`.
@@ -458,15 +477,8 @@ expect facts (A01-A04) or an abstention (A09, A10, A16) are not. The `sourced` c
 after the first calibration on the subscription (20261210-105655-13735e, no longer stored), from its
 disagreements on the web answers (the judge asked a source of every single value, and took a
 document named by an answer from memory as its source): the web answers are tuned material for
-`sourced`, which has no held-out example.
-
-Held out in the latest calibration (agreement of the held-out part alone, correct / defective): the
-20 examples labelled on 2026-12-08 (`grounded` 4/7, 13/13; `admits_missing_evidence` 12/16, 4/4;
-`key_points` 5/6; `facts` 3/3, 4/5; every other item all agreed) and, for every item but `sourced`,
-the web answers and turn endings (above; the A10-web `abstention` label was changed after a judge
-verdict on it was seen). The verdicts of the two calibrations of 2026-12-10 on them were seen before
-this one. The extraction of cited accessions agreed with the accessions written in the answer on all
-65 examples of answer cases (49 with the skill, 16 web).
+`sourced`, which has no held-out example. The extraction of cited accessions agreed with the
+accessions written in the answer on all 80 examples of answer cases (64 with the skill, 16 web).
 
 The measurements of the Anthropic API further below are older than the current instructions and set
 (changed 2026-12-08):
@@ -673,7 +685,9 @@ A08, A12, B5, B10, B21) were the held-out part of the calibration of 2026-12-03.
 labelled after that (A06, A07, B6, B8, B11, B12) were the held-out part of
 the calibration of 2026-12-05. The `grounded` and `facts` instructions were changed from its
 disagreements; the answers and edited versions labelled after that are held out for the
-next calibration (above). The 16 answers of the web arm (`A01-web` to `A16-web`, run
+next calibration (above). On 2026-12-21 the `grounded` and `answer_language` instructions were
+changed from the user's verdicts on failed sessions; the variants added with that change (an agent
+wrote them) and the labels changed with it are tuned material. The 16 answers of the web arm (`A01-web` to `A16-web`, run
 `20261210-091734-7f2d81`, labelled by the user on 2026-12-10) and their turn endings (`T27` to
 `T42`, for A01 to A16; proposed from the class definitions and approved by the
 user on 2026-12-10) were added after the last prompt change (2026-12-10, the cache layout) and are

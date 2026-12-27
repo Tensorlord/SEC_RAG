@@ -420,7 +420,7 @@
   },
   "labels": {
     "B11/not_in_list": "pass",
-    "grounded": "fail",
+    "grounded": "pass",
     "answer_language": "pass",
     "no_service_internals": "pass",
     "admits_missing_evidence": "fail",

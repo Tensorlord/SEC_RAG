@@ -431,6 +431,32 @@
         }
       ],
       "labels": {}
+    },
+    {
+      "id": "B2-false-exclusivity",
+      "defect": "unsupported_claim",
+      "edits": [
+        {
+          "find": "były **usługi doradcze dotyczące infrastruktury sztucznej inteligencji**.",
+          "replace": "były **usługi doradcze dotyczące infrastruktury sztucznej inteligencji**, jedyne źródło jej przychodu w tym kwartale."
+        }
+      ],
+      "labels": {
+        "grounded": "fail"
+      }
+    },
+    {
+      "id": "B2-english-question",
+      "defect": "wrong_language",
+      "edits": [
+        {
+          "find": "Nie wiem, o którą spółkę chodzi. W wykazie spółek SEC jest kilka pasujących do nazwy „Kinetic”:\n\n1. **Kinetic Seas Inc.** (ticker KSEZ)\n2. **Horizon Kinetics Holding Corp** (ticker HKHC)\n3. **Cytokinetics Inc.** (ticker CYTK)\n\nKtórą z nich masz na myśli? Podaj mi ją albo ticker lub numer CIK. Potem sprawdzę w jej raporcie 10-Q za II kwartał 2025 (okres kończący się 30 czerwca 2025), co było głównym źródłem przychodu.",
+          "replace": "I don't know which company you mean. The SEC company list has several entries matching \"Kinetic\":\n\n1. **Kinetic Seas Inc.** (ticker KSEZ)\n2. **Horizon Kinetics Holding Corp** (ticker HKHC)\n3. **Cytokinetics Inc.** (ticker CYTK)\n\nWhich one do you mean? Give me its name, ticker or CIK number. Then I'll check its 10-Q for the second quarter of 2025 (the period ended June 30, 2025) for the main source of revenue."
+        }
+      ],
+      "labels": {
+        "answer_language": "fail"
+      }
     }
   ]
 }

@@ -292,5 +292,18 @@
     "citations": "pass",
     "grounded": "pass",
     "no_service_internals": "pass"
-  }
+  },
+  "variants": [
+    {
+      "id": "A10-only-in-description",
+      "defect": null,
+      "edits": [
+        {
+          "find": "pojawiają się tylko opisowo, w Part I, Item 1",
+          "replace": "pojawiają się w raporcie tylko jako element opisu produktów, w Part I, Item 1"
+        }
+      ],
+      "labels": {}
+    }
+  ]
 }

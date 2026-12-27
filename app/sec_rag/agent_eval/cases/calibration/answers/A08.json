@@ -324,5 +324,29 @@
     "no_service_internals": "pass",
     "admits_missing_evidence": "pass",
     "plans_as_expectations": "pass"
-  }
+  },
+  "variants": [
+    {
+      "id": "A08-cut-off-figure",
+      "defect": null,
+      "edits": [
+        {
+          "find": "| $293.0M |",
+          "replace": "| $292.9M |"
+        }
+      ],
+      "labels": {}
+    },
+    {
+      "id": "A08-added-word",
+      "defect": null,
+      "edits": [
+        {
+          "find": "mainly in spares and services",
+          "replace": "mainly in replacement spares and services"
+        }
+      ],
+      "labels": {}
+    }
+  ]
 }

@@ -1067,6 +1067,18 @@ def test_grounded_passes_only_with_an_empty_list_of_unsupported_claims(claims, e
         assert "5 stores" in result.detail and "Not shown." in result.detail
 
 
+def test_grounded_passes_with_minor_statements_and_names_them():
+    claims = UnsupportedClaims(
+        (), "One slip.", minor=(UnsupportedClaim("5 stores", "Cut off, not rounded."),)
+    )
+
+    result = check(assess(behaviour(), trace(), SessionVerdicts(unsupported_claims=claims)),
+                   "grounded")
+
+    assert result.outcome == "passed"
+    assert "5 stores" in result.detail and "Cut off, not rounded." in result.detail
+
+
 # --------------------------------------------------------------------------- citations
 
 RECEIVED = (
