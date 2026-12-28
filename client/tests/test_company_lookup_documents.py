@@ -435,7 +435,7 @@ def test_six_stays_only_where_the_six_earlier_commands_are_meant():
 def test_the_manifest_and_the_marketplace_entry_declare_the_current_plugin_version():
     manifest = json.loads(PLUGIN_FILE.read_text(encoding="utf-8"))
     entry = json.loads(MARKETPLACE_FILE.read_text(encoding="utf-8"))["plugins"][0]
-    assert manifest["version"] == entry["version"] == "0.4.2"
+    assert manifest["version"] == entry["version"] == "0.4.3"
 
 
 @pytest.mark.parametrize(
@@ -563,5 +563,185 @@ def test_the_skill_asks_for_every_message_to_the_user_in_the_language_of_the_que
             "Write everything the user can read, the short remarks between commands as well as the "
             "answer, in the language of the user's question.",
             "Only a quotation, a name, an identifier or a unit stays as it is.",
+        ],
+    )
+
+
+# --- Evidence and answers: parts of a question, claims, citations --------------------------------
+
+
+def test_the_skill_searches_evidence_separately_for_each_part_of_a_question():
+    present(
+        SKILL_MD,
+        [
+            "Run one `sec-rag evidence search` per kind of thing asked, on the same bundle.",
+            "A question about several distinct things (for example risks and plans, or results "
+            "and outlook) has several parts: search each part separately.",
+            "A question that asks for the risks, plans or trends concerning one subject has parts "
+            "too, their different kinds:",
+            "say that a part was not found only after its own search, and do not offer the user a "
+            "search that you can run now.",
+            "When a later one of these searches times out, do not give only the "
+            "evidence-unavailable message of step 9: answer from the passages you have and say "
+            "which part was not searched.",
+        ],
+    )
+
+
+def test_the_skill_asks_one_kind_of_thing_per_evidence_question_without_company_or_brand_names():
+    present(
+        SKILL_MD,
+        [
+            "Make the `question` of every `evidence search` one short sentence about one kind of "
+            "thing, never a list of topics.",
+            'Never join two kinds of information in one question with "and" or commas: instead of '
+            '"What are the hiring risks and plans?", ask "What are the hiring risks?" and, in a '
+            'second search, "What are the hiring plans?".',
+            "When a question you drafted holds two kinds, send two requests; do not drop one of "
+            "them.",
+            "Leave out of it the company's name, and a brand's name unless the search is about "
+            "that brand: the `accessions` of the request already select the filing.",
+        ],
+    )
+
+
+def test_the_skill_searches_every_listed_kind_and_reads_each_whole_result():
+    present(
+        SKILL_MD,
+        [
+            "Before the first search, list the kinds you will search, and search every one of "
+            "them: the number of searches is not limited.",
+            "Run each `evidence search` as its own command, never several in one command, loop or "
+            "script: a command that prints more than the shell shows saves the rest to a file.",
+            "Read every passage of each result in full.",
+            "Do not shorten the result with `head` or pick passages from it with `grep` or a "
+            "script: the passage that answers can lack the word you filter by.",
+            "A result you did not read does not count as searched.",
+        ],
+    )
+
+
+def test_the_skill_follows_up_a_cut_off_passage_only_when_the_answer_needs_the_missing_fact():
+    present(
+        SKILL_MD,
+        [
+            "A passage often begins or ends in the middle of a sentence. That matters only when "
+            "the missing half holds a fact the answer needs, for example who or what a statement "
+            "applies to, or a number.",
+            "Then run one more search that asks for that fact itself, using what the visible half "
+            "names.",
+        ],
+    )
+
+
+def test_the_skill_runs_the_follow_up_search_before_reporting_a_passage_as_cut_off():
+    present(
+        SKILL_MD,
+        [
+            "When you are about to write that a passage is cut off, or that you cannot confirm "
+            "something because its beginning or end is missing, run the follow-up search of step 7 "
+            "first.",
+            "Write the limitation only when that search did not return the missing part.",
+        ],
+    )
+
+
+def test_the_skill_words_what_it_found_instead_of_claiming_something_is_the_only_one():
+    present(
+        SKILL_MD,
+        [
+            'unless a passage says so itself, do not write "the only source", "the only", "no '
+            'other" or "nothing else", in any language.',
+            "Write what the passages you retrieved state",
+            "for what you did not find, write that it was not found in the passages retrieved, not "
+            "that it does not exist.",
+        ],
+    )
+    present(
+        WORKFLOW_MD,
+        [
+            "do not turn search results into a claim that something is the only one or that there "
+            "is no other (`SKILL.md`, step 9).",
+        ],
+    )
+
+
+def test_the_skill_calls_nothing_the_only_one_without_a_passage_that_says_so():
+    present(
+        SKILL_MD,
+        [
+            "Call nothing in a company's business or filings the only or sole one (the only source "
+            "of revenue, for example), and do not say that there is no other, unless a returned "
+            "passage says so:",
+        ],
+    )
+
+
+def test_the_skill_names_the_entry_the_users_words_point_to_among_several():
+    present(
+        SKILL_MD,
+        [
+            "When the lookup returned several entries and the user's words identify one, say which "
+            "entry those words point to, by its name and ticker, not that it is the only match.",
+        ],
+    )
+
+
+def test_the_skill_takes_a_citation_from_the_passage_that_holds_the_cited_words():
+    present(
+        SKILL_MD,
+        [
+            "Take a citation's `accession`, `start` and `end` from the passage whose `text` holds "
+            "the words or the figure you cite, not from a passage next to it.",
+            "Find the statement in that `text` before you cite it, and add no other span that does "
+            "not hold it.",
+        ],
+    )
+    present(WORKFLOW_MD, ["Cite the span of the passage whose `text` holds the statement,"])
+
+
+# --- Plans for a period that is not reported yet -------------------------------------------------
+
+
+def test_the_skill_looks_for_a_plan_for_an_unreported_period_in_the_newest_report():
+    limit = (
+        "The one exception is a plan question in which the user names a year or quarter that is "
+        "not reported yet"
+    )
+    no_period = "a question about plans that names no period is asked about like any other."
+    present(
+        SKILL_MD,
+        [
+            f"{limit} (step 3); {no_period}",
+            "When the user names a year or quarter that is not reported yet and asks for the plan, "
+            "outlook or expected amount for it,",
+            "A question about plans that names no year or quarter is not this case: ask which "
+            "period is meant (step 1).",
+            "so `not_found` for the planned period does not show that the company stated no plan.",
+            "begin a new question with `period` `latest` and no `form`",
+            "When that newest report is a quarterly one and does not state the plan, begin another "
+            "with `latest` and `form` `10-K`.",
+            "Answer with the plan from the newest report that states it and name that report;",
+        ],
+    )
+    present(WORKFLOW_MD, [f"{limit} (`SKILL.md`, step 3); {no_period}"])
+    present(
+        COMMANDS_MD,
+        [
+            "or to find a plan for a year or quarter that the user named and that is not reported "
+            "yet (step 3 of the skill); never as a default for a missing period",
+        ],
+    )
+
+
+def test_the_skill_keeps_the_degree_of_certainty_of_the_filing():
+    present(
+        SKILL_MD,
+        [
+            "Keep the filing's degree of certainty when you restate or translate it, and follow "
+            "the filing's wording rather than the question's:",
+            "an estimate stays an estimate, not a plan or a commitment",
+            "as what the company expected in the report you cite, naming that report and its date, "
+            "never as done or certain.",
         ],
     )

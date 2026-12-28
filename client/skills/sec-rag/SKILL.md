@@ -28,12 +28,23 @@ the sec-rag client README: they install the client and run `sec-rag setup` in th
   say that it fits or does not fit a plan, a purpose or an expectation, unless the passage says so
   in its own words. Give a figure as written, with its source. When the service returns nothing,
   say what you searched for and that nothing was found; do not explain the gap.
+- Call nothing in a company's business or filings the only or sole one (the only source of revenue,
+  for example), and do not say that there is no other, unless a returned passage says so: passages
+  are parts of a filing, so finding one item in them does not show that there is just one.
+- Keep the filing's degree of certainty when you restate or translate it, and follow the filing's
+  wording rather than the question's: an estimate stays an estimate, not a plan or a commitment, an
+  expectation stays an expectation and a possibility stays a possibility. Present a plan, forecast
+  or expected amount as what the company expected in the report you cite, naming that report and its
+  date, never as done or certain. Call a figure raised or lowered only when a passage says so or you
+  cite both figures.
 - The reporting period is the user's choice, never a default of yours. `latest` is for a user who
   asks for the newest, most recent or current report. When the question names no period (no year,
   quarter or date, and no request for the newest report), ask which period is meant before any
   command except `sec-rag --version` and `sec-rag companies search`. Do not send `latest`, the
   newest year or the newest quarter in its place, and do not send a request without `period` to
   see what comes back.
+  The one exception is a plan question in which the user names a year or quarter that is not
+  reported yet (step 3); a question about plans that names no period is asked about like any other.
 - Write everything the user can read, the short remarks between commands as well as the answer, in
   the language of the user's question. Only a quotation, a name, an identifier or a unit stays as it
   is.
@@ -116,7 +127,9 @@ Details for each branch are in `references/workflow.md`.
    - When you are not sure which company the user means, ask. Ask whenever the lookup returns more
      than one entry that could be the company the user named, showing `name` and `tickers` of each.
      Go on alone only when the user's words identify exactly one entry. Never choose between
-     candidates yourself and never set an entry aside without asking. When a lookup is still empty
+     candidates yourself and never set an entry aside without asking. When the lookup returned
+     several entries and the user's words identify one, say which entry those words point to, by
+     its name and ticker, not that it is the only match. When a lookup is still empty
      after the two or three spellings, or none of the entries fits, say that the company is not in
      the SEC company list the service uses, ask for a ticker or a CIK, and never guess or answer
      from model knowledge.
@@ -153,6 +166,17 @@ Details for each branch are in `references/workflow.md`.
    the user's words into one of them before the first call; a form the service does not know, such as
    `2025-Q2`, `Q2 2025`, `fiscal 2025` or a bare year, is refused with `invalid_request`. Keep the
    returned `operation_id` and the latest `deadline`. Search results are metadata, never evidence.
+   - When the user names a year or quarter that is not reported yet and asks for the plan, outlook
+     or expected amount for it, that plan stands in reports filed before the period ends: the annual
+     report of the year before and the quarterly reports after it. A question about plans that names
+     no year or quarter is not this case: ask which period is meant (step 1). The search selects a
+     report by the period that the report covers, not by the period that a plan is about, so
+     `not_found` for the planned period does not show that the company stated no plan. Do not stop
+     there and do not answer that nothing is known: begin a new question with `period` `latest` and
+     no `form` (the newest report, quarterly ones included) and search its evidence. When that
+     newest report is a quarterly one and does not state the plan, begin another with `latest` and
+     `form` `10-K`. Answer with the plan from the newest report that states it and name that report;
+     mention a figure that it replaces only as the earlier one.
 4. `refresh_required`: run `sec-rag catalog refresh` with the same `company` and `operation_id`,
    then repeat the search with that `operation_id`. Never create a new `operation_id` to gain time.
 5. `needs_user_choice`: ask the user the question named by `reason`, then continue the same
@@ -178,6 +202,31 @@ Details for each branch are in `references/workflow.md`.
    `indexed` in step 6), `sec-rag evidence search` with `operation_id`, `question` and the same
    `accessions`. When it answers `evidence_absent` for a bundle you did not index, the bundle is
    not indexed after all: run `sec-rag filings index` for it (step 6).
+   - Run one `sec-rag evidence search` per kind of thing asked, on the same bundle. A question about
+     several distinct things (for example risks and plans, or results and outlook) has several
+     parts: search each part separately. A question that asks for the risks, plans or trends
+     concerning one subject has parts too, their different kinds: search the likely kinds one by
+     one, not only the subject. Before the first search, list the kinds you will search, and search
+     every one of them: the number of searches is not limited. Run each `evidence search` as its own
+     command, never several in one command, loop or script: a command that prints more than the shell
+     shows saves the rest to a file. Read every passage of each result in full. Do not shorten the
+     result with `head` or pick passages from it with `grep` or a script: the passage that answers
+     can lack the word you filter by. A result you did not read does not count as searched.
+   - Make the `question` of every `evidence search` one short sentence about one kind of thing,
+     never a list of topics. Never join two kinds of information in one question with "and" or
+     commas: instead of "What are the hiring risks and plans?", ask "What are the hiring risks?"
+     and, in a second search, "What are the hiring plans?". When a question you drafted holds two
+     kinds, send two requests; do not drop one of them. Leave out of it the company's name, and a
+     brand's name unless the search is about that brand: the `accessions` of the request already
+     select the filing.
+   - A passage often begins or ends in the middle of a sentence. That matters only when the missing
+     half holds a fact the answer needs, for example who or what a statement applies to, or a
+     number. Then run one more search that asks for that fact itself, using what the visible half
+     names.
+   - Run these searches before you answer: say that a part was not found only after its own search,
+     and do not offer the user a search that you can run now. When a later one of these searches
+     times out, do not give only the evidence-unavailable message of step 9: answer from the
+     passages you have and say which part was not searched.
 8. For a numeric question, `sec-rag facts search` with `company`, `concept`, `period` and
    optional `form`. `company` is the `cik` you found, or else a ticker or a full name of the SEC
    company list, whole: the service does not resolve a part of a name. `concept` is the XBRL element name you choose for the figure the user asks
@@ -185,9 +234,19 @@ Details for each branch are in `references/workflow.md`.
    `references/commands.md`, "Choosing `concept`"); the command reads no question text. It needs no
    operation and no indexing.
 9. Answer from returned evidence only and cite the accession and the passage span (`start` to
-   `end`) behind each claim, or the accession and provenance behind each fact. An empty result
+   `end`) behind each claim, or the accession and provenance behind each fact. Take a citation's
+   `accession`, `start` and `end` from the passage whose `text` holds the words or the figure you
+   cite, not from a passage next to it. Find the statement in that `text` before you cite it, and
+   add no other span that does not hold it. When you are about to write that a passage is cut off,
+   or that you cannot confirm something because its beginning or end is missing, run the follow-up
+   search of step 7 first. Write the limitation only when that search did not return the missing
+   part. An empty result
    supports an abstention, not an answer: say that nothing was found for what you searched, and
-   add no reason, no outside fact and no estimate. When a result says amendments were excluded, tell the
+   add no reason, no outside fact and no estimate. Search results do not show that something is
+   alone: unless a passage says so itself, do not write "the only source", "the only", "no other"
+   or "nothing else", in any language. Write what the passages you retrieved state ("the retrieved
+   passages report ..."), and for what you did not find, write that it was not found in the
+   passages retrieved, not that it does not exist. When a result says amendments were excluded, tell the
    user which. When a command was rate limited, tell the user which one. When a command fails or times out, give a short evidence-unavailable message and
    keep stderr out of the answer.
 
