@@ -8,7 +8,9 @@ Ask which reporting period the user means when it is missing, and wait for the a
 about a company's revenue, risks, plans or any other figure names no period by itself: do not choose
 `latest`, the newest year or the newest quarter for the user, and do not send a request without a
 period to see what comes back. `latest` is for a user who asks for the newest, most recent or
-current report. A `period_required` answer starts an operation without a period, and the period
+current report. The one exception is a plan question in which the user names a year or quarter that
+is not reported yet (`SKILL.md`, step 3); a question about plans that names no period is asked about
+like any other. A `period_required` answer starts an operation without a period, and the period
 cannot be added inside it: begin a new question.
 
 ## Find the company
@@ -196,7 +198,9 @@ is for.
 ## The answer
 
 Write the answer in the host from returned evidence only and cite the accession behind each claim
-(and the span for a passage). Prefer amended statements on overlap while keeping unchanged original
+(and the span for a passage). Cite the span of the passage whose `text` holds the statement, and do
+not turn search results into a claim that something is the only one or that there is no other
+(`SKILL.md`, step 9). Prefer amended statements on overlap while keeping unchanged original
 statements. For identical concept, unit and period facts the latest amendment is returned. An empty
 passage or fact result supports an abstention, not an answer: say what was searched and that
 nothing was found, without a reason from memory. State only what the service returned and what the

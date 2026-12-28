@@ -31,7 +31,7 @@ the service: do not change the request or retry; tell the user to update the cli
 
   | Form | Example | Means |
   | --- | --- | --- |
-  | `latest` | `latest` | the most recent report; only when the user asks for the newest, most recent or current report, never as a default for a missing period |
+  | `latest` | `latest` | the most recent report; only when the user asks for the newest, most recent or current report, or to find a plan for a year or quarter that the user named and that is not reported yet (step 3 of the skill); never as a default for a missing period |
   | An ISO report date | `2024-09-28` | the report whose period ends on that date (`YYYY-MM-DD`, a real date) |
   | `FY` and four digits | `FY2024` | the annual report of that fiscal year |
   | `Q1` to `Q4`, a space, `FY` and four digits | `Q3 FY2024` | the quarterly report of that fiscal quarter |
