@@ -1,4 +1,4 @@
-"""The profiles of ``run``: gate, sweep and service.
+"""The profiles of ``run``: gate, sweep, service and deployed.
 
 Each profile composes the runners and writes one report:
 
@@ -11,6 +11,9 @@ Each profile composes the runners and writes one report:
   writes the report of the same run id (see :mod:`~sec_rag.pipeline_eval.stage_store`).
 - ``service``: a disposable local stack; cold indexing of the corpus filings and search latencies
   through its HTTP service with the stage events of its logs; exit 0, or 2 when incomplete.
+- ``deployed``: the same measurements against a deployed service through its public address,
+  within the caps of the operator's deployment file, with the stage events of the journal of the
+  service's host.
 
 A run that started writes its report however it ends: a failure of the stack, the corpus or a
 provider is a fault of the report and makes the exit code 2. The Langfuse export (gate and sweep,
@@ -22,6 +25,7 @@ from __future__ import annotations
 import asyncio
 import datetime
 import json
+import os
 import secrets as random_tokens
 import subprocess
 import time
@@ -52,6 +56,7 @@ from sec_rag.pipeline_eval.corpus import CorpusError, FrozenCorpus
 from sec_rag.pipeline_eval.cost import service_priced_models, summarize_costs
 from sec_rag.pipeline_eval.decision import DecisionRule
 from sec_rag.pipeline_eval.gate import evaluate_gate
+from sec_rag.pipeline_eval.journal import journal_source
 from sec_rag.pipeline_eval.langfuse_export import RunInfo, VariantRun, export_run
 from sec_rag.pipeline_eval.report import (
     RunMetadata,
@@ -80,10 +85,11 @@ from sec_rag.pipeline_eval.service_client import (
     HttpTransport,
     ServiceClient,
     ServiceRunStop,
+    deployed_client,
     parse_endpoint,
 )
-from sec_rag.pipeline_eval.service_run import run_service_measurements
-from sec_rag.pipeline_eval.settings import Settings
+from sec_rag.pipeline_eval.service_run import Timing, run_service_measurements
+from sec_rag.pipeline_eval.settings import Deployment, Settings
 from sec_rag.pipeline_eval.stage_event_records import EventSource, LogFileSource
 from sec_rag.pipeline_eval.stage_store import (
     StageStore,
@@ -103,7 +109,7 @@ from sec_rag.pipeline_eval.variants import (
     production_variant,
 )
 
-PROFILES = ("gate", "sweep", "service")
+PROFILES = ("gate", "sweep", "service", "deployed")
 STACK_COMPOSE_PROJECT = "secrag-pipeval"
 STACK_CALLER_NAME = "pipeline-eval"
 # Under the report root: the records of the index builds, shared by the runs.
@@ -198,6 +204,11 @@ class Dependencies:
     components: Callable[[str, Mapping[str, str]], Components] = provider_components
     service_client: Callable[[LocalStack, Sequence[str]], ServiceClient] = local_service_client
     stack_events: Callable[[LocalStack], EventSource] = stack_events
+    deployed_client: Callable[[Deployment, Sequence[str]], ServiceClient] = (
+        lambda deployment, accessions: deployed_client(
+            deployment, accessions, environ=os.environ, home=Path.home()))
+    journal: Callable[[Deployment], EventSource] = (
+        lambda deployment: journal_source(deployment.journal))
     export: Callable[..., ExportResult] = export_run
     checkout: Callable[[], tuple[str | None, bool | None]] = field(
         default=lambda: checkout_state(SERVICE_CONFIGURATION.parents[2]))
@@ -222,11 +233,13 @@ class RunRequest:
     langfuse: bool
     settings_path: Path
     manifest_path: Path
-    # Whether ``--cases`` chose the cases: the service profile then indexes only the filings of
+    # Whether ``--cases`` chose the cases: the service profiles then index only the filings of
     # the chosen retrieval cases.
     selected: bool
     # The sweep run to go on with.
     resume_run_id: str | None = None
+    # The operator's deployment file, for the profile deployed and only for it.
+    deployment: Deployment | None = None
 
 
 # --------------------------------------------------------------------------- the run
@@ -265,8 +278,12 @@ def run_profile(
     """Run ``request.profile``, write its report and return the exit code.
 
     Raises ``ConfigurationError`` before anything starts when the baseline cannot be read, the
-    run to resume holds no sweep of the same inputs or a secret the profile needs is missing.
+    run to resume holds no sweep of the same inputs, a secret the profile needs is missing or a
+    deployment file is missing for the profile deployed (or given for another one).
     """
+    if (request.profile == "deployed") != (request.deployment is not None):
+        raise ConfigurationError(
+            "the profile deployed needs --deployment, and no other profile takes it")
     baseline = (None if request.baseline_run_id is None
                 else load_baseline(settings.report_root, request.baseline_run_id))
     resumed = request.resume_run_id
@@ -275,7 +292,8 @@ def run_profile(
             raise ConfigurationError("--resume applies to the profile sweep only")
         check_inputs(run_directory(settings.report_root, resumed),
                      _sweep_inputs(request, corpus, dependencies))
-    secrets = dependencies.resolve_secrets(STACK_SECRET_NAMES)
+    needed = () if request.profile == "deployed" else STACK_SECRET_NAMES
+    secrets = dependencies.resolve_secrets(needed) if needed else {}
     export_secrets: dict[str, str] = {}
     if request.langfuse and request.profile in ("gate", "sweep"):
         try:
@@ -289,7 +307,7 @@ def run_profile(
     directory = run_directory(settings.report_root, run_id)
     print(f"Run {run_id}, profile {request.profile}: {len(request.cases)} cases.", flush=True)
     outcome = _Outcome()
-    profile = {"gate": _gate, "sweep": _sweep, "service": _service}
+    profile = {"gate": _gate, "sweep": _sweep, "service": _service, "deployed": _deployed}
     try:
         profile[request.profile](request, settings, corpus, dependencies, secrets, directory,
                                  outcome)
@@ -533,11 +551,11 @@ def _service_filings(request: RunRequest, corpus: FrozenCorpus, selected: bool):
 
 
 def _measure(request, settings, corpus, client, events, outcome: _Outcome, dependencies,
-             *, target: str, selected: bool) -> None:
+             *, target: str, selected: bool, timing: Timing | None = None) -> None:
     filings = _service_filings(request, corpus, selected)
     result = run_service_measurements(
         client, events, filings, request.cases, repetitions=settings.service.repetitions,
-        concurrency_levels=settings.service.concurrency_levels,
+        concurrency_levels=settings.service.concurrency_levels, timing=timing,
         monotonic=dependencies.monotonic, sleep=dependencies.sleep)
     index_events = [event for sample in result.indexing for event in sample.events]
     evidence_events = [event for block in result.blocks if block.command == "evidence search"
@@ -564,3 +582,12 @@ def _service(request, settings, corpus, dependencies, secrets, directory,
         _measure(request, settings, corpus, client, dependencies.stack_events(stack), outcome,
                  dependencies, target="local stack", selected=request.selected)
 
+
+def _deployed(request, settings, corpus, dependencies, secrets, directory,
+              outcome: _Outcome) -> None:
+    client = dependencies.deployed_client(request.deployment, sorted(corpus.accessions))
+    journal = request.deployment.journal
+    _measure(request, settings, corpus, client, dependencies.journal(request.deployment), outcome,
+             dependencies, target="deployed service", selected=request.selected,
+             timing=Timing(event_read_attempts=journal.read_attempts,
+                           event_read_delay_seconds=journal.read_delay_seconds))

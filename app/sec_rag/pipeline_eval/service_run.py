@@ -1,17 +1,27 @@
 """Drive the HTTP service: cold indexing of the corpus, search latencies at load levels.
 
+The same measurements run against the local stack and against a deployed service through its
+public address; the difference is the ``ServiceClient`` (its caps, the gateway retries) and the
+event source (the stack's log files, or the journal of the service's host).
+
 ``run_service_measurements``:
 
 1. finds each corpus filing's bundle in the service's catalog (``filings search`` with the
    filing's CIK and the ``period`` of the manifest, a ``catalog refresh`` first when the catalog
    asks for one) and indexes the bundle through ``filings index``, timing it from the request to
-   the last job's ``ready``. A bundle that holds a filing outside the corpus is refused before
-   anything is indexed, and the client refuses an index request outside the corpus again;
+   the last job's ``ready``, the intervals between ``jobs status`` polls and the pacing of those
+   polls included: the service works meanwhile. The pacing wait before ``filings index`` and the
+   delays before gateway retries are left out of that time and of the indexing timeout. A bundle
+   that holds a filing outside the corpus is refused before anything is indexed, and the client
+   refuses an index request outside the corpus again;
 2. runs every search case ``repetitions`` times at each concurrency level, one block per command
    and level, timing each request on the client and collecting the stage events written meanwhile
    (``service_timings`` joins them to their requests by the request id).
 
-A run that the service stopped (it refused the caller for exceeding its limits) returns what it
+An event may reach its source a moment after the answer, so a reading that misses the event of a
+job or of a request is repeated a few times (``Timing``) before the run goes on without it.
+
+A run that the service or its gateway stopped, or a cap that would be exceeded, returns what it
 measured with ``stopped`` set; ``exit_code`` is then 2. Everything else that went wrong (a job
 that failed, a request that got an error) is part of the result.
 """
@@ -43,12 +53,14 @@ from sec_rag.pipeline_eval.service_client import (
     ServiceRunStop,
 )
 from sec_rag.pipeline_eval.service_timings import (
+    SEARCH_EVENTS,
     IndexingSummary,
     IndexSample,
     Sample,
     SearchBlock,
     SearchSummary,
     join_index_events,
+    missing_events,
     summarize_indexing,
     summarize_search_block,
 )
@@ -57,7 +69,7 @@ from sec_rag.pipeline_eval.stage_event_records import EventSource, StageEvent
 COMMANDS = ("evidence search", "facts search", "filings search", "companies search")
 INDEXING_TIMEOUT_SECONDS = 600.0  # per bundle, from the first `filings index` request
 JOB_POLL_SECONDS = 2.0
-EVENT_READ_ATTEMPTS = 5  # a job's event is written just after the job turns ready
+EVENT_READ_ATTEMPTS = 5  # an event is written just after its job turns ready or its answer leaves
 EVENT_READ_DELAY_SECONDS = 1.0
 _OK = "ok"
 _READY = "ready"
@@ -82,7 +94,9 @@ class ServiceRunResult:
     stopped: str | None  # why the run stopped sending, None when it ran to its end
     requests_sent: int
     index_requests_sent: int
-    events_available: bool
+    gateway_retries: int
+    events_available: bool  # no reading of the run's stage events failed
+    indexing_events_available: bool  # the events of the index jobs were read
 
     @property
     def exit_code(self) -> int:
@@ -94,7 +108,7 @@ class ServiceRunResult:
         return 2 if self.stopped is not None or unfinished else 0
 
     def indexing_summary(self) -> IndexingSummary:
-        return summarize_indexing(self.indexing, self.events_available)
+        return summarize_indexing(self.indexing, self.indexing_events_available)
 
     def search_summaries(self) -> tuple[SearchSummary, ...]:
         return tuple(summarize_search_block(block) for block in self.blocks)
@@ -128,6 +142,7 @@ class _Run:
         self.monotonic, self.sleep, self.timing = monotonic, sleep, timing
         self.warnings: list[str] = []
         self.events_available = True
+        self.index_events_read: bool | None = None  # None while no reading was needed
         self.indexing: list[IndexSample] = []
         # The bundles found in the catalog, by their accessions.
         self.bundles: dict[frozenset[str], tuple[list[str], _Selector]] = {}
@@ -136,8 +151,8 @@ class _Run:
         if text not in self.warnings:
             self.warnings.append(text)
 
-    def read_events(self, start: Any, end: Any) -> tuple[tuple[StageEvent, ...], bool]:
-        reading = self.events.events_between(start, end)
+    def read_events(self, start: Any) -> tuple[tuple[StageEvent, ...], bool]:
+        reading = self.events.events_since(start)
         if not reading.available:
             self.events_available = False
             if reading.warning:
@@ -182,8 +197,10 @@ def run_service_measurements(
     return ServiceRunResult(
         indexing=tuple(run.indexing), blocks=tuple(blocks), warnings=tuple(run.warnings),
         stopped=stopped, requests_sent=client.requests_sent,
-        index_requests_sent=client.index_requests_sent,
-        events_available=run.events_available)
+        index_requests_sent=client.index_requests_sent, gateway_retries=client.gateway_retries,
+        events_available=run.events_available,
+        indexing_events_available=(run.events_available if run.index_events_read is None
+                                   else run.index_events_read))
 
 
 # --------------------------------------------------------------------------- indexing
@@ -263,16 +280,18 @@ def _index(run: _Run, accessions: tuple[str, ...], operation_id: str) -> IndexSa
     started = run.monotonic()
     reply = client.call("filings index",
                         {"operation_id": operation_id, "accessions": list(accessions)})
+    # Left out of the indexing time: what held the index request back, and gateway retry delays.
+    waited = reply.paced_seconds + reply.retry_delay_seconds
     jobs = [job for job in reply.body.get("jobs", []) if isinstance(job, dict)]
     job_ids = tuple(str(job.get("job_id")) for job in jobs)
     if reply.error_class is not None or reply.status not in (_READY, "running"):
         run.warn(f"{accessions[0]}: filings index answered {reply.status}")
         return IndexSample(accessions, "failed" if reply.status == "failed" else reply.status,
-                           None, job_ids, (), ())
+                           None, job_ids, (), (), waited)
     pending = [str(job["job_id"]) for job in jobs if job.get("status") != _READY]
     outcome = _READY
     while pending:
-        if run.monotonic() - started >= timing.indexing_timeout_seconds:
+        if run.monotonic() - started - waited >= timing.indexing_timeout_seconds:
             run.warn(f"{accessions[0]}: not indexed after {timing.indexing_timeout_seconds:g} s")
             outcome = "timeout"
             break
@@ -280,36 +299,43 @@ def _index(run: _Run, accessions: tuple[str, ...], operation_id: str) -> IndexSa
         unfinished = []
         for job_id in pending:
             answer = client.call("jobs status", {"operation_id": operation_id, "job_id": job_id})
+            waited += answer.retry_delay_seconds  # a paced poll counts: the job runs meanwhile
             if answer.status in _RUNNING_STATES:
                 unfinished.append(job_id)
             elif answer.status != _READY:
                 outcome = "failed"
                 run.warn(f"{accessions[0]}: a job ended {answer.status}")
         pending = unfinished if outcome == _READY else []
-    wall = run.monotonic() - started
-    return IndexSample(accessions, outcome, wall if outcome == _READY else None, job_ids, (), ())
+    wall = run.monotonic() - started - waited
+    return IndexSample(accessions, outcome, wall if outcome == _READY else None, job_ids, (), (),
+                       waited)
 
 
 def _attach_index_events(run: _Run, start: Any) -> None:
     """Give each cold-indexed bundle the ``index_job_finished`` events of its jobs.
 
     The worker writes an event just after the job turns ready, so a read that misses one is
-    repeated a few times before the job is reported without.
+    repeated a few times before the job is reported without. A repeated reading that fails
+    leaves the events already read.
     """
     wanted = [job for sample in run.indexing for job in sample.job_ids]
     if not wanted:
         return
     found: tuple[StageEvent, ...] = ()
+    run.index_events_read = False
     for attempt in range(run.timing.event_read_attempts):
-        found, available = run.read_events(start, run.events.mark())
-        if not available or not join_index_events(wanted, found)[1]:
+        events, available = run.read_events(start)
+        if not available:
+            break
+        found, run.index_events_read = events, True
+        if not join_index_events(wanted, found)[1]:
             break
         if attempt + 1 < run.timing.event_read_attempts:
             run.sleep(run.timing.event_read_delay_seconds)
     joined = []
     for sample in run.indexing:
         events, missing = join_index_events(sample.job_ids, found)
-        if run.events_available and missing:
+        if run.index_events_read and missing:
             run.warn(f"no {INDEX_JOB_FINISHED} event for job {', '.join(missing)}")
         joined.append(replace(sample, events=events, jobs_without_event=missing))
     run.indexing[:] = joined
@@ -327,8 +353,34 @@ def _measure(run: _Run, command: str, level: int, cases: Sequence[LoadedCase],
     start_mark, started = run.events.mark(), run.monotonic()
     samples, stopped = _execute(tasks, command, level, repetitions)
     wall = run.monotonic() - started
-    events, available = run.read_events(start_mark, run.events.mark())
-    return SearchBlock(command, level, samples, events, available, wall), stopped
+    block = SearchBlock(command, level, samples, (), True, wall)
+    return _with_events(run, block, start_mark), stopped
+
+
+def _with_events(run: _Run, block: SearchBlock, start: Any) -> SearchBlock:
+    """The block with the events written since ``start``, read again while an answered request
+    that writes an event has none; the warning says how many stayed without. A repeated reading
+    that fails leaves the events already read."""
+    attempts, reads = run.timing.event_read_attempts, 0
+    for attempt in range(attempts):
+        events, available = run.read_events(start)
+        if not available:
+            break
+        reads += 1
+        block = replace(block, events=events)
+        # A request whose answer named no id has no event to wait for.
+        if not any(s.reply.request_id for s in missing_events(block)):
+            break
+        if attempt + 1 < attempts:
+            run.sleep(run.timing.event_read_delay_seconds)
+    if not reads:
+        return replace(block, events_available=False)
+    missing = missing_events(block)
+    if missing:
+        run.warn(f"no {SEARCH_EVENTS[block.command]} event for {len(missing)} of "
+                 f"{len(block.samples)} {block.command} requests at concurrency {block.level} "
+                 f"after reading the stage events {'once' if reads == 1 else f'{reads} times'}")
+    return block
 
 
 def _tasks(run: _Run, command: str,

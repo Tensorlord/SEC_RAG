@@ -314,6 +314,102 @@ echo '{"query": "apple"}' | sec-rag companies search --output json --request-jso
 agent skill into your home directory. Options and exit codes are in
 [../client/README.md](../client/README.md).
 
+## Measuring a deployed service
+
+`python -m sec_rag.pipeline_eval run --profile deployed` takes the timings of the `service`
+profile from a service that is already running: it indexes the corpus filings the service does not
+hold yet, then runs every search case `service.repetitions` times at each of
+`service.concurrency_levels` of `app/config/pipeline_eval.json`. It starts no local stack and
+needs no provider key. It sends real requests: a filing it indexes stays in that service's index,
+and the service's operator pays the providers for it.
+
+It needs:
+
+- the configuration of the `sec-rag` client, written by `sec-rag setup` (or the file that
+  `SEC_RAG_CLIENT_CONFIG` names): the service's `base_url` and the caller's token file are read
+  from it;
+- the frozen corpus of the evaluation (`python -m sec_rag.pipeline_eval corpus fetch`, once);
+- `ssh` on `PATH`, and a login on the service's host that reads the units' journal without a
+  password or `sudo` prompt (on many systems, membership of the group `adm` or
+  `systemd-journal`);
+- a deployment file, passed with `--deployment`. It describes your deployment, so it must lie
+  outside every git repository.
+
+The deployment file, with placeholder values; every key is required:
+
+```json
+{
+  "version": 1,
+  "caps": {"requests": 100, "index_requests": 5, "read_per_minute": 18, "index_per_minute": 1},
+  "gateway_retry": {"statuses": [502, 503, 504], "attempts": 3, "delay_seconds": 5.0},
+  "journal": {
+    "ssh": {
+      "host": "host.example.invalid",
+      "port": 22,
+      "user": "evaluator",
+      "identity_file": "~/.ssh/example-key",
+      "known_hosts_file": "~/.ssh/example-known-hosts"
+    },
+    "command": "journalctl",
+    "units": ["example-http.service", "example-worker.service"],
+    "timeout_seconds": 60.0,
+    "read_attempts": 5,
+    "read_delay_seconds": 2.0
+  }
+}
+```
+
+| Key | Meaning |
+| --- | --- |
+| `caps.requests`, `caps.index_requests` | The most requests, and `filings index` requests, one run sends. The run stops before it would send one more, reports what it measured and exits 2. Every attempt counts, `jobs status` polls included. |
+| `caps.read_per_minute`, `caps.index_per_minute` | The pace of the run, over any 60 seconds. Set them a little below the caller's [limits](http-access.md): the service counts requests in fixed minutes of UTC, and one refusal ends the run. |
+| `gateway_retry` | For a proxy or gateway that answers for the service while it cannot reach it. A request answered with one of `statuses` and no service envelope is sent again, up to `attempts` times in all, `delay_seconds` apart; then the run stops and exits 2. |
+| `journal.ssh` | The login on the service's host. `known_hosts_file` pins the host's key: no other key is accepted, and your SSH configuration is not read. Check the key's fingerprint through another channel before you put it there. |
+| `journal.command` | The program that reads the journal on the host. |
+| `journal.units` | The systemd units whose journal holds the [stage events](architecture.md#evaluation) of the HTTP service and of the worker. Lines another process relayed into the journal (`identifier[pid]: ` before the event) are read too. |
+| `journal.timeout_seconds` | How long one SSH call may take. |
+| `journal.read_attempts`, `journal.read_delay_seconds` | An event can reach the journal a moment after the answer. While the event of a finished job or request is missing, the journal is read again, up to `read_attempts` times in all, `read_delay_seconds` apart; what is still missing is named in a warning. Reads are SSH calls and do not count against the caps. |
+
+The journal is read from the position it had when a block of requests began (its own cursor,
+`journalctl --after-cursor`), so the clocks of the two machines do not have to agree. `ssh` runs
+in a temporary directory with a copy of `known_hosts_file`, so its path may hold spaces.
+
+The token is read from its file for every request and is written nowhere. When the SSH target
+cannot be used (a missing key or known-hosts file, `"ssh": null`), the login fails or a unit has no
+journal record, the run goes on: it reports the times the client saw, marks the stage times
+`unavailable` and says why in a warning, with the exit status and the last line of the error
+output, in which the host, account and key file of the target, and any IP address, are replaced
+by placeholders.
+
+Try it first on one filing with three cases at concurrency 1. Copy
+`app/config/pipeline_eval.json` outside the repository, set `service.repetitions` to 1 and
+`service.concurrency_levels` to `[1]` in the copy, set low caps, and run from `app/`:
+
+```bash
+python -m sec_rag.pipeline_eval run --profile deployed --deployment <deployment file> \
+  --config <copy of pipeline_eval.json> --cases R-KOSS-1,F-KOSS-CASH-ISO,C-KOSS-TICKER
+```
+
+`--cases` limits indexing to the filings of the chosen retrieval cases. The full run leaves out
+`--cases` and `--config`: every corpus filing is indexed once and every search case runs at every
+configured concurrency level, so raise the caps to what the trial's counts lead you to expect:
+
+```bash
+python -m sec_rag.pipeline_eval run --profile deployed --deployment <deployment file>
+```
+
+The report (`report.json` and `report.md` under `<report_root>/<run_id>/`) gives p50 and p95 per
+command, level and stage, the indexing times, the requests sent and the costs. The indexing time
+of a bundle runs from its `filings index` request to the answer that says its last job is ready,
+the intervals between `jobs status` polls included, and so is the time the pace of
+`caps.read_per_minute` holds a poll back, since the service works meanwhile. Left out are only
+the wait `caps.index_per_minute` puts before the `filings index` request and the delays before
+gateway retries (each indexed bundle lists them as `waited_seconds`); the time of an attempt
+the gateway answered stays in. Costs are the usage
+the stage events report times the dated prices, for the models that this checkout's service
+configuration names, so they hold only when the deployed service runs the same models. A filing
+the service already holds is reported `already_indexed`, with no indexing time.
+
 ## Tests
 
 Everything runs with `python -m pytest` and `python -m ruff` from the activated environment,

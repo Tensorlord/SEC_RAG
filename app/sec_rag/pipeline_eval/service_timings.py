@@ -13,7 +13,7 @@ current one), and a request whose answer names no id has no event to join.
 
 ``explained_share`` is the share of the clients' wall time that the stage events account for: the
 sum of the joined events' ``duration_seconds`` over the sum of their requests' wall seconds.
-The rest is the network and the server's HTTP layer.
+The rest is the server's HTTP layer and, for a deployed service, the network.
 """
 
 from __future__ import annotations
@@ -100,7 +100,7 @@ def emits_event(command: str, reply: Reply) -> bool:
 class SearchBlock:
     """The samples of one command at one concurrency level and the events seen meanwhile.
 
-    ``events_available`` is False when the source could not say (a log file is unreadable).
+    ``events_available`` is False when the source could not say (the journal is unreadable).
     """
 
     command: str
@@ -189,7 +189,10 @@ class IndexSample:
 
     ``outcome`` is ``ready``, ``failed``, ``timeout`` (not finished within the time allowed) or
     ``already_indexed`` (nothing was sent, so there is no time). ``wall_seconds`` runs from the
-    ``filings index`` request to the last job's ``ready`` as the client saw it. ``events`` are the
+    ``filings index`` request to the last job's ``ready`` as the client saw it, the intervals
+    between ``jobs status`` polls and the pacing of those polls included, without
+    ``waited_seconds``: the pacing wait before ``filings index`` and the delays before gateway
+    retries (the time of an attempt the gateway answered stays in). ``events`` are the
     ``index_job_finished`` events of the bundle's jobs, joined by job id; a job without an event
     is listed in ``jobs_without_event``.
     """
@@ -200,6 +203,7 @@ class IndexSample:
     job_ids: tuple[str, ...]
     events: tuple[StageEvent, ...]
     jobs_without_event: tuple[str, ...]
+    waited_seconds: float = 0.0
 
 
 def join_index_events(job_ids: Sequence[str],

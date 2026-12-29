@@ -26,7 +26,7 @@ def request_id(number: int) -> str:
 
 def reply(wall: float, *, started: float = 0.0, status: str = "ok", error_class=None,
           command: str = "facts search", request: str | None = None) -> Reply:
-    return Reply(command, 200, status, {}, error_class, wall, started, started + wall, request)
+    return Reply(command, 200, status, {}, error_class, wall, started, started + wall, 1, request)
 
 
 def sample(wall: float, started: float, *, command: str = "facts search", level: int = 1,

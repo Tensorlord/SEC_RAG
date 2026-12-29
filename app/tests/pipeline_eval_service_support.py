@@ -31,6 +31,7 @@ from sec_rag.pipeline_eval.service_client import (
     TransportFailure,
     parse_endpoint,
 )
+from sec_rag.pipeline_eval.settings import Deployment, GatewayRetry, RequestCaps
 from sec_rag.pipeline_eval.stage_event_records import EventReading, StageEvent
 from tests.pipeline_eval_support import (
     ACCESSION_A,
@@ -78,17 +79,24 @@ def event(name: str, **fields: Any) -> StageEvent:
 
 
 class FakeEvents:
-    """The events the fake service wrote; ``events_between`` is a slice, like the real sources.
+    """The events the fake service wrote; ``events_since`` is a slice, like the real sources.
 
     ``reversed_windows`` hands each window's events over last first, as a source may when
-    requests ran at once and their events reached the log in another order.
+    requests ran at once and their events reached the log in another order. From the reading
+    ``fails_from_reading`` on (the first is 1), the source cannot be read any more.
     """
 
-    def __init__(self, *, reversed_windows: bool = False) -> None:
+    def __init__(self, *, reversed_windows: bool = False, late_readings: int = 0,
+                 fails_from_reading: int | None = None) -> None:
+        self.fails_from_reading = fails_from_reading
         self.written: list[StageEvent] = []
+        # The first reading(s) after a mark miss the newest event, as a relay that lags does.
+        self.late_readings = late_readings
+        self.readings = 0
+        self._late = 0
         self.reversed_windows = reversed_windows
         self.available = True
-        self.warning = "the log cannot be read"
+        self.warning = "the journal cannot be read"
         self.hidden_names: set[str] = set()  # events of these names are never written
 
     def write(self, stage_event: StageEvent) -> None:
@@ -96,12 +104,18 @@ class FakeEvents:
             self.written.append(stage_event)
 
     def mark(self) -> int:
+        self._late = self.late_readings
         return len(self.written)
 
-    def events_between(self, start: int, end: int) -> EventReading:
-        if not self.available:
+    def events_since(self, start: int) -> EventReading:
+        self.readings += 1
+        if not self.available or (self.fails_from_reading is not None
+                                  and self.readings >= self.fails_from_reading):
             return EventReading((), False, self.warning)
-        window = self.written[start:end]
+        window = self.written[start:]
+        if self._late > 0:
+            self._late -= 1
+            window = window[:-1]
         return EventReading(tuple(reversed(window) if self.reversed_windows else window))
 
 
@@ -273,12 +287,67 @@ class FakeService:
 
 
 def client_for(service: FakeService, clock: FakeClock, tmp_path: Path, *,
+               caps: RequestCaps | None = None, gateway_retry: GatewayRetry | None = None,
                indexable: set[str] | None = None) -> ServiceClient:
     token_file = tmp_path / "token"
     token_file.write_text(TOKEN + "\n", encoding="ascii")
     connection = Connection(parse_endpoint("http://127.0.0.1:1"), token_file, 5.0)
     return ServiceClient(
-        connection, service, indexable=indexable, clock=clock.time, monotonic=clock.monotonic)
+        connection, service, caps=caps, gateway_retry=gateway_retry, indexable=indexable,
+        clock=clock.time, monotonic=clock.monotonic, sleep=clock.sleep)
+
+
+# --------------------------------------------------------------------------- a deployed service
+
+
+def gateway_retry(attempts: int, delay_seconds: float = 1.0) -> GatewayRetry:
+    return GatewayRetry(statuses=(530,), attempts=attempts, delay_seconds=delay_seconds)
+
+
+def deployment_document(directory: Path, **sections: Any) -> dict[str, Any]:
+    """A valid deployment file of placeholder values; a test changes one thing. ``directory``
+    holds the key and the known-hosts file the SSH target names."""
+    return {
+        "version": 1,
+        "caps": {"requests": 500, "index_requests": 10, "read_per_minute": 1000,
+                 "index_per_minute": 100},
+        "gateway_retry": {"statuses": [530], "attempts": 4, "delay_seconds": 5.0},
+        "journal": {
+            "ssh": {"host": "host.example.invalid", "port": 22, "user": "evaluator",
+                    "identity_file": (directory / "key").as_posix(),
+                    "known_hosts_file": (directory / "known-hosts").as_posix()},
+            "command": "journalctl",
+            "units": ["example-http.service", "example-worker.service"],
+            "timeout_seconds": 30.0,
+            "read_attempts": 3,
+            "read_delay_seconds": 1.0,
+        },
+    } | sections
+
+
+def deployment(directory: Path, **sections: Any) -> Deployment:
+    return Deployment.model_validate_json(
+        json.dumps(deployment_document(directory, **sections)), strict=True)
+
+
+def write_deployment(directory: Path, **sections: Any) -> Path:
+    """The deployment file and the files its SSH target names."""
+    (directory / "key").write_text("not a real key\n", encoding="ascii")
+    (directory / "known-hosts").write_text("host.example.invalid ssh-ed25519 AAAA\n",
+                                           encoding="ascii")
+    path = directory / "deployment.json"
+    path.write_text(json.dumps(deployment_document(directory, **sections)), encoding="utf-8")
+    return path
+
+
+def write_client_configuration(directory: Path, **changes: Any) -> Path:
+    """The configuration of the user's ``sec-rag`` client, naming the token file of ``directory``."""
+    document = {"version": 1, "base_url": "https://service.example.invalid",
+                "token_file": (directory / "token").as_posix(),
+                "request_timeout_seconds": 120} | changes
+    path = directory / "client.json"
+    path.write_text(json.dumps(document), encoding="utf-8")
+    return path
 
 
 def answer(status: int, body: Mapping[str, Any] | bytes | None = None) -> HttpReply:

@@ -1,11 +1,21 @@
 """Requests to the HTTP service, from the evaluation as one caller.
 
 ``ServiceClient.call`` sends one command and returns the answer with the time it took. It is the
-only place where the evaluation talks to a service, so its guarantees hold in one place:
+only place where the evaluation talks to a service, so the guarantees of the deployed profile
+hold in one place:
 
+- the number of requests never exceeds the caps (``RequestCaps``): the request that would exceed
+  one is not sent, and ``RequestCapReached`` ends the run with the sample taken so far;
+- requests are paced under the caller's per-minute limits, so the service has no reason to
+  refuse them; when it does answer ``rate_limited`` the run stops the same way;
 - a ``filings index`` request names only accessions of the corpus, whatever the caller built;
-- when the service answers ``rate_limited`` the run stops sending (``RateLimited``) and reports
-  what it measured so far;
+- a gateway in front of the service may answer for it while it cannot reach it (for some seconds
+  after a restart): a request answered with a configured gateway status and no service envelope
+  is tried again within the configured attempts, then ``GatewayUnavailable`` ends the run;
+- what the client itself waits, for the pace and before a gateway retry, is counted apart from
+  the time of the request (``Reply.paced_seconds``, ``Reply.retry_delay_seconds``), so it is
+  never taken for the time of the request;
+- the User-Agent is not the default one of Python, which some front ends refuse;
 - the token is read from its file for every request and appears in no answer, exception or log.
 """
 
@@ -17,8 +27,9 @@ import re
 import ssl
 import threading
 import time
+from collections import deque
 from collections.abc import Callable, Collection, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Any, Protocol
 from urllib.parse import urlsplit
@@ -26,9 +37,16 @@ from urllib.parse import urlsplit
 from sec_rag.errors import ConfigurationError
 from sec_rag.pipeline.application import REQUEST_CONTRACT_VERSION
 from sec_rag.pipeline.http_transport import REQUEST_ID_HEADER
+from sec_rag.pipeline_eval.settings import Deployment, GatewayRetry, RequestCaps
 
 USER_AGENT = "sec-rag-pipeline-eval/1"
 _MAX_ANSWER_BYTES = 4 * 1024 * 1024
+_MINUTE_SECONDS = 60.0
+# The file the user's ``sec-rag`` client reads, and the variable that replaces its path.
+CLIENT_CONFIGURATION_VARIABLE = "SEC_RAG_CLIENT_CONFIG"
+CLIENT_CONFIGURATION_PARTS = (".config", "sec-rag", "client.json")
+_CLIENT_CONFIGURATION_KEYS = ("version", "base_url", "token_file", "request_timeout_seconds")
+_CLIENT_CONFIGURATION_VERSION = 1  # the one the ``sec-rag`` client accepts
 # The token grammar of RFC 6750 (b64token).
 _TOKEN = re.compile(r"[A-Za-z0-9._~+/=-]+")
 _LOOPBACK_HOSTS = ("localhost", "127.0.0.1", "::1")
@@ -44,10 +62,21 @@ class ServiceRunStop(Exception):
     reason = "stopped"
 
 
-class RateLimited(ServiceRunStop):
-    """The service refused the caller for exceeding its request limits."""
+class RequestCapReached(ServiceRunStop):
+    """A cap of the deployed profile would be exceeded, or the service refused the caller."""
 
-    reason = "rate_limited"
+    def __init__(self, reason: str) -> None:
+        super().__init__(f"request cap reached: {reason}")
+        self.reason = reason
+
+
+class GatewayUnavailable(ServiceRunStop):
+    """The gateway answered for the service through every attempt."""
+
+    reason = "gateway_unavailable"
+
+    def __init__(self, attempts: int) -> None:
+        super().__init__(f"the gateway answered for the service in each of {attempts} attempts")
 
 
 class OutsideCorpus(ConfigurationError):
@@ -118,6 +147,45 @@ def parse_endpoint(base_url: object) -> Endpoint:
     return endpoint
 
 
+def client_configuration_path(environ: Mapping[str, str], home: Path) -> Path:
+    """The file of the user's ``sec-rag`` client: the variable's path, else the user's own."""
+    override = environ.get(CLIENT_CONFIGURATION_VARIABLE)
+    if not override:
+        return home.joinpath(*CLIENT_CONFIGURATION_PARTS)
+    path = Path(override)
+    if not path.is_absolute():
+        raise ConfigurationError(f"{CLIENT_CONFIGURATION_VARIABLE} must be an absolute path")
+    return path
+
+
+def read_client_configuration(path: Path) -> Connection:
+    """The deployed service's ``base_url`` and token file, from the client configuration.
+
+    The messages name fixed keys only, never a value of the file.
+    """
+    try:
+        document = json.loads(path.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        raise ConfigurationError(
+            "no client configuration found; run `sec-rag setup` to create it") from None
+    except (OSError, ValueError):
+        raise ConfigurationError("the client configuration is unreadable or not JSON") from None
+    if not isinstance(document, dict) or set(document) != set(_CLIENT_CONFIGURATION_KEYS):
+        raise ConfigurationError(
+            f"the client configuration must hold exactly the keys "
+            f"{', '.join(_CLIENT_CONFIGURATION_KEYS)}")
+    version = document["version"]
+    if type(version) is not int or version != _CLIENT_CONFIGURATION_VERSION:
+        raise ConfigurationError("the client configuration's version is not supported")
+    token_file, timeout = document["token_file"], document["request_timeout_seconds"]
+    if not isinstance(token_file, str) or not Path(token_file).is_absolute():
+        raise ConfigurationError("the client configuration's token_file must be an absolute path")
+    if isinstance(timeout, bool) or not isinstance(timeout, int | float) or timeout <= 0:
+        raise ConfigurationError(
+            "the client configuration's request_timeout_seconds must be a positive number")
+    return Connection(parse_endpoint(document["base_url"]), Path(token_file), float(timeout))
+
+
 def read_token(token_file: Path) -> str:
     """The one-line token file; the messages never hold the token."""
     try:
@@ -167,9 +235,12 @@ class Reply:
     ``status`` and ``body`` are the service envelope's; when no envelope came back ``status`` is
     the fixed word of the failure (``timeout``, ``unreachable``, ``tls``, ``too_large`` or
     ``invalid_answer``) and ``error_class`` is ``transport``. ``wall_seconds`` is the time of the
-    request as the client saw it; ``started_at`` and ``finished_at`` are epoch seconds of it.
-    ``request_id`` is the id the service gave it (its search stage event carries the same id),
-    None when the answer named none or a malformed one.
+    last attempt as the client saw it; ``started_at`` and ``finished_at`` are epoch seconds of
+    that attempt. ``request_id`` is the id the service gave that attempt (its search stage event
+    carries the same id), None when the answer named none or a malformed one.
+    ``paced_seconds`` and ``retry_delay_seconds`` are what the client held this command back on
+    its own account before and between its attempts: for the per-minute pace, and before a
+    gateway retry.
     """
 
     command: str
@@ -180,7 +251,10 @@ class Reply:
     wall_seconds: float
     started_at: float
     finished_at: float
+    attempts: int
     request_id: str | None = None
+    paced_seconds: float = 0.0
+    retry_delay_seconds: float = 0.0
 
     @property
     def succeeded(self) -> bool:
@@ -191,8 +265,8 @@ class Reply:
 class ServiceClient:
     """Sends commands to one service; safe to use from several threads.
 
-    ``indexable`` is the set of accessions a ``filings index`` request may name; None for no
-    restriction.
+    ``gateway_retry`` says which answers are the gateway's and how often such a request is tried;
+    None for a service reached directly, where every status is an answer like any other.
     """
 
     def __init__(
@@ -200,16 +274,23 @@ class ServiceClient:
         connection: Connection,
         transport: Transport,
         *,
+        caps: RequestCaps | None = None,
+        gateway_retry: GatewayRetry | None = None,
         indexable: Collection[str] | None = None,
         clock: Callable[[], float] = time.time,
         monotonic: Callable[[], float] = time.perf_counter,
+        sleep: Callable[[float], None] = time.sleep,
     ) -> None:
         self._connection, self._transport = connection, transport
+        self._caps = caps
+        self._gateway_retry = gateway_retry
         self._indexable = None if indexable is None else frozenset(indexable)
-        self._clock, self._monotonic = clock, monotonic
+        self._clock, self._monotonic, self._sleep = clock, monotonic, sleep
         self._lock = threading.Lock()
         self.requests_sent = 0
         self.index_requests_sent = 0
+        self.gateway_retries = 0
+        self._windows: dict[str, deque[float]] = {"read": deque(), "index": deque()}
 
     def call(self, command: str, request: Mapping[str, Any]) -> Reply:
         """Send one command; raises ``ServiceRunStop`` when the run must stop sending."""
@@ -221,16 +302,26 @@ class ServiceClient:
                     f"{', '.join(outside) or 'no accession'} is not a filing of the corpus")
         path = f"/v{REQUEST_CONTRACT_VERSION}/" + "/".join(command.split())
         body = json.dumps(request, ensure_ascii=False).encode("utf-8")
-        with self._lock:
-            self.requests_sent += 1
-            if command == _INDEX_COMMAND:
-                self.index_requests_sent += 1
-        reply = self._send(command, path, body)
+        attempts, paced, delayed = 0, 0.0, 0.0
+        while True:
+            attempts += 1
+            paced += self._reserve(command)
+            reply, gateway_down = self._attempt(command, path, body, attempts)
+            if not gateway_down:
+                break
+            if attempts >= self._gateway_retry.attempts:
+                raise GatewayUnavailable(attempts)
+            with self._lock:
+                self.gateway_retries += 1
+            delayed += self._hold(self._gateway_retry.delay_seconds)
         if reply.error_class == "rate_limited":
-            raise RateLimited(f"the service refused the caller: {reply.status}")
-        return reply
+            raise RequestCapReached("rate_limited")
+        return replace(reply, paced_seconds=paced, retry_delay_seconds=delayed)
 
-    def _send(self, command: str, path: str, body: bytes) -> Reply:
+    # ------------------------------------------------------------------ attempts
+
+    def _attempt(self, command: str, path: str, body: bytes, attempts: int) -> tuple[Reply, bool]:
+        """One request; the reply, and whether the gateway answered for the service."""
         # The token is read for every request, as the sec-rag client does.
         headers = {
             "Authorization": f"Bearer {read_token(self._connection.token_file)}",
@@ -242,19 +333,89 @@ class ServiceClient:
         try:
             answer = self._transport.post(path, headers, body)
         except TransportFailure as failure:
-            return self._reply(command, started, started_at, None, failure.kind, {}, "transport")
+            return self._reply(command, started, started_at, attempts, None, failure.kind, {},
+                               "transport"), False
         envelope = _envelope(answer.body)
         request_id = _request_id(answer.request_id)
         if envelope is None:
-            return self._reply(command, started, started_at, answer.status, "invalid_answer", {},
-                               "transport", request_id)
-        return self._reply(command, started, started_at, answer.status, envelope["status"],
-                           envelope["body"], envelope["error_class"], request_id)
+            reply = self._reply(command, started, started_at, attempts, answer.status,
+                                "invalid_answer", {}, "transport", request_id)
+        else:
+            reply = self._reply(command, started, started_at, attempts, answer.status,
+                                envelope["status"], envelope["body"], envelope["error_class"],
+                                request_id)
+        down = (envelope is None and self._gateway_retry is not None
+                and answer.status in self._gateway_retry.statuses)
+        return reply, down
 
-    def _reply(self, command, started, started_at, http_status, status, body, error_class,
-               request_id=None) -> Reply:
+    def _reply(self, command, started, started_at, attempts, http_status, status, body,
+               error_class, request_id=None) -> Reply:
         return Reply(command, http_status, status, body, error_class,
-                     self._monotonic() - started, started_at, self._clock(), request_id)
+                     self._monotonic() - started, started_at, self._clock(), attempts, request_id)
+
+    # ------------------------------------------------------------------ caps and pacing
+
+    def _reserve(self, command: str) -> float:
+        """Count one request against the caps, waiting until the per-minute limit allows it; the
+        seconds waited."""
+        index = command == _INDEX_COMMAND
+        window_name = "index" if index else "read"
+        waited = 0.0
+        while True:
+            with self._lock:
+                caps = self._caps
+                if caps is not None:
+                    if self.requests_sent + 1 > caps.requests:
+                        raise RequestCapReached("requests")
+                    if index and self.index_requests_sent + 1 > caps.index_requests:
+                        raise RequestCapReached("index_requests")
+                    wait = self._wait_for_window(window_name, caps, index)
+                else:
+                    wait = 0.0
+                if wait <= 0:
+                    now = self._monotonic()
+                    self._windows[window_name].append(now)
+                    self.requests_sent += 1
+                    if index:
+                        self.index_requests_sent += 1
+                    return waited
+            waited += self._hold(wait)
+
+    def _hold(self, seconds: float) -> float:
+        """Sleep on the client's own account; the seconds it took."""
+        started = self._monotonic()
+        self._sleep(seconds)
+        return self._monotonic() - started
+
+    def _wait_for_window(self, window_name: str, caps: RequestCaps, index: bool) -> float:
+        window = self._windows[window_name]
+        now = self._monotonic()
+        while window and now - window[0] >= _MINUTE_SECONDS:
+            window.popleft()
+        limit = caps.index_per_minute if index else caps.read_per_minute
+        if len(window) < limit:
+            return 0.0
+        return window[0] + _MINUTE_SECONDS - now
+
+
+def deployed_client(
+    deployment: Deployment,
+    corpus_accessions: Collection[str],
+    *,
+    environ: Mapping[str, str],
+    home: Path,
+    transport: Transport | None = None,
+    clock: Callable[[], float] = time.time,
+    monotonic: Callable[[], float] = time.perf_counter,
+    sleep: Callable[[float], None] = time.sleep,
+) -> ServiceClient:
+    """The client of the deployed profile: the user's own ``sec-rag`` configuration, the caps and
+    gateway retries of the deployment file, and no index request outside ``corpus_accessions``."""
+    connection = read_client_configuration(client_configuration_path(environ, home))
+    return ServiceClient(
+        connection, transport or HttpTransport(connection), caps=deployment.caps,
+        gateway_retry=deployment.gateway_retry, indexable=corpus_accessions, clock=clock,
+        monotonic=monotonic, sleep=sleep)
 
 
 def _envelope(raw: bytes) -> dict[str, Any] | None:

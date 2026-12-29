@@ -306,14 +306,17 @@ filings, and facts, filings and companies cases with values taken from the filin
   of returned characters.
 - **Search checks** send the facts, filings and companies cases through the stack's HTTP service
   and compare the answers field by field.
-- **Timings and cost** come from the system being measured: the service profile indexes the corpus
-  and times the searches through the HTTP service of a disposable local stack, and joins each
-  request to its stage event (below); costs are the providers' reported usage times dated prices.
+- **Timings and cost** come from the system being measured: the service profiles index the corpus
+  and time the searches through the HTTP service, of a disposable local stack or of a deployed
+  service over HTTPS, and join each request to its stage event (below); costs are the providers'
+  reported usage times dated prices.
 - **Profiles.** `gate` (production configuration against thresholds the user sets, exit 0/1/2),
   `sweep` (three stages of variants selected on a tuning split, a pre-registered decision on a
-  confirmation split; a recommendation, never a production change) and `service` (indexing and
-  search timings). Each run writes `report.json` and `report.md`; `gate` and `sweep` also export a
-  Langfuse dataset run per variant. Commands: `python -m sec_rag.pipeline_eval --help`, run from `app/`.
+  confirmation split; a recommendation, never a production change), `service` (indexing and
+  search timings) and `deployed` (the same timings against a
+  [deployed service](development.md#measuring-a-deployed-service)). Each run writes `report.json`
+  and `report.md`; `gate` and `sweep` also export a Langfuse dataset run per variant. Commands:
+  `python -m sec_rag.pipeline_eval --help`, run from `app/`.
 
 **Stage events.** The worker and the search commands write one JSON line per event to the
 service log: `index_job_finished` per job with the durations of fetch, parse,

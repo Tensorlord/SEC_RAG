@@ -3,11 +3,18 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
 
-from sec_rag.pipeline_eval.settings import SETTINGS_PATH, SettingsError, load_settings
+from sec_rag.pipeline_eval.settings import (
+    SETTINGS_PATH,
+    SettingsError,
+    load_deployment,
+    load_settings,
+)
+from tests.pipeline_eval_service_support import deployment_document, write_deployment
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 
@@ -155,3 +162,57 @@ def test_a_stage_c_row_the_embedder_refuses_is_refused(tmp_path):
 
     with pytest.raises(SettingsError, match="sweep.stage_c.embeddings"):
         load_settings(write(tmp_path, sweep=sweep))
+
+
+# ---------------------------------------------------------------- the deployment file
+
+
+def test_a_deployment_file_gives_the_caps_the_gateway_retries_and_the_journal(tmp_path):
+    loaded = load_deployment(write_deployment(tmp_path))
+
+    assert (loaded.caps.requests, loaded.caps.index_requests) == (500, 10)
+    assert loaded.gateway_retry.statuses == (530,)
+    assert loaded.journal.units == ("example-http.service", "example-worker.service")
+    assert loaded.journal.command == "journalctl"
+
+
+@pytest.mark.parametrize(
+    ("section", "change", "field"),
+    [
+        ("caps", {"requests": 0}, "caps.requests"),
+        ("caps", {"extra": 1}, "caps.extra"),
+        ("gateway_retry", {"statuses": [200]}, "gateway_retry.statuses"),
+        ("gateway_retry", {"attempts": 0}, "gateway_retry.attempts"),
+        ("journal", {"units": ["example-http.service; reboot"]}, "journal.units"),
+        ("journal", {"units": []}, "journal.units"),
+        ("journal", {"command": " "}, "journal.command"),
+        ("journal", {"timeout_seconds": 0}, "journal.timeout_seconds"),
+        ("journal", {"read_attempts": 0}, "journal.read_attempts"),
+        ("journal", {"read_delay_seconds": -1}, "journal.read_delay_seconds"),
+    ],
+)
+def test_a_deployment_file_that_cannot_be_used_names_its_field(tmp_path, section, change, field):
+    values = deployment_document(tmp_path)[section] | change
+
+    # The message holds the file's path too, so the field is matched as it is reported.
+    with pytest.raises(SettingsError, match=re.escape(field) + r"(\.\d+)?: "):
+        load_deployment(write_deployment(tmp_path, **{section: values}))
+
+
+@pytest.mark.parametrize("section", ["version", "caps", "gateway_retry", "journal"])
+def test_a_deployment_file_without_a_section_is_refused(tmp_path, section):
+    path = write_deployment(tmp_path)
+    document = json.loads(path.read_text(encoding="utf-8"))
+    del document[section]
+    path.write_text(json.dumps(document), encoding="utf-8")
+
+    with pytest.raises(SettingsError, match=f"{section}: Field required"):
+        load_deployment(path)
+
+
+def test_a_deployment_file_inside_a_git_repository_is_refused(tmp_path):
+    (tmp_path / "checkout" / ".git").mkdir(parents=True)
+    path = write_deployment(tmp_path / "checkout")
+
+    with pytest.raises(SettingsError, match="outside every git repository"):
+        load_deployment(path)
