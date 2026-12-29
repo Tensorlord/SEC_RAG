@@ -364,12 +364,15 @@ SEC, SQL, Qdrant, embedding or queue APIs.
    counts.
 6. Run `sec-rag filings index` with `operation_id` and the exact `accessions` of one
    returned bundle. It joins or starts persisted jobs (one job per filing, shared by every
-   caller) and waits as described above; a failed job is queued again by the next request.
+   caller) and waits as described above; a failed job is queued again by the next request, and
+   so is a `ready` job whose chunks the vector index no longer holds (it writes the embeddings it
+   saved, without another SEC or embedding request).
    Poll `sec-rag jobs status` with `operation_id` and `job_id` while it returns `running`.
 7. When the bundle is `ready`, run `sec-rag evidence search` with `operation_id`,
    `question` and the exact `accessions`. This does not start ingestion. Only the
    generation published by a `ready` job is searched; an accession without one yields no
-   passages, so a bundle that is not indexed answers `evidence_absent`. Only returned
+   passages, so a bundle that is not indexed, or whose chunks the index has lost, answers
+   `evidence_absent` (step 6 indexes it). Only returned
    passages and their source references can support narrative claims.
 8. For a numeric question, run `sec-rag facts search` with `company`, `period`, `concept`
    (the XBRL element the caller chose for the question, see "Requests") and optional `form`. It does not wait for indexing, uses no operation and never falls

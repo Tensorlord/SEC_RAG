@@ -111,17 +111,41 @@ class Pipeline:
         stored key adds a fingerprint of everything that decides the indexed data
         (the request, the parser version, every chunker parameter, the embedding
         provider, model and dimensions), so equal inputs share a job and
-        changed inputs get a new one. A failed job is queued again for a new attempt.
+        changed inputs get a new one. A failed job is queued again for a new attempt,
+        and so is a ready job of the filing whose generation the index no longer holds.
         """
-        adopted = await self._job_without_input_fingerprint(request)
-        if adopted is not None:
-            return adopted
-        job = await self.store.ensure(
-            f"{idempotency_key}#{self._fingerprint(request)}", request
-        )
-        if job.status == "failed":
-            job = await self.store.requeue_failed(job.id)
-        return job
+        job = await self._job_without_input_fingerprint(request)
+        if job is None:
+            job = await self.store.ensure(
+                f"{idempotency_key}#{self._fingerprint(request)}", request
+            )
+            if job.status == "failed":
+                job = await self.store.requeue_failed(job.id)
+        return await self._requeue_lost_generations(job)
+
+    async def _requeue_lost_generations(self, job: Job) -> Job:
+        """Queue again each ready job of the filing whose generation the index lost.
+
+        The index can lose data after a job published it (an emptied or replaced vector
+        store). Every ready job of the filing is checked, not only ``job``: a search reads
+        the newest ready one. A queued job keeps its embedding checkpoint, so its points are
+        written again without another fetch or embedding run. Returns ``job`` as it is now.
+        """
+        accession = job.request.get("accession")
+        if not isinstance(accession, str):
+            return job
+        ready = await self.store.ready_manifests(accession)
+        # Another caller may have queued ``job`` again since it was read.
+        changed = job.status == "ready" and job.id not in {job_id for job_id, _ in ready}
+        for job_id, manifest in ready:
+            generation = manifest.get("generation")
+            if not generation or await self.index.holds(
+                    generation, expected_count=manifest["chunks"]):
+                continue
+            logger.warning("Job %s is queued again: the index lost its generation", job_id)
+            await self.store.requeue_lost(job_id, generation)
+            changed = True
+        return await self.store.get(job.id) if changed else job
 
     def _fingerprint(self, request: dict[str, Any]) -> str:
         inputs = {

@@ -13,7 +13,8 @@ class DeferredChunkIndex:
 
     Commands that never read or write chunks neither import the vector-store client
     nor contact the store. `initialize` only records the requested vector size; the
-    backend is built and initialized by the first operation that uses it.
+    backend is built and initialized by the first operation that uses it, except
+    `holds`, which builds it without initializing it.
     """
 
     def __init__(self, factory: Callable[[], ChunkIndex]) -> None:
@@ -46,6 +47,10 @@ class DeferredChunkIndex:
     async def verify(self, generation: str, *, expected_count: int) -> bool:
         return await (await self._ready()).verify(generation, expected_count=expected_count)
 
+    async def holds(self, generation: str, *, expected_count: int) -> bool:
+        # Not through _ready: asking what the store holds must not create its collection.
+        return await self._built().holds(generation, expected_count=expected_count)
+
     async def search(self, vector: Sequence[float], *, filters: ChunkFilters, limit: int,
                      lexical_query: str | None = None) -> list[SearchResult]:
         return await (await self._ready()).search(
@@ -59,9 +64,13 @@ class DeferredChunkIndex:
 
     async def _ready(self) -> ChunkIndex:
         async with self._lock:
-            if self._backend is None:
-                self._backend = self._factory()
+            backend = self._built()
             if self._vector_size is not None and not self._initialized:
-                await self._backend.initialize(vector_size=self._vector_size)
+                await backend.initialize(vector_size=self._vector_size)
                 self._initialized = True
-            return self._backend
+            return backend
+
+    def _built(self) -> ChunkIndex:
+        if self._backend is None:
+            self._backend = self._factory()
+        return self._backend

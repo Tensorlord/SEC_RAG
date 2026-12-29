@@ -65,9 +65,24 @@ class JobStore(Protocol):
 
     async def requeue_failed(self, job_id: uuid.UUID) -> Job: ...
 
+    async def requeue_lost(self, job_id: uuid.UUID, generation: str) -> Job:
+        """Queue a ready job again when it still publishes ``generation``, which the index lost.
+
+        The job keeps its progress and its published generation becomes abandoned. A job that
+        is not ready, or publishes another generation by now, is returned unchanged.
+        """
+        ...
+
     async def list_for_accession(
         self, accession: str, statuses: Collection[str]
     ) -> list[Job]: ...
+
+    async def ready_manifests(self, accession: str) -> list[tuple[uuid.UUID, dict[str, Any]]]:
+        """The id and manifest of each ready job of a filing, oldest first.
+
+        Unlike ``list_for_accession`` it does not read the jobs' embedding checkpoints.
+        """
+        ...
 
 
 def _utcnow() -> datetime:
@@ -224,6 +239,19 @@ class FakeJobStore:
             self._jobs[job_id] = requeued
             return _copy_job(requeued)
 
+    async def requeue_lost(self, job_id: uuid.UUID, generation: str) -> Job:
+        async with self._lock:
+            job = self._jobs[job_id]
+            if job.status != "ready" or (job.manifest or {}).get("generation") != generation:
+                return _copy_job(job)
+            requeued = Job(
+                id=job.id, idempotency_key=job.idempotency_key, request=job.request,
+                status="queued", progress=job.progress,
+                abandoned_generations=job.abandoned_generations + (generation,),
+            )
+            self._jobs[job_id] = requeued
+            return _copy_job(requeued)
+
     async def list_for_accession(
         self, accession: str, statuses: Collection[str]
     ) -> list[Job]:
@@ -231,6 +259,13 @@ class FakeJobStore:
             return [
                 _copy_job(job) for job in self._jobs.values()  # insertion order is creation order
                 if job.request.get("accession") == accession and job.status in statuses
+            ]
+
+    async def ready_manifests(self, accession: str) -> list[tuple[uuid.UUID, dict[str, Any]]]:
+        async with self._lock:
+            return [
+                (job.id, copy.deepcopy(job.manifest or {})) for job in self._jobs.values()
+                if job.request.get("accession") == accession and job.status == "ready"
             ]
 
 
@@ -466,6 +501,31 @@ class PostgresJobStore:
             ).fetchone()
             return _to_job(requeued)
 
+    async def requeue_lost(self, job_id: uuid.UUID, generation: str) -> Job:
+        async with self._engine.begin() as connection:
+            row = (
+                await connection.execute(
+                    select(_jobs).where(_jobs.c.id == job_id).with_for_update()
+                )
+            ).fetchone()
+            if row is None:
+                raise KeyError(f"unknown job {job_id}")
+            if row.status != "ready" or (row.manifest or {}).get("generation") != generation:
+                return _to_job(row)
+            requeued = (
+                await connection.execute(
+                    update(_jobs)
+                    .where(_jobs.c.id == job_id)
+                    .values(
+                        status="queued", worker_id=None, lease_token=None, lease_expires_at=None,
+                        generation=None, manifest=None, error=None, reclaims=0,
+                        abandoned_generations=[*(row.abandoned_generations or []), generation],
+                    )
+                    .returning(_jobs)
+                )
+            ).fetchone()
+            return _to_job(requeued)
+
     async def list_for_accession(
         self, accession: str, statuses: Collection[str]
     ) -> list[Job]:
@@ -481,3 +541,17 @@ class PostgresJobStore:
                 )
             ).fetchall()
         return [_to_job(row) for row in rows]
+
+    async def ready_manifests(self, accession: str) -> list[tuple[uuid.UUID, dict[str, Any]]]:
+        async with self._engine.connect() as connection:
+            rows = (
+                await connection.execute(
+                    select(_jobs.c.id, _jobs.c.manifest)
+                    .where(
+                        _jobs.c.request["accession"].as_string() == accession,
+                        _jobs.c.status == "ready",
+                    )
+                    .order_by(_jobs.c.created_at, _jobs.c.id)
+                )
+            ).fetchall()
+        return [(row.id, row.manifest or {}) for row in rows]

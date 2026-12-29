@@ -66,6 +66,13 @@ class ChunkIndex(Protocol):
 
     async def verify(self, generation: str, *, expected_count: int) -> bool: ...
 
+    async def holds(self, generation: str, *, expected_count: int) -> bool:
+        """Like ``verify``, for a generation published earlier that the store may have lost.
+
+        A store that has lost its collection answers False, and the question never creates it.
+        """
+        ...
+
     async def search(
         self,
         vector: Sequence[float],
@@ -106,6 +113,9 @@ class InMemoryChunkIndex:
         if not generation or type(expected_count) is not int or expected_count < 0:
             raise ValueError("generation and a non-negative expected_count are required")
         return await self.count(generation) == expected_count
+
+    async def holds(self, generation: str, *, expected_count: int) -> bool:
+        return await self.verify(generation, expected_count=expected_count)
 
     async def search(
         self,
