@@ -62,6 +62,8 @@ def chunk_index_contract(make_index: Callable[[], ChunkIndex]) -> None:
         assert await index.count() == 3
         assert await index.verify("generation-a", expected_count=2)
         assert not await index.verify("generation-a", expected_count=3)
+        assert await index.holds("generation-a", expected_count=2)
+        assert not await index.holds("generation-a", expected_count=3)
 
         scoped = await index.search(
             (1.0, 0.0),

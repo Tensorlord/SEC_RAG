@@ -391,3 +391,168 @@ def test_filing_without_a_ready_job_reports_no_evidence_even_when_points_exist(b
             assert await _passage_texts(h, operation_id) == []
 
     _run(exercise())
+
+
+# --- the index loses data that a ready job published ---
+
+
+def _payload():
+    """The job request ``Application`` builds for the filing."""
+    return {
+        "accession": ACCESSION, "cik": "0000320193", "form": "10-K", "year": 2023,
+        "primary_document": "aapl-20230930.htm", "source_url": DOCUMENT_URL}
+
+
+async def _job(h, response):
+    return await h.jobs.get(uuid.UUID(response["body"]["jobs"][0]["job_id"]))
+
+
+async def _run_worker_until_idle(h):
+    while await h.pipeline.run_once("worker") is not None:
+        pass
+
+
+async def _assert_ready_jobs_are_in_the_index(h, expected_jobs):
+    ready = await h.jobs.list_for_accession(ACCESSION, ("ready",))
+    assert len(ready) == expected_jobs
+    for job in ready:
+        assert await h.index.count(job.manifest["generation"]) == job.manifest["chunks"]
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+@pytest.mark.parametrize("points_left", [0, 1], ids=["all_points_lost", "some_points_lost"])
+def test_index_rebuilds_a_lost_generation_without_fetching_or_embedding_again(backend, points_left):
+    async def exercise():
+        async with harness(backend) as h:
+            operation_id, first = await h.index_as("caller-a")
+            assert first["status"] == "ready"
+            published = await _job(h, first)
+            lost = published.manifest
+            assert lost["chunks"] > 1
+            passages = await _passage_texts(h, operation_id)
+            await h.index.delete_generation(lost["generation"])
+            if points_left:
+                await h.index.write([_noise(lost["generation"], "left over")])
+
+            operation_id, again = await h.index_as("caller-a")
+
+            assert again["status"] == "ready"
+            rebuilt = await _job(h, again)
+            assert rebuilt.id == published.id
+            assert rebuilt.manifest["generation"] != lost["generation"]
+            assert rebuilt.manifest["chunks"] == lost["chunks"]
+            assert await h.index.count(rebuilt.manifest["generation"]) == lost["chunks"]
+            assert await h.index.count() == lost["chunks"]  # nothing of the lost one is left
+            assert sorted(await _passage_texts(h, operation_id)) == sorted(passages)
+            assert len(h.sec.requests) == 1
+            assert len(h.embedder.document_calls) == 1
+            assert await h.job_count() == 1
+
+    _run(exercise())
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_index_of_a_filing_the_index_still_holds_changes_no_job(backend):
+    async def exercise():
+        async with harness(backend) as h:
+            _, first = await h.index_as("caller-a")
+            published = await _job(h, first)
+
+            _, again = await h.index_as("caller-b")
+
+            assert again["status"] == "ready"
+            assert await _job(h, again) == published
+            assert await h.pipeline.run_once("worker") is None  # nothing was queued
+
+    _run(exercise())
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_index_rebuilds_every_ready_job_of_the_filing_after_the_inputs_were_set_back(backend):
+    async def exercise():
+        async with harness(backend) as h:
+            operation_id, first = await h.index_as("caller-a")
+            older = await _job(h, first)
+            # Other indexing inputs publish a newer job; then the first inputs are set back.
+            other = h.build_pipeline(CHUNK_CHARACTERS * 2)
+            await other.submit(f"filing:{ACCESSION}", _payload())
+            newer = await other.run_once("worker")
+            assert newer.status == "ready" and newer.id != older.id
+            for job in (older, newer):
+                await h.index.delete_generation(job.manifest["generation"])
+
+            _, again = await h.index_as("caller-a")
+
+            assert again["status"] == "ready"
+            assert (await _job(h, again)).id == older.id
+            assert await _passage_texts(h, operation_id) != []
+            await _run_worker_until_idle(h)
+            assert await _passage_texts(h, operation_id) != []
+            await _assert_ready_jobs_are_in_the_index(h, expected_jobs=2)
+            assert len(h.sec.requests) == 2 and len(h.embedder.document_calls) == 2
+
+    _run(exercise())
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_index_rebuilds_a_lost_newer_job_when_the_job_of_its_inputs_is_not_ready(backend):
+    async def exercise():
+        async with harness(backend) as h:
+            h.sec.fail_next = 1
+            operation_id, failed = await h.index_as("caller-a")
+            assert failed["status"] == "failed"
+            other = h.build_pipeline(CHUNK_CHARACTERS * 2)
+            await other.submit(f"filing:{ACCESSION}", _payload())
+            newer = await other.run_once("worker")
+            assert newer.status == "ready"
+            await h.index.delete_generation(newer.manifest["generation"])
+
+            _, again = await h.index_as("caller-a")
+            await _run_worker_until_idle(h)
+
+            assert again["status"] == "ready"
+            # Evidence search reads the newest ready job, which is the one that was lost.
+            assert await _passage_texts(h, operation_id) != []
+            await _assert_ready_jobs_are_in_the_index(h, expected_jobs=2)
+            assert len(h.embedder.document_calls) == 2  # the lost job was not embedded again
+
+    _run(exercise())
+
+
+@pytest.mark.parametrize("backend", BACKENDS)
+def test_index_with_an_unreachable_index_is_an_internal_error_and_keeps_the_job_ready(backend):
+    async def exercise():
+        async with harness(backend) as h:
+            _, first = await h.index_as("caller-a")
+            published = await _job(h, first)
+
+            async def unreachable(generation=None):
+                raise ConnectionError("All connection attempts failed")
+
+            h.index.count = unreachable
+
+            _, response = await h.index_as("caller-a")
+
+            assert response["status"] == "internal_error"
+            assert await h.jobs.get(published.id) == published
+
+    _run(exercise())
+
+
+def test_lost_qdrant_collection_is_evidence_absent_until_index_rebuilds_the_filing():
+    async def exercise():
+        async with harness("real") as h:
+            operation_id, first = await h.index_as("caller-a")
+            assert first["status"] == "ready"
+            passages = await _passage_texts(h, operation_id)
+            await h.index._client.delete_collection(h.index._collection_name)
+
+            assert await _passage_texts(h, operation_id) == []  # asserts evidence_absent
+
+            _, again = await h.index_as("caller-a")
+
+            assert again["status"] == "ready"
+            assert sorted(await _passage_texts(h, operation_id)) == sorted(passages)
+            assert len(h.sec.requests) == 1 and len(h.embedder.document_calls) == 1
+
+    _run(exercise())

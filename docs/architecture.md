@@ -243,7 +243,8 @@ erDiagram
   chunk in the parsed text; the writer checks that the stored text length equals the span length.
   Part and Item are a human-readable label only.
 - **Recovery by rebuild.** Postgres and Qdrant data are public and reproducible from SEC, so they
-  are not backed up; recovery refreshes the catalog and facts and re-indexes.
+  are not backed up; recovery refreshes the catalog and facts and re-indexes. When only Qdrant is
+  lost and Postgres remains, `filings index` restores each filing from its job's checkpoint.
 
 ## Job lifecycle
 
@@ -256,6 +257,7 @@ stateDiagram-v2
     running --> failed: stage error, or lease lost more than twice
     running --> queued: lease expired, another worker reclaims
     failed --> queued: next filings index requeues it
+    ready --> queued: filings index finds its generation gone
     ready --> [*]
 ```
 
@@ -273,7 +275,11 @@ stateDiagram-v2
    the expected chunks does the job become `ready` and its generation become searchable.
 5. **Recover.** A killed worker's job is claimed again; generations it left behind are deleted
    first. After `MAX_LEASE_RECLAIMS` (2) reclaims the job fails with `lease_reclaim_limit` instead of
-   starving newer jobs.
+   starving newer jobs. The index can also lose a published generation (an emptied or replaced
+   Qdrant volume): `filings index` counts the points of every `ready` job of the filing and queues a
+   job again when some are missing. It writes the checkpointed vectors, so nothing is fetched or
+   embedded again. Until then `evidence search` sees only the points that remain, and answers
+   `evidence_absent` when none do.
 6. **Fail.** A failed job records one code from a closed set, chosen by the exception's type
    ([job_failure.py](../app/sec_rag/pipeline/job_failure.py)); `jobs status` shows that code and
    the job's identifiers only. The exception message and traceback go to the operator log.

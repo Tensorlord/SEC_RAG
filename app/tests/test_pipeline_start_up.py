@@ -118,6 +118,26 @@ async def test_deferred_chunk_index_builds_and_initializes_its_backend_on_first_
     assert [hit.chunk.start for hit in hits] == [0]
 
 
+async def test_deferred_chunk_index_asks_what_the_store_holds_without_initializing_it():
+    """Initializing creates a missing collection, which a question about lost data must not do."""
+    initialized: list[int] = []
+
+    class Backend(InMemoryChunkIndex):
+        async def initialize(self, *, vector_size: int) -> None:
+            initialized.append(vector_size)
+            await super().initialize(vector_size=vector_size)
+
+    index = DeferredChunkIndex(Backend)
+    await index.initialize(vector_size=2)
+
+    assert not await index.holds("generation-a", expected_count=1)
+    assert initialized == []
+
+    await index.write([_chunk(0)])
+    assert initialized == [2]
+    assert await index.holds("generation-a", expected_count=1)
+
+
 async def test_deferred_chunk_index_rejects_a_different_vector_size():
     index = DeferredChunkIndex(InMemoryChunkIndex)
     await index.initialize(vector_size=2)

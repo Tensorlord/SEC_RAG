@@ -6,8 +6,10 @@ import asyncio
 import os
 import uuid
 
+import httpx
 import pytest
 from qdrant_client import models
+from qdrant_client.http.exceptions import UnexpectedResponse
 
 from sec_rag.pipeline.chunk_index import ChunkFilters, ChunkRecord, stable_point_id
 from sec_rag.pipeline.qdrant_chunk_index import QdrantChunkIndex
@@ -126,6 +128,50 @@ def _offline_index(client: _RecordingClient) -> QdrantChunkIndex:
     index._client = client
     index._vector_size = 2
     return index
+
+
+class _FailingClient:
+    """Stands in for the Qdrant client: every count and query is answered with an HTTP error."""
+
+    def __init__(self, *, status_code: int, has_collection: bool) -> None:
+        self.status_code = status_code
+        self.has_collection = has_collection
+
+    async def count(self, **_: object):
+        raise UnexpectedResponse(self.status_code, "error", b"", httpx.Headers())
+
+    query_points = count
+
+    async def collection_exists(self, collection_name):
+        return self.has_collection
+
+
+@pytest.mark.parametrize("lexical_query", [None, "revenue"], ids=["dense", "lexical"])
+def test_lost_collection_has_no_passages_and_holds_no_generation(lexical_query) -> None:
+    index = _offline_index(_FailingClient(status_code=404, has_collection=False))
+
+    async def exercise() -> None:
+        found = await index.search(
+            (1.0, 0.0), filters=ChunkFilters(), limit=1, lexical_query=lexical_query)
+        assert found == []
+        assert not await index.holds("generation-a", expected_count=1)
+
+    asyncio.run(exercise())
+
+
+@pytest.mark.parametrize(("status_code", "has_collection"), [(404, True), (500, False)],
+                         ids=["not_found_with_the_collection", "server_error"])
+def test_other_failures_of_the_store_stay_errors(status_code, has_collection) -> None:
+    index = _offline_index(
+        _FailingClient(status_code=status_code, has_collection=has_collection))
+
+    async def exercise() -> None:
+        with pytest.raises(UnexpectedResponse):
+            await index.search((1.0, 0.0), filters=ChunkFilters(), limit=1)
+        with pytest.raises(UnexpectedResponse):
+            await index.holds("generation-a", expected_count=1)
+
+    asyncio.run(exercise())
 
 
 def _filing(count: int) -> list[ChunkRecord]:

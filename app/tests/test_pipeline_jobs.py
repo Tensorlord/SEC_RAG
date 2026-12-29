@@ -181,3 +181,76 @@ def test_reclaims_count_claims_after_lease_loss_and_reset_when_a_failed_job_is_r
         assert (await job_store.get(newer.id)).reclaims == 0
 
     _run(run())
+
+
+async def _publish_next(store: JobStore, *, progress: dict[str, Any] | None = None) -> Any:
+    """Claim the oldest queued job and publish a generation for it."""
+    claimed = await store.claim("worker", lease_seconds=30)
+    assert claimed is not None and claimed.lease_token
+    if progress is not None:
+        await store.update_progress(claimed.id, claimed.lease_token, progress)
+    return await store.publish(claimed.id, claimed.lease_token, {
+        "accession": claimed.request["accession"], "generation": claimed.generation, "chunks": 1})
+
+
+def test_job_with_a_lost_generation_is_queued_once_and_keeps_its_checkpoint(
+    job_store: JobStore,
+) -> None:
+    async def run() -> None:
+        created = await job_store.ensure(f"lost-{uuid.uuid4()}", {"accession": "L-1"})
+        published = await _publish_next(job_store, progress={"embedded": {"n": 1}})
+        generation = published.manifest["generation"]
+
+        first, second = await asyncio.gather(
+            job_store.requeue_lost(created.id, generation),
+            job_store.requeue_lost(created.id, generation),
+        )
+
+        for job in (first, second):
+            assert job.id == created.id and job.status == "queued"
+            assert job.manifest is None and job.generation is None and job.error is None
+            assert job.progress == {"embedded": {"n": 1}}
+        # Once: the lost generation is abandoned a single time, so it can be cleaned up.
+        assert await job_store.take_abandoned_generations(created.id) == (generation,)
+        again = await job_store.claim("worker", lease_seconds=30)
+        assert again is not None and again.id == created.id and again.generation != generation
+
+    _run(run())
+
+
+def test_job_that_does_not_publish_the_lost_generation_is_left_alone(job_store: JobStore) -> None:
+    async def run() -> None:
+        lost = str(uuid.uuid4())
+        created = await job_store.ensure(f"lost-{uuid.uuid4()}", {"accession": "L-2"})
+        assert await job_store.requeue_lost(created.id, lost) == created  # queued
+
+        claimed = await job_store.claim("worker", lease_seconds=30)
+        assert claimed is not None and claimed.lease_token and claimed.generation
+        assert await job_store.requeue_lost(created.id, claimed.generation) == claimed  # running
+
+        published = await job_store.publish(created.id, claimed.lease_token, {
+            "accession": "L-2", "generation": claimed.generation, "chunks": 1})
+        assert await job_store.requeue_lost(created.id, lost) == published  # another generation
+
+        other = await job_store.ensure(f"lost-{uuid.uuid4()}", {"accession": "L-3"})
+        failing = await job_store.claim("worker", lease_seconds=30)
+        assert failing is not None and failing.id == other.id and failing.lease_token
+        failed = await job_store.fail(other.id, failing.lease_token, {"code": "unexpected_error"})
+        assert await job_store.requeue_lost(other.id, failing.generation) == failed
+
+    _run(run())
+
+
+def test_ready_manifests_are_those_of_the_filing_in_creation_order(job_store: JobStore) -> None:
+    async def run() -> None:
+        jobs = [
+            await job_store.ensure(f"manifest-{uuid.uuid4()}", {"accession": accession, "n": n})
+            for n, accession in enumerate(("M-1", "M-2", "M-1", "M-1"))
+        ]
+        published = [await _publish_next(job_store) for _ in range(3)]  # the fourth stays queued
+
+        assert await job_store.ready_manifests("M-1") == [
+            (jobs[0].id, published[0].manifest), (jobs[2].id, published[2].manifest)]
+        assert await job_store.ready_manifests("M-3") == []
+
+    _run(run())

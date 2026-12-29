@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from qdrant_client import AsyncQdrantClient, models
+from qdrant_client.http.exceptions import UnexpectedResponse
 
 from sec_rag.pipeline.chunk_index import (
     ChunkFilters,
@@ -120,6 +121,14 @@ class QdrantChunkIndex:
             raise ValueError("generation and a non-negative expected_count are required")
         return await self.count(generation) == expected_count
 
+    async def holds(self, generation: str, *, expected_count: int) -> bool:
+        try:
+            return await self.verify(generation, expected_count=expected_count)
+        except UnexpectedResponse as error:
+            if not await self._is_missing_collection(error):
+                raise
+            return False
+
     async def search(
         self,
         vector: Sequence[float],
@@ -144,48 +153,52 @@ class QdrantChunkIndex:
             )
         )
         sparse_query = _sparse_vector(lexical_query) if lexical_query else None
-        if sparse_query is None:
-            response = await self._client.query_points(
-                collection_name=self._collection_name,
-                query=list(query),
-                using=_DENSE,
-                query_filter=query_filter,
-                search_params=quantization,
-                limit=limit,
-                with_payload=True,
-                with_vectors=[_DENSE],
-            )
-            points = response.points
-        else:
-            response = await self._client.query_points(
-                collection_name=self._collection_name,
-                prefetch=[
-                    models.Prefetch(
-                        query=list(query),
-                        using=_DENSE,
-                        filter=query_filter,
-                        params=quantization,
-                        limit=limit * _LEXICAL_OVERSAMPLING,
-                    ),
-                    models.Prefetch(
-                        query=sparse_query,
-                        using=_LEXICAL,
-                        filter=query_filter,
-                        limit=limit * _LEXICAL_OVERSAMPLING,
-                    ),
-                ],
-                query=models.FusionQuery(fusion=models.Fusion.RRF),
-                limit=limit,
-                with_payload=True,
-                with_vectors=[_DENSE],
-            )
-            points = response.points
+        try:
+            if sparse_query is None:
+                response = await self._client.query_points(
+                    collection_name=self._collection_name,
+                    query=list(query),
+                    using=_DENSE,
+                    query_filter=query_filter,
+                    search_params=quantization,
+                    limit=limit,
+                    with_payload=True,
+                    with_vectors=[_DENSE],
+                )
+            else:
+                response = await self._client.query_points(
+                    collection_name=self._collection_name,
+                    prefetch=[
+                        models.Prefetch(
+                            query=list(query),
+                            using=_DENSE,
+                            filter=query_filter,
+                            params=quantization,
+                            limit=limit * _LEXICAL_OVERSAMPLING,
+                        ),
+                        models.Prefetch(
+                            query=sparse_query,
+                            using=_LEXICAL,
+                            filter=query_filter,
+                            limit=limit * _LEXICAL_OVERSAMPLING,
+                        ),
+                    ],
+                    query=models.FusionQuery(fusion=models.Fusion.RRF),
+                    limit=limit,
+                    with_payload=True,
+                    with_vectors=[_DENSE],
+                )
+        except UnexpectedResponse as error:
+            # A store that lost its data has no passages, like one without the generation.
+            if not await self._is_missing_collection(error):
+                raise
+            return []
         return [
             SearchResult(
                 chunk=self._chunk_from_payload(point.payload, point.vector),
                 score=float(point.score),
             )
-            for point in points
+            for point in response.points
         ]
 
     async def delete_generation(self, generation: str) -> None:
@@ -211,6 +224,11 @@ class QdrantChunkIndex:
             collection_name=self._collection_name, count_filter=count_filter, exact=True
         )
         return result.count
+
+    async def _is_missing_collection(self, error: UnexpectedResponse) -> bool:
+        """Whether a request failed because the collection does not exist (and no other 404)."""
+        return (error.status_code == 404
+                and not await self._client.collection_exists(self._collection_name))
 
     async def _ensure_payload_indexes(self) -> None:
         collection = await self._client.get_collection(self._collection_name)
