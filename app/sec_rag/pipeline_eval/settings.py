@@ -1,14 +1,17 @@
-"""Settings of the pipeline evaluation: load ``app/config/pipeline_eval.json``.
+"""Settings of the pipeline evaluation: ``app/config/pipeline_eval.json`` and, for a deployed
+service, the operator's deployment file.
 
-Every value comes from the file; the code has no default for any of them. A capability that
-needs a setting adds a field to this model and a value to the file.
+Every value comes from a file; the code has no default for any of them. A capability that needs a
+setting adds a field to a model here and a value to the file. The deployment file says how one
+operator reaches one deployed service, so it is not part of the repository: ``run --profile
+deployed`` reads it from the path the caller gives, outside every git repository.
 """
 
 from __future__ import annotations
 
 import datetime
 from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Any, Literal
 
 from pydantic import (
     BaseModel,
@@ -20,7 +23,7 @@ from pydantic import (
 )
 
 from sec_rag.errors import ConfigurationError
-from sec_rag.evaluation_paths import outside_every_repository
+from sec_rag.evaluation_paths import in_home_directory, outside_every_repository
 from sec_rag.local_stack import LocalStackSettings
 from sec_rag.pipeline.embedder import EmbeddingConfig
 from sec_rag.pipeline_eval.variants import EmbeddingVariant
@@ -47,6 +50,7 @@ class _Section(BaseModel):
 
 
 _Count = Annotated[int, Field(ge=1)]
+_Seconds = Annotated[float, Field(gt=0)]
 _Share = Annotated[float, Field(ge=0, le=1)]
 _Positive = Annotated[float, Field(gt=0)]
 
@@ -226,3 +230,91 @@ def load_settings(path: Path) -> Settings:
     """The validated settings of ``path``."""
     settings, _ = parse_document(Settings, read_text(path, SettingsError), str(path), SettingsError)
     return settings
+
+
+# --------------------------------------------------------------------------- a deployed service
+
+# A systemd unit name: the closed grammar that may be put into the journal command.
+_Unit = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9:_.@-]+\.service$")]
+# A host name or address and an account name: closed grammars that cannot be read as an option.
+_Host = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9][A-Za-z0-9.:_-]*$")]
+_Account = Annotated[str, StringConstraints(pattern=r"^[A-Za-z_][A-Za-z0-9_.-]*$")]
+
+
+class RequestCaps(_Section):
+    """What the deployed profile may send; it stops before it would exceed any of them.
+
+    The per-minute figures are the caller's limits of the service (the read class and the
+    ``filings index`` class); the profile paces itself under them instead of being refused.
+    """
+
+    requests: _Count
+    index_requests: _Count
+    read_per_minute: _Count
+    index_per_minute: _Count
+
+
+class GatewayRetry(_Section):
+    """What the gateway in front of the service answers while it cannot reach it, and how often
+    such a request is tried."""
+
+    statuses: Annotated[tuple[Annotated[int, Field(ge=500, le=599)], ...], NonEmpty]
+    attempts: _Count
+    delay_seconds: _Seconds
+
+    _distinct_statuses = field_validator("statuses")(distinct)
+
+
+class SshTarget(_Section):
+    """The host whose journal is read: who logs in, with which key, and the pinned host key."""
+
+    host: _Host
+    port: Annotated[int, Field(ge=1, le=65535)]
+    user: _Account
+    identity_file: Path
+    # A known-hosts file that holds the host's key; no other key is accepted.
+    known_hosts_file: Path
+
+    @field_validator("identity_file", "known_hosts_file")
+    @classmethod
+    def _expanded(cls, path: Path) -> Path:
+        return in_home_directory(path)
+
+
+class Journal(_Section):
+    """Where the deployed service writes its stage events: the journal of its host."""
+
+    # An ``SshTarget``, validated when the journal is opened: a target that cannot be used
+    # leaves the stage events unavailable and does not fail the run.
+    ssh: Any
+    # The program that reads the journal on the host, as the remote shell takes it.
+    command: Text
+    units: Annotated[tuple[_Unit, ...], NonEmpty]
+    # How long one SSH call may take.
+    timeout_seconds: _Seconds
+    # How often the journal is read while an event of a finished request is not in it yet, and the
+    # wait between two reads.
+    read_attempts: _Count
+    read_delay_seconds: Annotated[float, Field(ge=0)]
+
+    _distinct_units = field_validator("units")(distinct)
+
+
+class Deployment(BaseModel):
+    model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
+
+    version: FirstVersion
+    caps: RequestCaps
+    gateway_retry: GatewayRetry
+    journal: Journal
+
+
+def load_deployment(path: Path) -> Deployment:
+    """The validated deployment file of ``path``, which must lie outside every git repository."""
+    try:
+        path = outside_every_repository(in_home_directory(path).resolve())
+    except ValueError as failure:
+        raise SettingsError(f"the deployment file {failure}") from None
+    deployment, _ = parse_document(
+        Deployment, read_text(path, SettingsError), str(path), SettingsError)
+    return deployment

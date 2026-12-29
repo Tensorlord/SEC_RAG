@@ -85,7 +85,7 @@ class CorpusFiling(_Model):
     primary_document: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_.-]+$")]
     source_url: Text
     # The ``period`` of a ``filings search`` that returns the bundle holding this filing (an ISO
-    # report date): the service profile finds the filing in the catalog with it. Not part of the
+    # report date): the service profiles find the filing in the catalog with it. Not part of the
     # job request.
     period: Text | None = None
     # Absent until ``corpus fetch`` froze the filing.

@@ -1,6 +1,6 @@
 """Command line of the pipeline evaluation: ``python -m sec_rag.pipeline_eval <command>``.
 
-Commands: ``run --profile gate|sweep|service``, ``corpus fetch``, ``corpus verify``,
+Commands: ``run --profile gate|sweep|service|deployed``, ``corpus fetch``, ``corpus verify``,
 ``reanchor``, ``review-cases``, ``approve-cases``.
 
 Exit codes: 0 the command did its work; 1 the command found what the user must act on (``run
@@ -44,7 +44,12 @@ from sec_rag.pipeline_eval.corpus import (
     verify_corpus,
 )
 from sec_rag.pipeline_eval.profiles import PROFILES, Dependencies, RunRequest, run_profile
-from sec_rag.pipeline_eval.settings import SETTINGS_PATH, Settings, load_settings
+from sec_rag.pipeline_eval.settings import (
+    SETTINGS_PATH,
+    Settings,
+    load_deployment,
+    load_settings,
+)
 from sec_rag.run_lock import run_lock
 
 OK = 0
@@ -183,6 +188,8 @@ def _run(
         manifest_path=manifest,
         selected=arguments.cases is not None,
         resume_run_id=arguments.resume,
+        deployment=(None if arguments.deployment is None
+                    else load_deployment(arguments.deployment)),
     )
     with run_lock(settings.report_root):
         return run_profile(request, settings, corpus, dependencies)
@@ -227,7 +234,9 @@ def _parser() -> argparse.ArgumentParser:
         description="gate: the production variant and the search checks against the "
         "thresholds (exit 0 passed, 1 failed, 2 cannot be graded); sweep: stages A, B and C on "
         "the tuning split and the decision on the confirmation split; service: indexing and "
-        "search timings on a disposable local stack. Every profile starts a local stack and calls "
+        "search timings on a disposable local stack; deployed: the same against a deployed "
+        "service, as the sec-rag client configuration names it, within the request caps of the "
+        "file of --deployment. Every profile but deployed starts a local stack and calls "
         "the providers; every profile but sweep may send requests to the SEC. The sweep stores "
         "each finished stage in its run's directory; after a failure, --resume <run id> with the "
         "other options of the first command goes on with the next stage.",
@@ -239,6 +248,10 @@ def _parser() -> argparse.ArgumentParser:
                      help="sweep only: go on with a failed run, taking its finished stages from "
                      "storage; refused when the commit, code, configuration, case set or corpus "
                      "differ from its own")
+    run.add_argument("--deployment", type=Path, metavar="FILE",
+                     help="deployed only, required: the operator's file with the request caps, "
+                     "the gateway retries and the journal of the service's host; it must lie "
+                     "outside every git repository")
     run.add_argument("--no-langfuse", action="store_true", help="skip the Langfuse export")
     run.add_argument("--config", type=Path,
                      help="a settings file to use instead of config/pipeline_eval.json")

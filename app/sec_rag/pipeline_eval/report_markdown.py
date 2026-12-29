@@ -241,17 +241,39 @@ def _latency(latency: Any) -> str:
             f"max {_number(latency['maximum'])}")
 
 
+def _indexing_waits(samples: Sequence[Data]) -> str:
+    """How the indexing times treat what the evaluation itself waited."""
+    waited = [sample["waited_seconds"] for sample in samples
+              if sample["wall_seconds"] is not None and sample["waited_seconds"] > 0]
+    text = ("with the intervals and pacing of the `jobs status` polls, without the pacing wait "
+            "before `filings index` and gateway retry delays")
+    if not waited:
+        return text
+    return (f"{text} (left out of {len(waited)} indexed bundles, up to "
+            f"{_number(max(waited))} s)")
+
+
+def _stage_events_state(service: Data) -> str:
+    """``available``; after a failed reading, whether any stage events are reported at all."""
+    if service["events_available"]:
+        return "available"
+    some = isinstance(service["indexing"]["stages"], Mapping) or any(
+        block["events"] != "unavailable" for block in service["search"])
+    return "partly unavailable" if some else "unavailable"
+
+
 def _service(service: Data | None) -> str:
     if not service:
         return ""
     indexing = service["indexing"]
     parts = [
         f"Target: {service['target']}. Requests sent: {service['requests_sent']} "
-        f"({service['index_requests_sent']} `filings index`), stage events "
-        f"{'available' if service['events_available'] else 'unavailable'}."
+        f"({service['index_requests_sent']} `filings index`), gateway retries "
+        f"{service['gateway_retries']}, stage events {_stage_events_state(service)}."
         + (f" Stopped: {service['stopped']}." if service["stopped"] else ""),
         f"Cold indexing: {indexing['indexed']} of {indexing['bundles']} bundles indexed, "
-        f"{indexing['failed']} failed; client wall seconds {_latency(indexing['wall'])}; "
+        f"{indexing['failed']} failed; client wall seconds {_latency(indexing['wall'])}, "
+        f"{_indexing_waits(service['indexing_samples'])}; "
         f"share explained by the stage events {_number(indexing['explained_share'])}.",
     ]
     stages = indexing["stages"]

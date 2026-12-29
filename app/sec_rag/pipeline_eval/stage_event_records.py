@@ -3,8 +3,9 @@
 The service and the worker write one JSON object per line for each stage event (see
 ``sec_rag.pipeline.stage_events``), among other log text. ``parse_event_line`` keeps the lines
 that are exactly one event of the fixed field sets and drops every other line. An *event source*
-gives the events written between two marks; the local stack's source reads the byte ranges that
-the service and the worker logs grew by.
+gives the events written since a mark; the local stack's source reads the bytes that the service
+and the worker logs grew by, the deployed service's source (``journal``) asks the journal of its
+host.
 """
 
 from __future__ import annotations
@@ -54,8 +55,8 @@ class EventSource(Protocol):
         """A position in the events written so far."""
         ...
 
-    def events_between(self, start: Any, end: Any) -> EventReading:
-        """The events written after ``start`` and up to ``end``, both marks of this source."""
+    def events_since(self, start: Any) -> EventReading:
+        """The events written after ``start``, a mark of this source, up to now."""
         ...
 
 
@@ -91,6 +92,9 @@ class LogFileSource:
     def mark(self) -> dict[Path, int]:
         """The size of each file up to its last complete line."""
         return {path: _complete_size(path) for path in self._paths}
+
+    def events_since(self, start: Mapping[Path, int]) -> EventReading:
+        return self.events_between(start, self.mark())
 
     def events_between(self, start: Mapping[Path, int], end: Mapping[Path, int]) -> EventReading:
         events: list[StageEvent] = []

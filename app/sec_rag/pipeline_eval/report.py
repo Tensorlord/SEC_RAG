@@ -187,11 +187,13 @@ def service_section(result: ServiceRunResult, costs: Any, *, target: str) -> dic
         "stopped": result.stopped,
         "requests_sent": result.requests_sent,
         "index_requests_sent": result.index_requests_sent,
+        "gateway_retries": result.gateway_retries,
         "events_available": result.events_available,
         "indexing": plain(result.indexing_summary()),
         "indexing_samples": [
             {"accessions": list(sample.accessions), "outcome": sample.outcome,
-             "wall_seconds": sample.wall_seconds, "jobs": list(sample.job_ids),
+             "wall_seconds": sample.wall_seconds, "waited_seconds": sample.waited_seconds,
+             "jobs": list(sample.job_ids),
              "jobs_without_event": list(sample.jobs_without_event),
              "events": [dict(event.fields) for event in sample.events]}
             for sample in result.indexing

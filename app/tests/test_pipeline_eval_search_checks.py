@@ -8,6 +8,7 @@ import pytest
 
 from sec_rag.pipeline_eval.cases import FactsCase
 from sec_rag.pipeline_eval.search_checks import run_search_checks, summarize_checks
+from sec_rag.pipeline_eval.settings import RequestCaps
 from tests.pipeline_eval_service_support import (
     CIK_A,
     FakeClock,
@@ -225,19 +226,14 @@ def test_an_unapproved_case_runs_and_is_listed_but_does_not_count(tmp_path):
 
 
 def test_the_run_keeps_its_results_and_says_why_when_the_client_stops_sending(tmp_path):
+    caps = RequestCaps(requests=2, index_requests=1, read_per_minute=100, index_per_minute=1)
     cases = [loaded_companies(id="C1"), loaded_companies(id="C2"), loaded_companies(id="C3")]
-    limited = json.dumps({"version": 1, "status": "rate_limited", "body": {},
-                          "error_class": "rate_limited"}).encode()
 
-    def configure(service):
-        service.script["companies search"] = [
-            lambda request: None, lambda request: None, lambda request: answer(429, limited)]
-
-    service, run = check(tmp_path, cases, configure)
+    service, run = check(tmp_path, cases, caps=caps)
 
     assert [r.case_id for r in run.results] == ["C1", "C2"]
-    assert run.stopped == "rate_limited"
-    assert len(service.requests) == 3
+    assert run.stopped == "requests"
+    assert len(service.requests) == 2
 
 
 def test_a_retrieval_case_is_not_a_search_case(tmp_path):

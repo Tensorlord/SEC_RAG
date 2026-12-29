@@ -1,8 +1,8 @@
-"""``run --profile gate|sweep|service`` end to end over doubles: a fake local stack, the in-memory
-chunk index with keyword embeddings, the in-memory HTTP service of the service runner's tests, and
-a recorded export.
+"""``run --profile gate|sweep|service|deployed`` end to end over doubles: a fake local stack, the
+in-memory chunk index with keyword embeddings, the in-memory HTTP service of the service runner's
+tests, and a recorded export.
 
-No test reaches Docker, a provider, the SEC or Langfuse.
+No test reaches Docker, a provider, the SEC, Langfuse or a deployed service.
 """
 
 from __future__ import annotations
@@ -22,14 +22,19 @@ from sec_rag.pipeline_eval.__main__ import main
 from sec_rag.pipeline_eval.corpus import CorpusParser
 from sec_rag.pipeline_eval.profiles import Dependencies
 from sec_rag.pipeline_eval.retrieval_run import Components
+from sec_rag.pipeline_eval.service_client import deployed_client
 from sec_rag.pipeline_eval.variants import production_variant
 from tests.pipeline_eval_service_support import (
     CIK_A,
     CIK_B,
+    TOKEN,
     FakeClock,
     FakeEvents,
     FakeService,
     client_for,
+    deployment_document,
+    write_client_configuration,
+    write_deployment,
 )
 from tests.pipeline_eval_support import (
     ACCESSION_A,
@@ -99,7 +104,7 @@ class Doubles:
     """The doubles of one run and what they saw."""
 
     def __init__(self, tmp_path, *, stack_failure=None, export_warnings=(), missing=(),
-                 failing_reranker=None, commit="abc123", code="code-1"):
+                 failing_reranker=None, commit="abc123", code="code-1", journal=None):
         self.tmp_path = tmp_path
         # The number (from 1) of the reranker whose creation fails like a lost Qdrant.
         self.failing_reranker = failing_reranker
@@ -114,9 +119,11 @@ class Doubles:
         self.missing = set(missing)
         self.clock = FakeClock()
         self.events = FakeEvents()
+        self.journal = journal or (lambda deployment: self.events)
         catalog = {CIK_C: [[ACCESSION_C]], CIK_D: [[ACCESSION_D]]}
         self.service = FakeService(self.clock, self.events, catalog=catalog)
         self.indexes = {}
+        self.deployed_calls = 0
 
     def resolve(self, names):
         self.secret_requests.append(tuple(names))
@@ -146,6 +153,16 @@ class Doubles:
     def client(self, *_):
         return client_for(self.service, self.clock, self.tmp_path)
 
+    def deployed(self, deployment, accessions):
+        """The real client of the deployed profile over the in-memory service."""
+        self.deployed_calls += 1
+        (self.tmp_path / "token").write_text(TOKEN + "\n", encoding="ascii")
+        configuration = write_client_configuration(self.tmp_path)
+        return deployed_client(
+            deployment, accessions, environ={"SEC_RAG_CLIENT_CONFIG": str(configuration)},
+            home=self.tmp_path, transport=self.service, clock=self.clock.time,
+            monotonic=self.clock.monotonic, sleep=self.clock.sleep)
+
     def export(self, info, **arguments):
         self.exports.append((info, arguments))
         return ExportResult(traces=1, warnings=tuple(self.export_warnings))
@@ -154,6 +171,7 @@ class Doubles:
         return Dependencies(
             resolve_secrets=self.resolve, local_stack=self.stack, components=self.components,
             service_client=self.client, stack_events=lambda stack: self.events,
+            deployed_client=self.deployed, journal=self.journal,
             export=self.export, checkout=lambda: (self.commit, False),
             code_digest=lambda: self.code,
             clock=lambda: datetime.datetime(2026, 12, 11, 10, 15, tzinfo=datetime.UTC),
@@ -492,3 +510,134 @@ def test_the_service_profile_indexes_only_the_filings_of_chosen_cases(workspace,
     indexed = [request["accessions"] for command, request, _ in doubles.service.requests
                if command == "filings index"]
     assert indexed == [[ACCESSION_A]]
+
+
+# ---------------------------------------------------------------- deployed
+
+
+def run_deployed(workspace, doubles, *argv, deployment=None, settings=None):
+    path = deployment or write_deployment(workspace["tmp"])
+    return run(workspace, doubles, "--profile", "deployed", "--deployment", str(path), *argv,
+               settings=settings)
+
+
+def test_the_deployed_profile_starts_no_stack_and_needs_no_provider_secret(workspace, tmp_path):
+    doubles = Doubles(tmp_path, missing=set(STACK_SECRET_NAMES))
+    code = run_deployed(workspace, doubles, "--cases", "R1,C1")
+
+    report = report_of(workspace)
+    assert code == 0
+    assert doubles.stack_calls == [] and doubles.deployed_calls == 1
+    assert report["service"]["target"] == "deployed service"
+    assert ACCESSION_B not in json.dumps(report["service"]["indexing_samples"])
+
+
+def test_a_trial_indexes_one_filing_and_searches_three_cases_one_request_at_a_time(workspace,
+                                                                                  tmp_path):
+    settings = settings_with(workspace, service={"concurrency_levels": [1], "repetitions": 1})
+    doubles = Doubles(tmp_path)
+
+    code = run_deployed(workspace, doubles, "--cases", "R1,F1,C1", settings=settings)
+
+    report = report_of(workspace)
+    service = report["service"]
+    assert (code, report["run_id"], report["profile"]) == (0, RUN_ID, "deployed")
+    indexed = [request["accessions"] for command, request, _ in doubles.service.requests
+               if command == "filings index"]
+    assert indexed == [[ACCESSION_A]]
+    blocks = {(block["command"], block["level"]): block for block in service["search"]}
+    assert set(blocks) == {("evidence search", 1), ("facts search", 1), ("companies search", 1)}
+    for block in blocks.values():
+        assert block["requests"] == 1
+        assert {"p50", "p95"} <= set(block["client"])
+        assert {"p50", "p95"} <= set(block["stages"]["duration_seconds"])
+    assert {"embed_seconds", "search_seconds", "rerank_seconds"} <= set(
+        blocks[("evidence search", 1)]["stages"])
+    assert service["costs"]["per_query"] is not None
+    assert service["requests_sent"] == len(doubles.service.requests)
+    assert [sample["waited_seconds"] for sample in service["indexing_samples"]] == [0]
+    markdown = (workspace["reports"] / RUN_ID / "report.md").read_text(encoding="utf-8")
+    assert "without the pacing wait before `filings index` and gateway retry delays" in markdown
+    for name in ("report.json", "report.md"):
+        assert TOKEN not in (workspace["reports"] / RUN_ID / name).read_text(encoding="utf-8")
+
+
+def test_the_caps_of_the_deployment_file_stop_a_deployed_run_with_exit_2(workspace, tmp_path):
+    caps = deployment_document(tmp_path)["caps"] | {"requests": 4}
+    doubles = Doubles(tmp_path)
+
+    code = run_deployed(workspace, doubles, "--cases", "R1,C1",
+                        deployment=write_deployment(tmp_path, caps=caps))
+
+    service = report_of(workspace)["service"]
+    assert code == 2
+    assert (service["stopped"], service["requests_sent"]) == ("requests", 4)
+    assert len(doubles.service.requests) == 4
+
+
+def test_a_deployed_run_without_a_usable_ssh_target_reports_client_times_and_warns(workspace,
+                                                                                   tmp_path):
+    # The journal source the run really uses, not the fake events.
+    doubles = Doubles(tmp_path, journal=Dependencies(resolve_secrets=dict).journal)
+    path = write_deployment(tmp_path)
+    (tmp_path / "key").unlink()
+
+    code = run_deployed(workspace, doubles, "--cases", "R1,C1", deployment=path)
+
+    report = report_of(workspace)
+    assert code == 0
+    assert report["service"]["events_available"] is False
+    assert [block["stages"] for block in report["service"]["search"]] == ["unavailable"] * len(
+        report["service"]["search"])
+    assert report["service"]["search"][0]["client"]["n"] > 0
+    markdown = (workspace["reports"] / RUN_ID / "report.md").read_text(encoding="utf-8")
+    assert "stage events unavailable." in markdown
+    assert any("stage events unavailable" in warning and "journal.ssh.identity_file" in warning
+               for warning in report["warnings"])
+    assert "host.example.invalid" not in json.dumps(report)
+
+
+def test_a_journal_that_fails_after_some_readings_is_reported_as_partly_unavailable(workspace,
+                                                                                    tmp_path):
+    doubles = Doubles(tmp_path)
+    doubles.events.fails_from_reading = 3  # the index job and the first search block are read
+    settings = settings_with(workspace, service={"concurrency_levels": [1], "repetitions": 1})
+
+    code = run_deployed(workspace, doubles, "--cases", "R1,F1,C1", settings=settings)
+
+    service = report_of(workspace)["service"]
+    assert code == 0
+    assert service["events_available"] is False
+    assert service["indexing"]["stages"] != "unavailable"
+    markdown = (workspace["reports"] / RUN_ID / "report.md").read_text(encoding="utf-8")
+    assert "stage events partly unavailable." in markdown
+
+
+def test_a_deployed_run_reads_late_events_as_often_as_the_deployment_file_says(workspace,
+                                                                             tmp_path):
+    journal = deployment_document(tmp_path)["journal"] | {"read_attempts": 2,
+                                                          "read_delay_seconds": 7.0}
+    doubles = Doubles(tmp_path)
+    doubles.events.hidden_names = {"companies_search_finished"}
+    settings = settings_with(workspace, service={"concurrency_levels": [1], "repetitions": 1})
+
+    code = run_deployed(workspace, doubles, "--cases", "C1", settings=settings,
+                        deployment=write_deployment(tmp_path, journal=journal))
+
+    assert code == 0
+    assert doubles.clock.sleeps.count(7.0) == 1  # two reads
+
+
+@pytest.mark.parametrize("profile", ["deployed", "service"])
+def test_the_deployment_file_goes_with_the_deployed_profile_and_only_with_it(
+    workspace, tmp_path, capsys, profile,
+):
+    doubles = Doubles(tmp_path)
+    option = () if profile == "deployed" else (
+        "--deployment", str(write_deployment(tmp_path)))
+
+    code = run(workspace, doubles, "--profile", profile, *option)
+
+    assert code == 2
+    assert "--deployment" in capsys.readouterr().err
+    assert doubles.stack_calls == [] and doubles.service.requests == []
