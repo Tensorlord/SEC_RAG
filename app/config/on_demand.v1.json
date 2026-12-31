@@ -35,7 +35,7 @@
     "request_deadline_seconds": 95,
     "caller_registry_path": "../data/callers.json",
     "global_limits": {
-      "read": {"per_minute": 60, "per_day": 1000},
+      "read": {"per_minute": 60, "per_day": 2000},
       "filings_index": {"per_minute": 4, "per_day": 40}
     }
   },
